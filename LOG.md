@@ -19,6 +19,38 @@ A running log of plans, decisions, and changes. Add a new entry at the **top** a
 
 ---
 
+## 2026-11-29 — Decision: landing page
+
+**Goal:** Decide whether the app needs any public page beyond the signed-in screens.
+**Done:**
+- Listed possible public searchable pages (landing, privacy policy, public recipes, guides, shared links)
+- Added a landing page to `PLAN.md` and noted the scope boundary in `CLAUDE.md`
+**Decisions:**
+- **Plan a simple landing page** as the signed-out home route of the single-page app: what Pantry is, key features, sign-in button, links to the privacy policy and repo. It helps portfolio visitors and needs no architecture change. Screenshots are added after the UI exists.
+- **Search-engine-oriented pages stay out of scope** (public recipe pages, guides). They are the only real reason to need SSR or static generation, and the trigger for reconsidering Next.js. Recipe search is also crowded.
+- Because the landing page is part of the client-rendered app, it is not optimized for search indexing; that is acceptable for the portfolio goal.
+**Next:** Scaffold the project one file at a time and deploy a "hello world" to Vercel.
+**Blockers:** None.
+
+---
+
+## 2026-11-28 — Decision: routing (and single-page app)
+
+**Goal:** Close the last open Phase 0 stack decision (`PLAN.md`).
+**Done:**
+- Compared React Router, TanStack Router, and no router; discussed how SPA vs. SSR affects the choice
+- Recorded the decision in `CLAUDE.md`, `PLAN.md`, and `README.md`
+**Decisions:**
+- **React Router in plain single-page mode.** It is the most widely used React router, has the most examples, and fits four tabs plus detail screens. Framework (SSR) mode was rejected.
+- **The app is a single-page app, not server-rendered.** Vite is a client-side build tool, the data lives in Firestore behind sign-in with no public pages to index, and SSR adds server/client complexity before the Dec 6 freeze. SSR becomes relevant only if public, searchable pages are added, at which point a move to Next.js is the planned path.
+- **Router stays in the thin shell**, wrapped by a navigation helper, per the isolation rules.
+- TanStack Router remains an alternative if stronger type-safe routes are wanted later.
+**Agent notes:** The decision was made on request ("decide routing") using the recommendation already given; no new options were needed.
+**Next:** Remaining undecided items are the AI backend platform (can wait) and PWA tooling (stretch). Start scaffolding one file at a time and deploy a "hello world" to Vercel.
+**Blockers:** None.
+
+---
+
 ## 2026-11-28 — Decisions: accounts in the MVP, Firebase, CI/CD, trimmed scope
 
 **Goal:** Respond to the wish for Google sign-in accounts and decide how that fits the schedule.

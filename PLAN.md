@@ -40,7 +40,7 @@ Also submit the portfolio link with an updated Artifact 5 card at the end of eac
 - [x] Auth and database: Firebase (Google sign-in + Firestore); Dexie dropped
 - [x] PWA tooling: deferred to stretch (vite-plugin-pwa is the candidate)
 - [x] Testing and linting: Vitest + React Testing Library, ESLint + Prettier
-- [ ] Routing (React Router is the candidate)
+- [x] Routing: React Router (single-page mode)
 - [x] Hosting and CI/CD: Vercel deploys + GitHub Actions checks
 - [ ] AI backend platform (can wait until the AI phase)
 
@@ -58,7 +58,8 @@ Also submit the portfolio link with an updated Artifact 5 card at the end of eac
 
 **Accounts**
 - [ ] Google sign-in and sign-out (Firebase Authentication), exposed through a small auth interface
-- [ ] Auth-aware app shell: signed-out screen, signed-in tabs
+- [ ] Auth-aware app shell: signed-out landing page, signed-in tabs
+- [ ] Landing page (the signed-out home route): what Pantry is, key features, "Sign in with Google" button, links to the privacy policy and repo; static content with no data loading
 - [ ] Firestore security rules: each user can read and write only their own data
 
 **Pantry**
@@ -90,6 +91,7 @@ Also submit the portfolio link with an updated Artifact 5 card at the end of eac
 - [ ] Recipe detail screen
 
 **Polish**
+- [ ] Add real screenshots to the landing page once the UI exists
 - [ ] Empty states for every screen; first-run onboarding (pick equipment, add a few items)
 - [ ] Check layout on phone and desktop; basic accessibility pass
 - [ ] Incorporate tester feedback; log it in `LOG.md`

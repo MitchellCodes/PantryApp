@@ -49,13 +49,13 @@ The delivery model is decided; most tooling is not. Choices are made one at a ti
 
 **Decided**
 - Web app hosted on Vercel, usable on any device (PWA support is a stretch goal)
-- TypeScript, React, and Vite
+- TypeScript, React, Vite, and React Router (single-page app)
 - Firebase for Google sign-in and per-user cloud storage (Firestore), so data follows you across devices
 - CI: Vercel deploys plus GitHub Actions checks on every pull request
 - Testing with Vitest and React Testing Library; linting with ESLint and Prettier
 - AI features go through a small serverless backend that holds the API key, so no secrets ship in the app
 
-**To be decided:** routing, AI backend platform, PWA tooling (stretch). See "Not yet decided" in [CLAUDE.md](CLAUDE.md).
+**To be decided:** AI backend platform, PWA tooling (stretch). See "Not yet decided" in [CLAUDE.md](CLAUDE.md).
 
 ## Project structure
 

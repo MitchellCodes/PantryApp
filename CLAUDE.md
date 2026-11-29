@@ -18,7 +18,7 @@ Core features, in priority order:
 5. **Costs** — cost per meal, weekly budget.
 6. **AI receipt scan** — photo of a receipt → proposed pantry items for the user to confirm.
 
-**MVP scope (decided 2026-11-28):** Google sign-in, a cloud-stored pantry, and the Use it soon list; meal suggestions only if time allows before the Dec 6 freeze. Deploy first, then add features. The weekly plan, shopping list, costs, and receipt scan come after the MVP is deployed.
+**MVP scope (decided 2026-11-28):** Google sign-in, a cloud-stored pantry, and the Use it soon list; meal suggestions only if time allows before the Dec 6 freeze. Deploy first, then add features. The weekly plan, shopping list, costs, and receipt scan come after the MVP is deployed. The only public page in scope is a simple landing page (the signed-out home route); public recipe or guide pages for search engines are out of scope and would be the trigger to reconsider Next.js.
 
 Stretch goals (only after the web app is live and stable): PWA support (installable, offline loading), then a native Android app. Do not start either unprompted.
 
@@ -38,13 +38,13 @@ This is a five-week course project (TCSS 490 Artifact 5) and a portfolio piece. 
 - **Testing:** Vitest + React Testing Library (decided 2026-11-28)
 - **Linting/formatting:** ESLint + Prettier (decided 2026-11-28)
 - **Hosting:** Vercel, static Vite build with preview deploys per PR (decided 2026-11-28; free tier is for non-commercial use)
+- **Routing:** React Router in plain single-page mode (not framework/SSR mode), wrapped behind a `useAppNavigate()`-style helper so feature code doesn't import it (decided 2026-11-28). The app is a single-page app, not server-rendered.
 - **Developer background:** Java — prefer clear, explicit, typed code over clever idioms, and explain unfamiliar concepts briefly when introducing them
 
 ### Not yet decided
 
 Nothing below is chosen. Do not install, scaffold, or write code that depends on any of these until the developer picks one. When a decision comes up, present 2–3 options with trade-offs and a recommendation, then wait. Record each decision in `LOG.md` and move it up to Confirmed.
 
-- **Routing:** React Router (candidate) vs. TanStack Router, framework built-in
 - **AI backend platform:** Vercel Functions (candidate, same host as the app) vs. Cloudflare Workers, Firebase Functions, Supabase Edge Functions
 - **PWA tooling (stretch goal, decide when started):** `vite-plugin-pwa` (candidate) vs. hand-written service worker, Workbox
 
