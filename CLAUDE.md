@@ -6,7 +6,7 @@ Standing instructions for Claude Code in this repository. Read this file, then `
 
 **Name:** Pantry
 
-A budget kitchen web app (installable PWA) that works on any phone or computer. One sentence: *know what's in your kitchen, use it before it goes bad, and eat well on a budget with the equipment you actually have.*
+A budget kitchen web app that works in the browser on any phone or computer (installable PWA support is a stretch goal). One sentence: *know what's in your kitchen, use it before it goes bad, and eat well on a budget with the equipment you actually have.*
 
 Target users: students and anyone cooking on a tight budget, often with limited kitchen equipment (dorm, shared apartment).
 
@@ -18,7 +18,9 @@ Core features, in priority order:
 5. **Costs** — cost per meal, weekly budget.
 6. **AI receipt scan** — photo of a receipt → proposed pantry items for the user to confirm.
 
-Stretch goal (only after the PWA is live and stable): a native Android app. Do not start it unprompted.
+**MVP scope (decided 2026-11-28):** Google sign-in, a cloud-stored pantry, and the Use it soon list; meal suggestions only if time allows before the Dec 6 freeze. Deploy first, then add features. The weekly plan, shopping list, costs, and receipt scan come after the MVP is deployed.
+
+Stretch goals (only after the web app is live and stable): PWA support (installable, offline loading), then a native Android app. Do not start either unprompted.
 
 This is a five-week course project (TCSS 490 Artifact 5) and a portfolio piece. A live, working, well-documented deployment matters more than feature count.
 
@@ -26,12 +28,16 @@ This is a five-week course project (TCSS 490 Artifact 5) and a portfolio piece. 
 
 ### Confirmed
 
-- **Delivery:** installable PWA (web app manifest + service worker, offline-capable) usable on any device; native Android app is a stretch goal only
-- **Persistence model:** local-first in the browser; no user accounts in the MVP
+- **Delivery:** web app hosted online, usable in the browser on any device. PWA support (manifest + service worker for install and offline loading) and a native Android app are stretch goals only.- **Persistence model:** per-user cloud storage with Google sign-in (Firebase Authentication + Firestore, using Firestore's offline cache); no guest mode in the MVP (decided 2026-11-28, replacing the earlier local-first/no-accounts plan)
 - **AI backend:** small serverless function in `/backend` that holds the API key (see Security); platform not yet chosen
 - **Language:** TypeScript with `strict` mode on (decided 2026-11-22)
 - **UI framework:** React with function components and hooks (decided 2026-11-22; chosen for the largest job market and ecosystem)
 - **Build tool:** Vite (decided 2026-11-22; best fit for a client-side, offline-first PWA). A later move to Next.js is possible if cross-device sync is built; the framework-isolation rules in Conventions exist to keep that move cheap.
+- **Auth and database:** Firebase (Authentication with Google sign-in + Firestore), behind repository interfaces (decided 2026-11-28). Dexie is not used. Vercel stays the host; Firebase Hosting is not used.
+- **CI/CD:** Vercel git deploys (production from `main`, previews per PR) plus GitHub Actions checks (type check, lint, tests), with branch protection on `main` requiring the checks (decided 2026-11-28)
+- **Testing:** Vitest + React Testing Library (decided 2026-11-28)
+- **Linting/formatting:** ESLint + Prettier (decided 2026-11-28)
+- **Hosting:** Vercel, static Vite build with preview deploys per PR (decided 2026-11-28; free tier is for non-commercial use)
 - **Developer background:** Java — prefer clear, explicit, typed code over clever idioms, and explain unfamiliar concepts briefly when introducing them
 
 ### Not yet decided
@@ -39,13 +45,8 @@ This is a five-week course project (TCSS 490 Artifact 5) and a portfolio piece. 
 Nothing below is chosen. Do not install, scaffold, or write code that depends on any of these until the developer picks one. When a decision comes up, present 2–3 options with trade-offs and a recommendation, then wait. Record each decision in `LOG.md` and move it up to Confirmed.
 
 - **Routing:** React Router (candidate) vs. TanStack Router, framework built-in
-- **Local storage:** Dexie/IndexedDB (candidate) vs. raw IndexedDB, idb, localForage, SQLite WASM
-- **PWA tooling:** `vite-plugin-pwa` (candidate) vs. hand-written service worker, Workbox
-- **Testing:** Vitest (candidate) vs. Jest; React Testing Library for components
-- **Linting/formatting:** ESLint + Prettier (candidate) vs. Biome
-- **Hosting:** Cloudflare Pages (candidate) vs. Vercel, Netlify, GitHub Pages
-- **CI/CD:** GitHub Actions (candidate) vs. the host's built-in builds
-- **AI backend platform:** Cloudflare Workers (candidate) vs. Firebase Functions, Supabase Edge Functions
+- **AI backend platform:** Vercel Functions (candidate, same host as the app) vs. Cloudflare Workers, Firebase Functions, Supabase Edge Functions
+- **PWA tooling (stretch goal, decide when started):** `vite-plugin-pwa` (candidate) vs. hand-written service worker, Workbox
 
 Do not add any library without asking first. When you suggest one, say why and what the alternative is.
 
@@ -57,7 +58,7 @@ Do not add any library without asking first. When you suggest one, say why and w
 src/
   features/      # One folder per feature: pantry, use-soon, meals, plan, settings
   components/    # Shared UI components
-  data/          # Dexie database, table types, repositories
+  data/          # Repository interfaces, Firestore implementations, in-memory fakes for tests
   domain/        # Pure TypeScript logic: recipe matching, plan generation, cost math (no React or browser imports)
   api/           # Client for the AI backend
   App.tsx
@@ -65,7 +66,7 @@ src/
 public/
   recipes.json      # Curated bundled recipes
   shelf_life.json   # Default shelf-life days by item category
-  manifest.webmanifest, icons/
+  icons/            # manifest.webmanifest is added with the PWA stretch goal
 backend/            # Serverless function for AI calls
 docs/               # Privacy policy, screenshots
 ```
@@ -90,11 +91,11 @@ Run tests, lint, and type check before saying a task is done. If something can't
 - Every `domain/` function gets unit tests. Recipe matching and cost math must be tested with edge cases (empty pantry, unit mismatches, zero-cost items).
 - React: presentational components take props and callbacks; data access and state live in hooks/repositories, not inline in components.
 - User-facing strings are kept together per feature (or in a strings module), not scattered through JSX.
-- **Storage must be swappable.** UI and `domain/` never call the database directly. All reads and writes go through repository interfaces defined in `data/` (e.g. `PantryRepository`), with local browser storage as the first implementation. Repository methods should be async and return plain data objects, so a cloud-synced implementation (accounts + sync is a stretch goal) can replace the local one without changes elsewhere. Don't leak storage-specific types out of `data/`.
+- **Storage must be swappable.** UI and `domain/` never call Firebase or the database directly. All reads and writes go through repository interfaces defined in `data/` (e.g. `PantryRepository`), with Firestore as the first implementation. Repository methods should be async and return plain data objects, so the backend can be replaced later and tests can use an in-memory fake. Don't leak Firebase or Firestore types out of `data/`. The same rule applies to auth: expose the signed-in user through a small interface, not Firebase's types.
 - **Keep framework-specific code in a thin shell.** Imports from the router, `import.meta.env`, and other Vite-specific APIs live only in the routing, entry, and config files (e.g. `main.tsx`, `App.tsx`, a `config` module). Feature components, hooks, `data/`, and `domain/` must not import them directly, so the app could move to another React setup such as Next.js by rewriting only that shell.
 - **Wrap framework APIs behind small helpers.** For example, a `useAppNavigate()` hook instead of calling the router everywhere, and one `config` module that reads environment settings. Components receive navigation and config through these helpers or props.
 - **No browser-only work at module load.** Don't touch `window`, `localStorage`, or IndexedDB when a file is imported; do it inside effects, event handlers, or functions called at runtime. This keeps code safe if it ever runs on a server.
-- Local schema changes require a new version with an upgrade function (never delete or reset user data once testers have the app).
+- Data model changes must stay compatible with existing Firestore documents (add optional fields, migrate old documents; never delete or reset user data once testers have the app).
 - Dates: store as ISO `YYYY-MM-DD` strings (date-only, no time zones); parse and compare in `domain/`.
 - Units: normalize quantities into a small fixed set (g, ml, count) in `domain/` before comparing.
 - Mobile first: design for a phone-width screen, then scale up. Check keyboard and screen-reader basics.
@@ -103,6 +104,9 @@ Run tests, lint, and type check before saying a task is done. If something can't
 
 - **Never put an API key, token, or secret in the frontend, in source, or in committed config.** The app talks only to our backend; the backend holds the key as an environment secret.
 - `.env*` files and `.dev.vars` stay in `.gitignore`.
+- Firestore security rules must restrict each user to their own documents; rules ship with the feature that needs them and are never left open ("test mode") on the deployed project.
+- Firebase web config values are public identifiers, not secrets, but keep them in environment variables. Admin credentials and service-account keys never go in the frontend or the repo.
+- The privacy policy in `docs/privacy-policy.md` must describe the Google account information and pantry data we store.
 - Receipt images are sent to the backend only when the user taps "Scan receipt"; do not log image contents or store them server-side. Keep the privacy policy in `docs/privacy-policy.md` accurate whenever data handling changes.
 - The backend must validate input size/type, restrict allowed origins (CORS), and rate-limit requests.
 - Treat text extracted from receipts or returned by the AI model as untrusted data: validate and show it to the user for confirmation before writing to the pantry. Never render it as raw HTML.
@@ -119,7 +123,7 @@ Run tests, lint, and type check before saying a task is done. If something can't
 
 ## Release context
 
-- Distribution: a public web deployment (PWA) with a live URL, auto-deployed from `main` via CI. No app store and no tester minimums.
+- Distribution: a public web deployment on Vercel with a live URL, auto-deployed from `main` via CI. No app store and no tester minimums.
 - Testers are anyone with the link; feedback goes through an in-app "Send feedback" link.
 - Keep `main` deployable at all times; use branch preview deploys to check changes before merging.
-- Android app (stretch): only after the PWA is stable. A native build or a PWA wrapper (e.g. Trusted Web Activity) would be decided then and recorded in `LOG.md`.
+- Android app (stretch): only after the web app is stable. A native build or a PWA wrapper (e.g. Trusted Web Activity) would be decided then and recorded in `LOG.md`.

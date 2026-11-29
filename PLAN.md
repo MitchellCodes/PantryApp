@@ -1,6 +1,6 @@
 # PLAN.md
 
-Plan for Pantry, an installable PWA. Check items off as they're done. If dates slip, move tasks, don't delete them, and note why in `LOG.md`.
+Plan for Pantry, a web app hosted on Vercel (PWA support is a stretch goal). Check items off as they're done. If dates slip, move tasks, don't delete them, and note why in `LOG.md`.
 
 Technology choices are listed as **decisions** (see "Not yet decided" in `CLAUDE.md`). Each decision gets 2–3 options from Claude with a recommendation; the developer picks; it's recorded in `LOG.md`. Feature items below are written to be stack-neutral until then.
 
@@ -9,10 +9,10 @@ Technology choices are listed as **decisions** (see "Not yet decided" in `CLAUDE
 | Date | Milestone |
 |---|---|
 | Sun Nov 22 | Switched from Android/Play Store to a PWA; plan rewritten |
-| **Tue Nov 24** | **Stack decided, project scaffolded, "hello world" live at a public URL with CI/CD** |
+| **Tue Dec 1** | **Project scaffolded, CI set up, "hello world" live on Vercel (original target Nov 24 slipped)** |
 | Thu Nov 26 | Thanksgiving — plan for a light day |
-| **Sun Nov 29** | **Pantry + Use soon live; link sent to testers** |
-| **Sun Dec 6** | **Feature freeze: Meals, plan, costs live; feedback incorporated** |
+| **Fri Dec 4** | **Google sign-in, cloud pantry, and Use soon live; link sent to testers (original target Nov 29 slipped)** |
+| **Sun Dec 6** | **Feature freeze: meal suggestions only if time allows; tester feedback incorporated** |
 | **Mon Dec 7** | **Final show and tell in class** |
 | **Sun Dec 13, 11:59 PM** | **Artifact due** — portfolio card filled in, link submitted on Canvas |
 
@@ -37,26 +37,33 @@ Also submit the portfolio link with an updated Artifact 5 card at the end of eac
 - [x] Language: TypeScript (strict)
 - [x] UI framework: React
 - [x] Build tool: Vite
-- [ ] Local storage
-- [ ] PWA tooling
-- [ ] Testing and linting
-- [ ] Hosting and CI/CD
+- [x] Auth and database: Firebase (Google sign-in + Firestore); Dexie dropped
+- [x] PWA tooling: deferred to stretch (vite-plugin-pwa is the candidate)
+- [x] Testing and linting: Vitest + React Testing Library, ESLint + Prettier
+- [ ] Routing (React Router is the candidate)
+- [x] Hosting and CI/CD: Vercel deploys + GitHub Actions checks
 - [ ] AI backend platform (can wait until the AI phase)
 
 **Setup**
 - [ ] Create the project; add `.gitignore` (Node template + `.env*`, `.dev.vars`)
 - [ ] Set up project layout from `CLAUDE.md` (revised after the decisions)
-- [ ] CI: run tests + lint on every push
+- [ ] CI: run type check, lint, and tests on every push (GitHub Actions)
+- [ ] Branch protection on `main` requiring the CI checks
+- [ ] Create the Firebase project; enable Google sign-in; add authorized domains (localhost and the Vercel URL)
 - [ ] Deploy to the chosen host; confirm a public URL loads on a phone
-- [ ] Web manifest + service worker: confirm the app is installable
 - [ ] App shell with four tabs: Pantry, Use Soon, Meals, Settings
 - [ ] Recruit testers (aim for 5–10 people, any device); collect contacts privately, not in the repo
 
-## Phase 1 — Pantry and Use it soon (Nov 24–29)
+## Phase 1 — Accounts, Pantry, and Use it soon (Dec 1–4)
+
+**Accounts**
+- [ ] Google sign-in and sign-out (Firebase Authentication), exposed through a small auth interface
+- [ ] Auth-aware app shell: signed-out screen, signed-in tabs
+- [ ] Firestore security rules: each user can read and write only their own data
 
 **Pantry**
 - [ ] `PantryItem` type: id, name, category, quantity, unit, location, expiryDate, addedDate
-- [ ] Repository interface (storage-agnostic, async, plain data objects) + local storage implementation with change-observing queries, so storage can be swapped for a synced backend later
+- [ ] Repository interface (storage-agnostic, async, plain data objects) + Firestore implementation with live queries, plus an in-memory fake for tests
 - [ ] Pantry list screen grouped by location
 - [ ] Add/edit item form with date picker; delete with undo
 - [ ] `shelf_life.json` + default expiry suggestion when a category is picked
@@ -68,11 +75,11 @@ Also submit the portfolio link with an updated Artifact 5 card at the end of eac
 - [ ] Stretch: optional web push reminder (limited on iPhone; in-app list is the baseline)
 
 **Ship**
-- [ ] Privacy policy draft in `docs/privacy-policy.md`, linked from the app
+- [ ] Privacy policy in `docs/privacy-policy.md` (covers Google account info and stored pantry data), linked from the app
 - [ ] In-app "Send feedback" link (email or form)
 - [ ] Send the live link to testers; note first feedback in `LOG.md`
 
-## Phase 2 — Meals, plan, and costs (Nov 30–Dec 6)
+## Phase 2 — Meal suggestions (Dec 5–6, only if time allows)
 
 **Meal suggestions**
 - [ ] Define `recipes.json` schema: name, servings, ingredients (name, qty, unit), equipment list, steps, estimated cost
@@ -81,6 +88,14 @@ Also submit the portfolio link with an updated Artifact 5 card at the end of eac
 - [ ] `domain/` recipe matcher: score = share of ingredients in pantry, bonus for expiring items, exclude recipes needing missing equipment — **with unit tests**
 - [ ] Meals screen: ranked list showing "you have X of Y ingredients" and which expiring items it uses
 - [ ] Recipe detail screen
+
+**Polish**
+- [ ] Empty states for every screen; first-run onboarding (pick equipment, add a few items)
+- [ ] Check layout on phone and desktop; basic accessibility pass
+- [ ] Incorporate tester feedback; log it in `LOG.md`
+- [ ] **Dec 6:** feature freeze
+
+## After the MVP is deployed
 
 **Plan and shopping**
 - [ ] `domain/` plan builder suggesting a set of meals that maximizes ingredient overlap — **with unit tests**
@@ -91,13 +106,7 @@ Also submit the portfolio link with an updated Artifact 5 card at the end of eac
 - [ ] Per-item price entry; cost per serving and weekly total (**unit tests** for edge cases)
 - [ ] Weekly budget setting + warning when the plan exceeds it
 
-**Polish**
-- [ ] Empty states for every screen; first-run onboarding (pick equipment, add a few items)
-- [ ] Check layout on phone and desktop; basic accessibility pass
-- [ ] Incorporate tester feedback; log it in `LOG.md`
-- [ ] **Dec 6:** feature freeze
-
-## AI receipt scan (only if Phase 2 finishes early; otherwise stretch)
+## AI receipt scan (after the MVP)
 
 - [ ] Choose backend platform; record in `LOG.md`
 - [ ] Backend endpoint: accepts an image, calls the AI model with the key from an environment secret, returns structured JSON (name, quantity, unit, category, price)
@@ -109,14 +118,14 @@ Also submit the portfolio link with an updated Artifact 5 card at the end of eac
 
 ## Demo and wrap-up (Dec 7–13)
 
-- [ ] Demo script (3–5 min): problem → live demo (add item, use-soon, suggestions, plan) → how I directed the agent → what I learned
+- [ ] Demo script (3–5 min): problem → live demo (sign in, add item, use-soon, suggestions if built) → how I directed the agent → what I learned
 - [ ] Record a short backup demo video in case of live-demo problems
 - [ ] Clean up README: what it is, live link, screenshots, how to build, architecture summary
 - [ ] Fill in portfolio card and submit on Canvas
 
 ## Stretch goals (after the core is solid)
 
-- Accounts and cross-device sync: sign-in, cloud database, offline-first sync, conflict handling, privacy policy update, import of existing local data (swap in a synced implementation of the repository interfaces)
+- PWA support (best first stretch item): web manifest + service worker so the app is installable and loads offline; decide tooling when started
 - Native Android app (or a PWA wrapper such as a Trusted Web Activity); would reintroduce Play Console and its tester requirements
 - AI receipt scan (if not done above)
 - "Money saved" stat: value of expiring items that got used
@@ -131,10 +140,10 @@ Also submit the portfolio link with an updated Artifact 5 card at the end of eac
 
 | Risk | Mitigation |
 |---|---|
-| Only about two weeks of build time before Dec 7 | Feature freeze on Dec 6; receipt scan moved to optional; decisions made quickly in Phase 0 |
+| Accounts and cloud storage in the MVP leave little build time before Dec 7 | Deploy first; Firebase provides auth and offline sync out of the box; meals only if time allows; plan, shopping, and costs come after the MVP |
 | Learning a new language/framework (Java background) | Have the agent explain new concepts; keep logic in plain `domain/` modules that feel like Java |
 | Web notifications unreliable, especially on iPhone | In-app "use soon" list is the baseline; push is a stretch |
-| Browser storage can be cleared | Tell users it's stored on their device; consider export/import as a later feature |
+| Firebase or Google sign-in setup problems (consent screen, authorized domains, security rules) | Set up the Firebase project at the start of Phase 1; test sign-in on the deployed URL early |
 | Recipe data takes too long to write | Start with 30 recipes; have the agent draft entries, then review and fix them yourself |
 | AI receipt parsing is unreliable | Always show a review/edit screen; manual entry remains the main path |
 | Fewer testers than hoped | Anyone with the link can test; swap testing with classmates |

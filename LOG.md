@@ -19,6 +19,45 @@ A running log of plans, decisions, and changes. Add a new entry at the **top** a
 
 ---
 
+## 2026-11-28 — Decisions: accounts in the MVP, Firebase, CI/CD, trimmed scope
+
+**Goal:** Respond to the wish for Google sign-in accounts and decide how that fits the schedule.
+**Done:**
+- Compared accounts-as-stretch vs. accounts-in-MVP; compared Firebase vs. Supabase
+- Updated `CLAUDE.md`, `PLAN.md`, and `README.md` for the new scope and stack
+**Decisions:**
+- **Accounts in the MVP, with deploy-first sequencing.** Preference: get something deployed first, then add features. Revised MVP: Google sign-in, cloud-stored pantry, Use it soon list; meal suggestions only if time allows before Dec 6. Weekly plan, shopping list, costs, and receipt scan move to after the MVP.
+- **Firebase (Authentication + Firestore).** Google sign-in is built in, and Firestore's offline cache removes the need to write sync code. It works with a Vite single-page app on Vercel. Supabase was the alternative (SQL, row-level security) but sync would be hand-written.
+- **Firebase does not replace Vercel.** Vercel still hosts the app; Firebase provides only auth and the database.
+- **Dexie dropped.** The repository interfaces now get a Firestore implementation first, plus an in-memory fake for tests. This reverses the earlier local-first, no-accounts decision.
+- **CI/CD: Vercel deploys + GitHub Actions checks**, with branch protection on `main` so failing checks block merges.
+- **Routing still open** (React Router, as a single-page app, is the candidate).
+**Agent notes:** Accounts add real setup (Google consent screen, authorized domains, security rules) and a privacy policy requirement; scheduled the Firebase project setup for the start of Phase 1.
+**Next:** Decide routing, then scaffold the project one file at a time and deploy a "hello world" to Vercel.
+**Blockers:** None.
+
+---
+
+## 2026-11-28 — Decisions: storage, testing, linting, hosting; PWA to stretch
+
+**Goal:** Continue Phase 0 decisions in a batch to catch up on the schedule.
+**Done:**
+- Compared options for local storage, PWA tooling, testing/linting, hosting, and CI/CD; also compared Next.js against the chosen stack
+- Recorded the decisions below in `CLAUDE.md`, `PLAN.md`, and `README.md`
+**Decisions:**
+- **Local storage: Dexie** (behind the repository interfaces). Typed tables, live queries, and versioned upgrades.
+- **Testing: Vitest + React Testing Library. Linting: ESLint + Prettier.** Vitest shares Vite's config; ESLint + Prettier is the hiring-standard setup.
+- **Hosting: Vercel**, static Vite build. Vercel hosts Vite as well as Next.js, so this does not require Next.js. Free tier is non-commercial only, fine for the course and portfolio.
+- **Stayed with Vite rather than Next.js from the start.** Next.js's strengths (server rendering, API routes, a backend in one project) don't help a local-first app, and the extra server/client complexity is risky before the Dec 6 freeze. Its official PWA guide covers manifest and push only; offline caching still needs Serwist. A move to Next.js remains realistic if sync is built.
+- **PWA moved to a stretch goal** (best first stretch item). A hosted web app is enough for the MVP. Without a service worker the app can't load offline or be installed, but data is still stored locally in the browser. `vite-plugin-pwa` is the candidate tooling.
+- **AI backend candidate updated** to Vercel Functions, since the app is on Vercel.
+**Schedule note:** The Nov 24 target (stack decided, project scaffolded, live "hello world") and the Nov 29 target (Pantry + Use soon live) have slipped. Feature freeze (Dec 6) and show and tell (Dec 7) are unchanged, so Phase 2 scope may need trimming.
+**Agent notes:** I overstated two things and corrected them: Next.js does have an official PWA guide (manifest and push), and offline caching is useful but not "the piece Pantry needs most".
+**Next:** Decide routing and CI/CD, then scaffold the project one file at a time and deploy a "hello world" to Vercel.
+**Blockers:** None.
+
+---
+
 ## 2026-11-22 — Decision: build tool
 
 **Goal:** Make the third Phase 0 technology decision (`PLAN.md`).

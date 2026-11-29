@@ -2,7 +2,7 @@
 
 **Know what's in your kitchen, use it before it goes bad, and eat well on a budget with the equipment you actually have.**
 
-Pantry is an installable web app (PWA) for students and anyone cooking on a tight budget. It runs in the browser on any phone or computer, and can be added to your home screen. It tracks your pantry and expiry dates, shows what to use soon, suggests meals you can make from what you already have with the equipment you own, and plans a one-trip weekly shop.
+Pantry is a web app for students and anyone cooking on a tight budget. It runs in the browser on any phone or computer. It tracks your pantry and expiry dates, shows what to use soon, suggests meals you can make from what you already have with the equipment you own, and plans a one-trip weekly shop.
 
 > 🚧 **Status:** In active development (November–December 2026). Not deployed yet. See [PLAN.md](PLAN.md) for progress.
 
@@ -12,13 +12,15 @@ Pantry is an installable web app (PWA) for students and anyone cooking on a tigh
 
 | Feature | Status |
 |---|---|
+| **Google sign-in** — your pantry follows you across devices | Planned · Phase 1 |
 | **Pantry** — track items, quantities, location (fridge/freezer/pantry), and expiry dates | Planned · Phase 1 |
 | **Use it soon** — list of items about to expire | Planned · Phase 1 |
-| **Meal suggestions** — recipes ranked by what's in your pantry, prioritizing expiring items, filtered by your equipment | Planned · Phase 2 |
-| **Weekly meal-prep plan** — pick meals that share ingredients so one shopping trip covers the week | Planned · Phase 2 |
-| **Smart shopping list** — only what's missing from your plan | Planned · Phase 2 |
-| **Cost tracking** — cost per serving and a weekly budget | Planned · Phase 2 |
+| **Meal suggestions** — recipes ranked by what's in your pantry, prioritizing expiring items, filtered by your equipment | Planned · if time allows |
+| **Weekly meal-prep plan** — pick meals that share ingredients so one shopping trip covers the week | Planned · after MVP |
+| **Smart shopping list** — only what's missing from your plan | Planned · after MVP |
+| **Cost tracking** — cost per serving and a weekly budget | Planned · after MVP |
 | **Receipt scan (AI)** — photograph a receipt and review the items it finds before adding them to your pantry | Stretch |
+| **PWA support** — install to your home screen and load offline | Stretch |
 | **Native Android app** | Stretch |
 
 Update this table as features ship.
@@ -37,7 +39,7 @@ _Coming soon._
 
 ## Try it
 
-_Live link coming soon._ Once deployed, open the link in any modern browser. On a phone, use "Add to Home Screen" (or "Install app") to run it like a native app. It works offline after the first load.
+_Live link coming soon._ Once deployed, open the link in any modern browser on a phone or computer. Installing it to your home screen and loading it offline are planned as a later PWA upgrade.
 
 Feedback is welcome through the in-app **Send feedback** link.
 
@@ -46,11 +48,14 @@ Feedback is welcome through the in-app **Send feedback** link.
 The delivery model is decided; most tooling is not. Choices are made one at a time and recorded in [LOG.md](LOG.md).
 
 **Decided**
-- Installable PWA (web app manifest + service worker), usable on any device
-- Local-first: data is stored in the browser, no account required
+- Web app hosted on Vercel, usable on any device (PWA support is a stretch goal)
+- TypeScript, React, and Vite
+- Firebase for Google sign-in and per-user cloud storage (Firestore), so data follows you across devices
+- CI: Vercel deploys plus GitHub Actions checks on every pull request
+- Testing with Vitest and React Testing Library; linting with ESLint and Prettier
 - AI features go through a small serverless backend that holds the API key, so no secrets ship in the app
 
-**To be decided:** language, UI framework, build tool, local storage library, PWA tooling, testing and linting, hosting and CI/CD, AI backend platform. See "Not yet decided" in [CLAUDE.md](CLAUDE.md).
+**To be decided:** routing, AI backend platform, PWA tooling (stretch). See "Not yet decided" in [CLAUDE.md](CLAUDE.md).
 
 ## Project structure
 
@@ -60,7 +65,7 @@ Provisional, until the stack is chosen:
 src/
   features/       One folder per feature (pantry, use-soon, meals, plan, settings)
   components/     Shared UI components
-  data/           Local database and repositories
+  data/           Repository interfaces and Firestore implementations
   domain/         Pure logic (recipe matching, plan building, cost math)
   api/            Client for the AI backend
 public/
@@ -91,7 +96,7 @@ The app works without the backend. Only the receipt-scan feature needs it.
 
 ## Privacy
 
-- Pantry data is stored **only in your browser, on your device**. Clearing site data removes it.
+- Pantry data will be stored under your Google account in Firebase (Firestore), protected by per-user access rules, with a local cache in your browser for offline use.
 - If receipt scanning is added, photos are sent to the backend **only when you tap "Scan receipt"**. They are processed to extract items and are not stored.
 - Full policy: [docs/privacy-policy.md](docs/privacy-policy.md) _(to be written)_
 
