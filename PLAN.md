@@ -2,15 +2,18 @@
 
 Plan for Pantry, a web app hosted on Vercel (PWA support is a stretch goal). Check items off as they're done. If dates slip, move tasks, don't delete them, and note why in `LOG.md`.
 
-Technology choices are listed as **decisions** (see "Not yet decided" in `CLAUDE.md`). Each decision gets 2–3 options from Claude with a recommendation; the developer picks; it's recorded in `LOG.md`. Feature items below are written to be stack-neutral until then.
+Technology choices are listed as **decisions**. Each decision gets 2–3 options from Claude with a recommendation; the developer picks; it's recorded in `LOG.md` and `CLAUDE.md`. All decisions are made except the AI backend platform and PWA tooling (see "Not yet decided" in `CLAUDE.md`).
 
 ## Key dates
 
 | Date | Milestone |
 |---|---|
 | Sun Nov 22 | Switched from Android/Play Store to a PWA; plan rewritten |
-| **Tue Dec 1** | **Project scaffolded, CI set up, "hello world" live on Vercel (original target Nov 24 slipped)** |
+| **Tue Nov 24** | **Stack decided, project scaffolded, "hello world" live at a public URL with CI/CD** |
 | Thu Nov 26 | Thanksgiving — plan for a light day |
+| Sun Nov 29 | Phase 0 stack decisions complete (all but AI backend platform and PWA tooling) |
+| **Mon Nov 30** | **Scaffolding done before Dec 1: project, ESLint/Prettier, Vitest, and CI set up** |
+| **Tue Dec 1** | **"Hello world" live on Vercel; branch protection on `main`** |
 | **Fri Dec 4** | **Google sign-in, cloud pantry, and Use soon live; link sent to testers (original target Nov 29 slipped)** |
 | **Sun Dec 6** | **Feature freeze: meal suggestions only if time allows; tester feedback incorporated** |
 | **Mon Dec 7** | **Final show and tell in class** |
@@ -27,11 +30,11 @@ Also submit the portfolio link with an updated Artifact 5 card at the end of eac
 
 ---
 
-## Phase 0 — Decisions and setup (Nov 22–24)
+## Phase 0 — Decisions and setup (Nov 22–Dec 1)
 
 **Housekeeping**
-- [ ] Review and approve the rewritten `CLAUDE.md`, `PLAN.md`, `README.md`, `LOG.md`
-- [ ] Fix `README.md` (no "closed testing" claim; correct clone path)
+- [x] Review and approve the rewritten `CLAUDE.md`, `PLAN.md`, `README.md`, `LOG.md`
+- [x] Fix `README.md` (no "closed testing" claim; correct clone path)
 
 **Decisions** (one at a time; options + recommendation, then record in `LOG.md`)
 - [x] Language: TypeScript (strict)
@@ -44,15 +47,17 @@ Also submit the portfolio link with an updated Artifact 5 card at the end of eac
 - [x] Hosting and CI/CD: Vercel deploys + GitHub Actions checks
 - [ ] AI backend platform (can wait until the AI phase)
 
-**Setup**
-- [ ] Create the project; add `.gitignore` (Node template + `.env*`, `.dev.vars`)
-- [ ] Set up project layout from `CLAUDE.md` (revised after the decisions)
-- [ ] CI: run type check, lint, and tests on every push (GitHub Actions)
+**Setup** (one step at a time; stop after each so it can be verified; work on a branch and wait for the PR to be merged). Target: scaffolding through CI done by Nov 30, before Dec 1; Vercel deploy and branch protection by Dec 1.
+- [ ] Create the Vite + React + TypeScript project at the repo root; add `.gitignore` (Node template + `.env*`, `.dev.vars`)
+- [ ] Add ESLint and Prettier (confirm each package before installing)
+- [ ] Add Vitest and React Testing Library with one trivial passing test
+- [ ] CI: GitHub Actions workflow running type check, lint, and tests on every push and PR
+- [ ] Connect the repo to Vercel; deploy a "hello world" page and confirm it loads on a phone
 - [ ] Branch protection on `main` requiring the CI checks
-- [ ] Create the Firebase project; enable Google sign-in; add authorized domains (localhost and the Vercel URL)
-- [ ] Deploy to the chosen host; confirm a public URL loads on a phone
-- [ ] App shell with four tabs: Pantry, Use Soon, Meals, Settings
-- [ ] Recruit testers (aim for 5–10 people, any device); collect contacts privately, not in the repo
+- [ ] Decide whether the repo is public (simplifies branch protection and Actions limits on the free plan)
+- [ ] Set up the project layout from `CLAUDE.md` and the app shell (React Router tabs: Pantry, Use Soon, Settings; Meals added if Phase 2 happens)
+- [ ] Create the Firebase project (free Spark plan); enable Google sign-in; add authorized domains (localhost and the Vercel URL)
+- [ ] Recruit testers (aim for 5–10 people with Google accounts, any device); collect contacts privately, not in the repo
 
 ## Phase 1 — Accounts, Pantry, and Use it soon (Dec 1–4)
 
@@ -129,10 +134,9 @@ Also submit the portfolio link with an updated Artifact 5 card at the end of eac
 
 - PWA support (best first stretch item): web manifest + service worker so the app is installable and loads offline; decide tooling when started
 - Native Android app (or a PWA wrapper such as a Trusted Web Activity); would reintroduce Play Console and its tester requirements
-- AI receipt scan (if not done above)
 - "Money saved" stat: value of expiring items that got used
 - AI fuzzy matching of free-text pantry items to recipe ingredients
-- Shared pantry for roommates (needs accounts + sync)
+- Shared pantry for roommates (builds on accounts; needs sharing rules in Firestore)
 - Potluck/group meal coordinator
 - Barcode scanning for adding items
 - Larger recipe set from a free recipe API
@@ -149,4 +153,5 @@ Also submit the portfolio link with an updated Artifact 5 card at the end of eac
 | Recipe data takes too long to write | Start with 30 recipes; have the agent draft entries, then review and fix them yourself |
 | AI receipt parsing is unreliable | Always show a review/edit screen; manual entry remains the main path |
 | Fewer testers than hoped | Anyone with the link can test; swap testing with classmates |
-| Scope creep | Anything outside Phases 0–2 goes to Stretch |
+| Scope creep | Anything outside Phases 0–2 waits until the MVP is deployed; the after-MVP list and stretch goals are not started early |
+| Free-tier limits or terms change (Vercel Hobby is non-commercial; Firebase Spark has daily quotas) | Recheck limits when each service is set up; stay on free plans; cap spending on the AI API if receipt scan is built |

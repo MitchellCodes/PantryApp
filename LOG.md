@@ -19,6 +19,26 @@ A running log of plans, decisions, and changes. Add a new entry at the **top** a
 
 ---
 
+## 2026-11-29 — Documentation audit and process notes
+
+**Goal:** Make `CLAUDE.md`, `PLAN.md`, `README.md`, and this log consistent with every decision so far, and capture session context that was missing.
+**Done:**
+- Audited all four files against the decisions and fixed stale wording: "provisional" and "stack-neutral" notes, the Next.js trigger (now server features or public searchable pages, not sync), tester requirements (a Google account is needed), the roadmap, and the Phase 0 heading and housekeeping checkboxes
+- Reordered `PLAN.md` Setup to match the planned scaffold sequence (project, ESLint/Prettier, Vitest/RTL, CI, Vercel deploy, branch protection, repo visibility, layout and shell, Firebase, testers)
+- Added a Current status section and working-style rules to `CLAUDE.md`
+- Fixed a `CLAUDE.md` formatting bug (two bullets merged into one line by an earlier edit); PRs 1–4 are merged
+**Decisions and context:**
+- **Free-tier check:** the MVP can run on free tiers: Vercel Hobby (non-commercial use only), Firebase Authentication with Google sign-in, Firestore on the Spark plan (daily quotas), and GitHub. The AI model API for receipt scan is the only planned paid piece. Limits were not rechecked against current pricing pages and should be verified at setup. GitHub branch protection and Actions minutes on a private repo may need a paid plan, so repo visibility is now a Setup item.
+- **Line endings:** Git warns that LF will become CRLF because the machine has `core.autocrlf=true` and edits are written with LF. A `.gitattributes` fix was tried and reverted at the developer's request; the repository stores LF either way, so downloads on any OS are unaffected.
+- **Process:** doc changes go through branches and PRs that the developer merges. Dependent work waits for the merge confirmation, local `main` is synced, and Claude asks again before starting scaffolding.
+- **Scope boundaries unchanged:** MVP is Google sign-in, cloud pantry, and Use it soon, with meals only if time allows; plan, shopping, costs, receipt scan, PWA, and Android come after.
+**Agent notes:** Two earlier claims were corrected during the session (Next.js has an official PWA guide covering manifest and push, and offline caching is useful but was overstated as the most important feature). Pushing to a branch whose PR had already merged caused GitHub to open an extra PR (PR 2).
+**Tester feedback:** None yet.
+**Next:** Ask before starting. Then scaffold Setup step 1 (Vite + React + TypeScript project and `.gitignore`) on a branch, one step at a time. In parallel the developer can create the Vercel account and the Firebase project and recruit testers. Target: scaffolding (project, lint, tests, CI) done by Nov 30, before Dec 1; Vercel "hello world" and branch protection by Dec 1. The original Nov 24 row in `PLAN.md` was left as written (it was missed).
+**Blockers:** None.
+
+---
+
 ## 2026-11-29 — Decision: landing page
 
 **Goal:** Decide whether the app needs any public page beyond the signed-in screens.
@@ -77,7 +97,7 @@ A running log of plans, decisions, and changes. Add a new entry at the **top** a
 - Compared options for local storage, PWA tooling, testing/linting, hosting, and CI/CD; also compared Next.js against the chosen stack
 - Recorded the decisions below in `CLAUDE.md`, `PLAN.md`, and `README.md`
 **Decisions:**
-- **Local storage: Dexie** (behind the repository interfaces). Typed tables, live queries, and versioned upgrades.
+- **Local storage: Dexie** (behind the repository interfaces). Typed tables, live queries, and versioned upgrades. *Superseded the same day: replaced by Firebase when accounts moved into the MVP (see the accounts entry above).*
 - **Testing: Vitest + React Testing Library. Linting: ESLint + Prettier.** Vitest shares Vite's config; ESLint + Prettier is the hiring-standard setup.
 - **Hosting: Vercel**, static Vite build. Vercel hosts Vite as well as Next.js, so this does not require Next.js. Free tier is non-commercial only, fine for the course and portfolio.
 - **Stayed with Vite rather than Next.js from the start.** Next.js's strengths (server rendering, API routes, a backend in one project) don't help a local-first app, and the extra server/client complexity is risky before the Dec 6 freeze. Its official PWA guide covers manifest and push only; offline caching still needs Serwist. A move to Next.js remains realistic if sync is built.

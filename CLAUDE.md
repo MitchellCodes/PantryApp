@@ -24,6 +24,12 @@ Stretch goals (only after the web app is live and stable): PWA support (installa
 
 This is a five-week course project (TCSS 490 Artifact 5) and a portfolio piece. A live, working, well-documented deployment matters more than feature count.
 
+## Current status (as of 2026-11-29)
+
+- Planning and stack decisions are done except the AI backend platform and PWA tooling (both can wait). No code or project exists yet.
+- Next: scaffold Vite + React + TypeScript one step at a time (see Setup in `PLAN.md`), with the developer verifying each step before the next.
+- Dates: scaffolding (project, ESLint/Prettier, Vitest, CI) done by Nov 30, before Dec 1; "hello world" live on Vercel by Dec 1; sign-in, cloud pantry, and Use it soon live by Dec 4; feature freeze Dec 6; show and tell Dec 7; artifact due Dec 13. The original Nov 24 target (stack decided, scaffolded, live) was missed and `PLAN.md` still lists it as written.
+
 ## Stack
 
 ### Confirmed
@@ -33,7 +39,7 @@ This is a five-week course project (TCSS 490 Artifact 5) and a portfolio piece. 
 - **AI backend:** small serverless function in `/backend` that holds the API key (see Security); platform not yet chosen
 - **Language:** TypeScript with `strict` mode on (decided 2026-11-22)
 - **UI framework:** React with function components and hooks (decided 2026-11-22; chosen for the largest job market and ecosystem)
-- **Build tool:** Vite (decided 2026-11-22; best fit for a client-side single-page app). A later move to Next.js is possible if cross-device sync is built; the framework-isolation rules in Conventions exist to keep that move cheap.
+- **Build tool:** Vite (decided 2026-11-22; best fit for a client-side single-page app). A later move to Next.js is possible if server-side features or public, searchable pages are added; the framework-isolation rules in Conventions exist to keep that move cheap.
 - **Auth and database:** Firebase (Authentication with Google sign-in + Firestore), behind repository interfaces (decided 2026-11-28). Dexie is not used. Vercel stays the host; Firebase Hosting is not used.
 - **CI/CD:** Vercel git deploys (production from `main`, previews per PR) plus GitHub Actions checks (type check, lint, tests), with branch protection on `main` requiring the checks (decided 2026-11-28)
 - **Testing:** Vitest + React Testing Library (decided 2026-11-28)
@@ -53,7 +59,7 @@ Do not add any library without asking first. When you suggest one, say why and w
 
 ## Project layout
 
-*Provisional: assumes the candidate stack above. Revise once the open decisions are made.*
+*Provisional until the project is scaffolded; revise to match what is actually built.*
 
 ```
 src/
@@ -76,7 +82,7 @@ Keep business logic in `domain/` so it can be unit-tested without a browser.
 
 ## Commands
 
-*Provisional: exact scripts depend on the tooling decisions above and will be confirmed once the project is scaffolded.*
+*Provisional: exact scripts will be confirmed once the project is scaffolded.*
 
 - Dev server: `npm run dev`
 - Production build: `npm run build`
@@ -114,17 +120,19 @@ Run tests, lint, and type check before saying a task is done. If something can't
 
 ## Working style
 
-- **Do not build or scaffold anything unless the developer asks.** Reading and summarizing are fine without asking.
+- **Do not build or scaffold anything unless the developer asks.** Reading and summarizing are fine without asking. Ask again before starting scaffolding or a new phase.
+- **Work on a branch, never directly on `main`.** Commit and push the branch; the developer opens and merges the PR. Work that depends on a change waits until the developer confirms the merge, then sync local `main` before continuing.
 - **Implement one class/module/file at a time** and stop so the developer can verify the output before moving to the next.
 - Before writing code for a non-trivial task, briefly state the plan and which files you'll touch.
 - Prefer finishing one vertical slice (data → domain → UI → test) over scaffolding many half-built features, but still one file at a time within the slice.
 - If a task in `PLAN.md` turns out to be bigger than expected, stop and propose how to split it.
 - Ask before: adding dependencies, changing the database schema, changing architecture, or deleting files.
-- At the end of each session, append an entry to `LOG.md` (see the template there) and check off completed items in `PLAN.md`.
+- At the end of each session, append an entry to `LOG.md` (see the template there) and check off completed items in `PLAN.md`, and refresh the Current status section above.
 
 ## Release context
 
 - Distribution: a public web deployment on Vercel with a live URL, auto-deployed from `main` via CI. No app store and no tester minimums.
-- Testers are anyone with the link; feedback goes through an in-app "Send feedback" link.
+- Testers are anyone with the link and a Google account (sign-in is required); feedback goes through an in-app "Send feedback" link.
 - Keep `main` deployable at all times; use branch preview deploys to check changes before merging.
+- Cost: the MVP runs on free tiers (Vercel Hobby for non-commercial use, the Firebase Spark plan, GitHub). Stay on those plans. The AI model API for receipt scan is the only planned paid piece and needs a spending cap. Free-tier limits change, so recheck them when each service is set up.
 - Android app (stretch): only after the web app is stable. A native build or a PWA wrapper (e.g. Trusted Web Activity) would be decided then and recorded in `LOG.md`.
