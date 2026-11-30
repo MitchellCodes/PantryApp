@@ -19,6 +19,23 @@ A running log of plans, decisions, and changes. Add a new entry at the **top** a
 
 ---
 
+## 2026-11-29 — Add ESLint and Prettier
+
+**Goal:** Setup step 2 in `PLAN.md`: add ESLint and Prettier.
+**Done:**
+- Pinned TypeScript to `~6.0.3` (PR 7); `typescript-eslint` supports only TypeScript below 6.1.0 and the template had installed 7.x
+- Installed eight dev-only packages: `eslint`, `@eslint/js`, `typescript-eslint`, `eslint-plugin-react-hooks`, `eslint-plugin-react-refresh`, `globals`, `prettier`, `eslint-config-prettier`. They bring about 130 transitive packages; `npm audit` reports 0 vulnerabilities
+- Added `eslint.config.js` (flat config) and the `lint` script; confirmed a probe file with an unused variable and `any` is flagged
+- Added `.prettierrc` (no semicolons, single quotes, `endOfLine: auto`), `.prettierignore` (dist, node_modules, lockfile, Markdown) and the `format` and `format:check` scripts; confirmed a badly formatted probe file fails the check
+- `npm run lint`, `format:check`, `typecheck` and `build` all pass
+**Decisions:** Stayed with ESLint + Prettier rather than Biome (more familiar to employers, reference React hooks rules; Biome's no-TypeScript-conflict advantage was small once TypeScript was pinned). Markdown files are not covered by Prettier for now. Move back to TypeScript 7 once `typescript-eslint` supports it.
+**Agent notes:** The peer-dependency check before installing caught the TypeScript conflict. Each config was verified with a deliberate bad file, then removed, since a clean pass alone does not show the tool is running.
+**Tester feedback:** None yet.
+**Next:** After the PR is merged and local `main` is synced, add Vitest and React Testing Library with one trivial passing test (confirm packages first).
+**Blockers:** None.
+
+---
+
 ## 2026-11-29 — Scaffold the Vite + React + TypeScript project
 
 **Goal:** Setup step 1 in `PLAN.md`: create the Vite + React + TypeScript project at the repo root with a `.gitignore`.

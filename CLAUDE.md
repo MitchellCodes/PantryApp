@@ -26,8 +26,8 @@ This is a five-week course project (TCSS 490 Artifact 5) and a portfolio piece. 
 
 ## Current status (as of 2026-11-29)
 
-- Planning and stack decisions are done except the AI backend platform and PWA tooling (both can wait). The Vite + React + TypeScript project is scaffolded (Setup step 1, on a branch awaiting merge); it still shows the template's demo page.
-- Next: add ESLint and Prettier, then Vitest, then CI, one step at a time (see Setup in `PLAN.md`), with the developer verifying each step before the next. On Windows PowerShell use `npm.cmd` if script execution is disabled.
+- Planning and stack decisions are done except the AI backend platform and PWA tooling (both can wait). The Vite + React + TypeScript project is scaffolded and merged (Setup step 1); it still shows the template's demo page. ESLint and Prettier are configured (Setup step 2, on a branch awaiting merge); TypeScript is pinned to 6.0.x because `typescript-eslint` does not yet support 7.
+- Next: add Vitest, then CI, one step at a time (see Setup in `PLAN.md`), with the developer verifying each step before the next. On Windows PowerShell use `npm.cmd` if script execution is disabled.
 - Dates: scaffolding (project, ESLint/Prettier, Vitest, CI) done by Nov 30, before Dec 1; "hello world" live on Vercel by Dec 1; sign-in, cloud pantry, and Use it soon live by Dec 4; feature freeze Dec 6; show and tell Dec 7; artifact due Dec 13. The original Nov 24 target (stack decided, scaffolded, live) was missed and `PLAN.md` still lists it as written.
 
 ## Stack
