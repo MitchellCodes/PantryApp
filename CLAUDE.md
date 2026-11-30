@@ -28,11 +28,12 @@ This is a five-week course project (TCSS 490 Artifact 5) and a portfolio piece. 
 
 ### Confirmed
 
-- **Delivery:** web app hosted online, usable in the browser on any device. PWA support (manifest + service worker for install and offline loading) and a native Android app are stretch goals only.- **Persistence model:** per-user cloud storage with Google sign-in (Firebase Authentication + Firestore, using Firestore's offline cache); no guest mode in the MVP (decided 2026-11-28, replacing the earlier local-first/no-accounts plan)
+- **Delivery:** web app hosted online, usable in the browser on any device. PWA support (manifest + service worker for install and offline loading) and a native Android app are stretch goals only.
+- **Persistence model:** per-user cloud storage with Google sign-in (Firebase Authentication + Firestore, using Firestore's offline cache); no guest mode in the MVP (decided 2026-11-28, replacing the earlier local-first/no-accounts plan)
 - **AI backend:** small serverless function in `/backend` that holds the API key (see Security); platform not yet chosen
 - **Language:** TypeScript with `strict` mode on (decided 2026-11-22)
 - **UI framework:** React with function components and hooks (decided 2026-11-22; chosen for the largest job market and ecosystem)
-- **Build tool:** Vite (decided 2026-11-22; best fit for a client-side, offline-first PWA). A later move to Next.js is possible if cross-device sync is built; the framework-isolation rules in Conventions exist to keep that move cheap.
+- **Build tool:** Vite (decided 2026-11-22; best fit for a client-side single-page app). A later move to Next.js is possible if cross-device sync is built; the framework-isolation rules in Conventions exist to keep that move cheap.
 - **Auth and database:** Firebase (Authentication with Google sign-in + Firestore), behind repository interfaces (decided 2026-11-28). Dexie is not used. Vercel stays the host; Firebase Hosting is not used.
 - **CI/CD:** Vercel git deploys (production from `main`, previews per PR) plus GitHub Actions checks (type check, lint, tests), with branch protection on `main` requiring the checks (decided 2026-11-28)
 - **Testing:** Vitest + React Testing Library (decided 2026-11-28)
