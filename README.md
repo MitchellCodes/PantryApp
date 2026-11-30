@@ -45,7 +45,7 @@ Feedback is welcome through the in-app **Send feedback** link.
 
 ## Tech stack
 
-The delivery model is decided; most tooling is not. Choices are made one at a time and recorded in [LOG.md](LOG.md).
+Most of the stack is decided. Choices were made one at a time and are recorded in [LOG.md](LOG.md).
 
 **Decided**
 - Web app hosted on Vercel, usable on any device (PWA support is a stretch goal)
@@ -59,7 +59,7 @@ The delivery model is decided; most tooling is not. Choices are made one at a ti
 
 ## Project structure
 
-Provisional, until the stack is chosen:
+Provisional, until the project is scaffolded:
 
 ```
 src/
@@ -79,7 +79,7 @@ Business logic lives in `domain/` with no UI or browser dependencies, so it's co
 
 ## Building from source
 
-_Instructions will be added once the project is scaffolded and the stack is chosen._ The expected shape is: clone the repo, install dependencies, and run a dev server, plus commands for tests, lint, and a production build.
+_Instructions will be added once the project is scaffolded._ The expected shape is: clone the repo, install dependencies, and run a dev server, plus commands for tests, lint, and a production build.
 
 ```bash
 git clone <repo-url>
@@ -110,7 +110,7 @@ This app is my final project ("The Moonshot") for **TCSS 490: Generative AI and 
 
 ## Roadmap
 
-After the course project, possible next steps include a native Android app, AI receipt scanning, a shared pantry for roommates, a potluck/group meal planner, barcode scanning, a larger recipe library, and push reminders. See the Stretch goals section in [PLAN.md](PLAN.md).
+Once the MVP (sign-in, pantry, Use it soon) is deployed, the next features are meal suggestions (if not already done), the weekly plan, the shopping list, and cost tracking. After that: AI receipt scanning and PWA support (install and offline loading). Further out: a native Android app, a shared pantry for roommates, a potluck/group meal planner, barcode scanning, a larger recipe library, and push reminders. See [PLAN.md](PLAN.md).
 
 ## License
 
