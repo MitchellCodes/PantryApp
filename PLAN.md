@@ -48,7 +48,7 @@ Also submit the portfolio link with an updated Artifact 5 card at the end of eac
 - [ ] AI backend platform (can wait until the AI phase)
 
 **Setup** (one step at a time; stop after each so it can be verified; work on a branch and wait for the PR to be merged). Target: scaffolding through CI done by Nov 30, before Dec 1; Vercel deploy and branch protection by Dec 1.
-- [ ] Create the Vite + React + TypeScript project at the repo root; add `.gitignore` (Node template + `.env*`, `.dev.vars`)
+- [x] Create the Vite + React + TypeScript project at the repo root; add `.gitignore` (Node template + `.env*`, `.dev.vars`)
 - [ ] Add ESLint and Prettier (confirm each package before installing)
 - [ ] Add Vitest and React Testing Library with one trivial passing test
 - [ ] CI: GitHub Actions workflow running type check, lint, and tests on every push and PR
