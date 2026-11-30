@@ -19,6 +19,25 @@ A running log of plans, decisions, and changes. Add a new entry at the **top** a
 
 ---
 
+## 2026-11-29 — Scaffold the Vite + React + TypeScript project
+
+**Goal:** Setup step 1 in `PLAN.md`: create the Vite + React + TypeScript project at the repo root with a `.gitignore`.
+**Done:**
+- Generated the project with `create-vite` (`react-ts` template) in a scratch folder and copied it into the repo root, so the existing `README.md` was not overwritten
+- Turned on `"strict": true` in `tsconfig.app.json` and `tsconfig.node.json` (the template did not set it explicitly)
+- Removed oxlint (the template's linter) and its config, since the decision is ESLint + Prettier (next step); there is no `lint` script yet
+- Added a `typecheck` script (`tsc -b`) to match the commands in `CLAUDE.md`
+- Extended `.gitignore` with `.env*` (keeping `.env.example` allowed) and `.dev.vars`
+- Set the page title to "Pantry"
+- Verified: `npm install`, `npm run typecheck` and `npm run build` pass; the developer ran the dev server and confirmed the demo page loads and its counter works
+**Decisions:** Dependencies are those from the template: `react`, `react-dom`, `vite`, `@vitejs/plugin-react`, `typescript` (installed as `~7.0.2`), and the `@types` packages. The template's demo page is left in place until the app shell step.
+**Agent notes:** The template had changed since the plan was written (oxlint instead of ESLint, no explicit strict mode), so each default was checked against the decisions in `CLAUDE.md` before committing. On Windows PowerShell, `npm` failed because script execution is disabled; `npm.cmd run dev` works without changing any permission.
+**Tester feedback:** None yet.
+**Next:** After the PR is merged and local `main` is synced, add ESLint and Prettier on a new branch, confirming each package before installing.
+**Blockers:** None.
+
+---
+
 ## 2026-11-29 — Documentation audit and process notes
 
 **Goal:** Make `CLAUDE.md`, `PLAN.md`, `README.md`, and this log consistent with every decision so far, and capture session context that was missing.
