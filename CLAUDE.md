@@ -127,6 +127,7 @@ Run tests, lint, and type check before saying a task is done. If something can't
 - Prefer finishing one vertical slice (data → domain → UI → test) over scaffolding many half-built features, but still one file at a time within the slice.
 - If a task in `PLAN.md` turns out to be bigger than expected, stop and propose how to split it.
 - Ask before: adding dependencies, changing the database schema, changing architecture, or deleting files.
+- **Test integrity.** Never change, weaken, skip, or delete an existing test to make it pass, and never edit CI, lint, format, or test configuration (`.github/`, `vite.config.ts`, `eslint.config.js`, `.prettierrc`, `tsconfig*.json`, `src/setupTests.ts`) to get a check to pass. If a test fails, fix the code; if the test itself looks wrong, stop and explain why before touching it. When a change legitimately needs a test or config edit, say so up front and list each such file in the PR description so the developer can review it. For `domain/` logic, write the tests first and wait for the developer to approve them before writing the implementation. CI prints a notice when a PR touches these files; that is a visibility aid, not a lock, and the developer's review of the diff is the real check.
 - At the end of each session, append an entry to `LOG.md` (see the template there) and check off completed items in `PLAN.md`, and refresh the Current status section above.
 
 ## Release context
