@@ -19,6 +19,21 @@ A running log of plans, decisions, and changes. Add a new entry at the **top** a
 
 ---
 
+## 2026-12-02 — CI first run and branch protection
+
+**Goal:** Setup steps 4 and 6 in `PLAN.md`: confirm CI works, then protect `main` so a failing check cannot be merged.
+**Done:**
+- PR 10 (CI workflow) merged. Its first run passed every step of the `ci` job, and the "Review needed" notice appeared as designed because `.github/` changed
+- The developer created a GitHub ruleset named `main ci` in the repository settings. Read back from the GitHub API: enforcement active; target is the default branch; pull request required with 0 approvals; required status check `ci`; force pushes and branch deletion blocked; no bypass actors
+- Checked off the branch protection item in `PLAN.md`; refreshed the Current status and Next lines in `CLAUDE.md`
+**Decisions:** Required approvals left at 0 because PRs come from the developer's own account and cannot be self-approved. "Require branches to be up to date" left off to avoid forced rebases on a solo project. No bypass list, so the rule also applies to the developer and matches the branch-only working style.
+**Agent notes:** Rulesets live in GitHub settings, not in the repo, so this entry and the `CLAUDE.md` status are the only record of the configuration. The first PR after this one is the real test: its merge button should require `ci`.
+**Tester feedback:** None yet.
+**Next:** Connect the repo to Vercel and deploy the "hello world" page (the developer handles sign-in and GitHub access; Vite is detected automatically); confirm it loads on a phone. Then the project layout and app shell, and the Firebase project.
+**Blockers:** None.
+
+---
+
 ## 2026-12-02 — Add CI and a test-integrity rule
 
 **Goal:** Setup step 4 in `PLAN.md`: a GitHub Actions workflow running type check, lint, format check, tests, and build; and guard against agent-written code passing by weakening tests.
