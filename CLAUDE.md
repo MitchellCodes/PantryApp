@@ -26,8 +26,8 @@ This is a five-week course project (TCSS 490 Artifact 5) and a portfolio piece. 
 
 ## Current status (as of 2026-12-02)
 
-- Planning and stack decisions are done except the AI backend platform and PWA tooling (both can wait). The Vite + React + TypeScript project is scaffolded and merged (Setup step 1); it still shows the template's demo page. ESLint and Prettier are configured and merged (Setup step 2); TypeScript is pinned to 6.0.x because `typescript-eslint` does not yet support 7. Vitest and React Testing Library are set up with one placeholder test (Setup step 3, on a branch awaiting merge); `npm test`, `lint`, `format:check`, `typecheck` and `build` all pass.
-- Next: add CI, one step at a time (see Setup in `PLAN.md`), with the developer verifying each step before the next. On Windows PowerShell use `npm.cmd` if script execution is disabled.
+- Planning and stack decisions are done except the AI backend platform and PWA tooling (both can wait). The Vite + React + TypeScript project is scaffolded and merged (Setup step 1); it still shows the template's demo page. ESLint and Prettier are configured and merged (Setup step 2); TypeScript is pinned to 6.0.x because `typescript-eslint` does not yet support 7. Vitest and React Testing Library are set up and merged with one placeholder test (Setup step 3). A GitHub Actions workflow (`.github/workflows/ci.yml`, job `ci`) runs typecheck, lint, format check, tests and build; it is on a branch awaiting merge and has not run yet. The repo is public.
+- Next: merge CI, then turn on branch protection requiring the `ci` check, and connect Vercel, one step at a time (see Setup in `PLAN.md`), with the developer verifying each step before the next. On Windows PowerShell use `npm.cmd` if script execution is disabled.
 - Dates (the Nov 30 scaffolding and Dec 1 Vercel targets have passed; CI, Vercel and branch protection are still open): scaffolding (project, ESLint/Prettier, Vitest, CI) done by Nov 30, before Dec 1; "hello world" live on Vercel by Dec 1; sign-in, cloud pantry, and Use it soon live by Dec 4; feature freeze Dec 6; show and tell Dec 7; artifact due Dec 13. The original Nov 24 target (stack decided, scaffolded, live) was missed and `PLAN.md` still lists it as written.
 
 ## Stack
@@ -127,6 +127,7 @@ Run tests, lint, and type check before saying a task is done. If something can't
 - Prefer finishing one vertical slice (data → domain → UI → test) over scaffolding many half-built features, but still one file at a time within the slice.
 - If a task in `PLAN.md` turns out to be bigger than expected, stop and propose how to split it.
 - Ask before: adding dependencies, changing the database schema, changing architecture, or deleting files.
+- **Test integrity.** Never change, weaken, skip, or delete an existing test to make it pass, and never edit CI, lint, format, or test configuration (`.github/`, `vite.config.ts`, `eslint.config.js`, `.prettierrc`, `tsconfig*.json`, `src/setupTests.ts`) to get a check to pass. If a test fails, fix the code; if the test itself looks wrong, stop and explain why before touching it. When a change legitimately needs a test or config edit, say so up front and list each such file in the PR description so the developer can review it. For `domain/` logic, write the tests first and wait for the developer to approve them before writing the implementation. CI prints a notice when a PR touches these files; that is a visibility aid, not a lock, and the developer's review of the diff is the real check.
 - At the end of each session, append an entry to `LOG.md` (see the template there) and check off completed items in `PLAN.md`, and refresh the Current status section above.
 
 ## Release context

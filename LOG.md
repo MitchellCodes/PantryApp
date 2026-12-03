@@ -19,6 +19,23 @@ A running log of plans, decisions, and changes. Add a new entry at the **top** a
 
 ---
 
+## 2026-12-02 — Add CI and a test-integrity rule
+
+**Goal:** Setup step 4 in `PLAN.md`: a GitHub Actions workflow running type check, lint, format check, tests, and build; and guard against agent-written code passing by weakening tests.
+**Done:**
+- Added `.github/workflows/ci.yml`: one job named `ci` on `ubuntu-latest` with Node 24, triggered on pull requests and pushes to `main`. Steps: `npm ci`, typecheck, lint, format check, test, build. Uses only GitHub's own `actions/checkout@v7` and `actions/setup-node@v7`; permissions limited to `contents: read`
+- Added a PR-only step that prints a notice and a job summary when a PR touches test files, `.github/`, `vite.config.ts`, `eslint.config.js`, `.prettierrc`/`.prettierignore`, `tsconfig*.json`, or `src/setupTests.ts`
+- Added a "Test integrity" rule to `CLAUDE.md`: do not change, weaken, skip, or delete tests or check configuration to make a check pass; tests first (approved by the developer) for `domain/` logic; list any test or config edits in the PR description
+- Confirmed the repo is public, so Actions and branch protection are free; repo visibility item checked off
+- Checked locally: the notice pattern matches the intended files and skips others, and the notice script lists the right file on this branch; Prettier parses the workflow file. The workflow itself has not run yet
+**Decisions:** One job, not several, so branch protection needs only the `ci` check. CI does not stop test tampering because a PR runs its own copy of the workflow and tests; the developer's review of the diff is the real gate, and the notice is a visibility aid. A required second reviewer was rejected because PRs come from the developer's own account, so they cannot approve them.
+**Agent notes:** The developer raised the test-tampering risk before CI was written, which changed the plan (rule plus notice step added). Latest action versions were looked up rather than assumed.
+**Tester feedback:** None yet.
+**Next:** After the PR is merged (its own CI run is the first real test of the workflow) and local `main` is synced, turn on branch protection requiring the `ci` check, then connect the repo to Vercel.
+**Blockers:** None.
+
+---
+
 ## 2026-12-02 — Add Vitest and React Testing Library
 
 **Goal:** Setup step 3 in `PLAN.md`: add Vitest and React Testing Library with one trivial passing test.
