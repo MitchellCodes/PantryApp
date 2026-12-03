@@ -19,6 +19,24 @@ A running log of plans, decisions, and changes. Add a new entry at the **top** a
 
 ---
 
+## 2026-12-02 — Add Vitest and React Testing Library
+
+**Goal:** Setup step 3 in `PLAN.md`: add Vitest and React Testing Library with one trivial passing test.
+**Done:**
+- Installed six dev-only packages after checking peer requirements: `vitest`, `@testing-library/react`, `@testing-library/dom` (required peer, `^10`), `@testing-library/jest-dom`, `@testing-library/user-event`, `jsdom`. `npm audit` reports 0 vulnerabilities. `jsdom` resolved to 29.1.x rather than the newest release; Vitest accepts any version
+- Changed `vite.config.ts` to import `defineConfig` from `vitest/config` and added a `test` block (jsdom environment, setup file)
+- Added `src/setupTests.ts` (loads the jest-dom matchers and cleans up rendered components after each test)
+- Added `test` (`vitest run`) and `test:watch` scripts
+- Added `src/App.test.tsx`, a placeholder that renders the template `App` and checks the counter goes from 0 to 1; confirmed it fails when the expected value is wrong
+- `npm test`, `typecheck`, `lint`, `format:check` and `build` all pass
+**Decisions:** No Vitest globals; tests import `describe`, `it` and `expect` explicitly, so no tsconfig change was needed and the code reads like typed Java tests. The placeholder test is to be replaced when the real app shell replaces the template `App`.
+**Agent notes:** Work resumed after a few days away; state was re-checked (local `main` matched `origin/main`) before continuing. The first `npm test` run with no tests exits with an error by design, so the config and the test were committed separately and verified together.
+**Tester feedback:** None yet.
+**Next:** After the PR is merged and local `main` is synced, add the GitHub Actions workflow (typecheck, lint, format check, tests) on a new branch. The Nov 30 scaffolding target and the Dec 1 Vercel target have passed, so Vercel, branch protection, the app shell and Firebase are now the critical path to the Dec 4 target.
+**Blockers:** None.
+
+---
+
 ## 2026-11-29 — Add ESLint and Prettier
 
 **Goal:** Setup step 2 in `PLAN.md`: add ESLint and Prettier.

@@ -24,11 +24,11 @@ Stretch goals (only after the web app is live and stable): PWA support (installa
 
 This is a five-week course project (TCSS 490 Artifact 5) and a portfolio piece. A live, working, well-documented deployment matters more than feature count.
 
-## Current status (as of 2026-11-29)
+## Current status (as of 2026-12-02)
 
-- Planning and stack decisions are done except the AI backend platform and PWA tooling (both can wait). The Vite + React + TypeScript project is scaffolded and merged (Setup step 1); it still shows the template's demo page. ESLint and Prettier are configured (Setup step 2, on a branch awaiting merge); TypeScript is pinned to 6.0.x because `typescript-eslint` does not yet support 7.
-- Next: add Vitest, then CI, one step at a time (see Setup in `PLAN.md`), with the developer verifying each step before the next. On Windows PowerShell use `npm.cmd` if script execution is disabled.
-- Dates: scaffolding (project, ESLint/Prettier, Vitest, CI) done by Nov 30, before Dec 1; "hello world" live on Vercel by Dec 1; sign-in, cloud pantry, and Use it soon live by Dec 4; feature freeze Dec 6; show and tell Dec 7; artifact due Dec 13. The original Nov 24 target (stack decided, scaffolded, live) was missed and `PLAN.md` still lists it as written.
+- Planning and stack decisions are done except the AI backend platform and PWA tooling (both can wait). The Vite + React + TypeScript project is scaffolded and merged (Setup step 1); it still shows the template's demo page. ESLint and Prettier are configured and merged (Setup step 2); TypeScript is pinned to 6.0.x because `typescript-eslint` does not yet support 7. Vitest and React Testing Library are set up with one placeholder test (Setup step 3, on a branch awaiting merge); `npm test`, `lint`, `format:check`, `typecheck` and `build` all pass.
+- Next: add CI, one step at a time (see Setup in `PLAN.md`), with the developer verifying each step before the next. On Windows PowerShell use `npm.cmd` if script execution is disabled.
+- Dates (the Nov 30 scaffolding and Dec 1 Vercel targets have passed; CI, Vercel and branch protection are still open): scaffolding (project, ESLint/Prettier, Vitest, CI) done by Nov 30, before Dec 1; "hello world" live on Vercel by Dec 1; sign-in, cloud pantry, and Use it soon live by Dec 4; feature freeze Dec 6; show and tell Dec 7; artifact due Dec 13. The original Nov 24 target (stack decided, scaffolded, live) was missed and `PLAN.md` still lists it as written.
 
 ## Stack
 
