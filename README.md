@@ -39,7 +39,7 @@ _Coming soon._
 
 ## Try it
 
-_Live link coming soon._ Once deployed, open the link in any modern browser on a phone or computer. Installing it to your home screen and loading it offline are planned as a later PWA upgrade.
+**Live link:** https://pantry-app-one-rouge.vercel.app/ (currently a placeholder page while the app is built). Open it in any modern browser on a phone or computer. Installing it to your home screen and loading it offline are planned as a later PWA upgrade.
 
 Feedback is welcome through the in-app **Send feedback** link.
 
