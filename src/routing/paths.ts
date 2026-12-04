@@ -1,0 +1,13 @@
+// Route paths for the app, kept in one place. Plain strings with no router
+// imports, so feature code can use them freely.
+export const APP_PATHS = {
+  pantry: '/pantry',
+  useSoon: '/use-soon',
+  settings: '/settings',
+} as const
+
+// A union type of the three path strings: '/pantry' | '/use-soon' | '/settings'.
+// Similar to a Java enum, it lets the compiler reject paths that do not exist.
+export type AppPath = (typeof APP_PATHS)[keyof typeof APP_PATHS]
+
+export const DEFAULT_PATH: AppPath = APP_PATHS.pantry
