@@ -52,9 +52,9 @@ Also submit the portfolio link with an updated Artifact 5 card at the end of eac
 - [x] Add ESLint and Prettier (confirm each package before installing)
 - [x] Add Vitest and React Testing Library with one trivial passing test
 - [x] CI: GitHub Actions workflow running type check, lint, and tests on every push and PR
-- [ ] Connect the repo to Vercel; deploy a "hello world" page and confirm it loads on a phone
+- [x] Connect the repo to Vercel; deploy a "hello world" page and confirm it loads on a phone
 - [x] Branch protection on `main` requiring the CI checks
-- [x] Decide whether the repo is public (it is public) (simplifies branch protection and Actions limits on the free plan)
+- [x] Decide whether the repo is public (it is public, which simplifies branch protection and Actions limits on the free plan)
 - [ ] Set up the project layout from `CLAUDE.md` and the app shell (React Router tabs: Pantry, Use Soon, Settings; Meals added if Phase 2 happens)
 - [ ] Create the Firebase project (free Spark plan); enable Google sign-in; add authorized domains (localhost and the Vercel URL)
 - [ ] Recruit testers (aim for 5–10 people with Google accounts, any device); collect contacts privately, not in the repo

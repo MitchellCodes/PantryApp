@@ -19,6 +19,21 @@ A running log of plans, decisions, and changes. Add a new entry at the **top** a
 
 ---
 
+## 2026-12-03 — Deploy "hello world" to Vercel
+
+**Goal:** Setup step 5 in `PLAN.md`: connect the repo to Vercel, deploy a page, and confirm it loads on a phone.
+**Done:**
+- The developer imported the repo into Vercel (free Hobby plan). Root directory left at `./` because `package.json` is at the repo root; Vite preset, `npm run build`, output `dist`, no environment variables
+- Live at https://pantry-app-one-rouge.vercel.app/ . The developer confirmed it loads and the counter works on a phone; the page also responds with HTTP 200 and the title "Pantry" from the command line
+- Folded in documentation cleanups: `CLAUDE.md` status, dates and commands (the Commands section now lists the real scripts, including `format`, `format:check` and `test:watch`); a tidied checkbox line in `PLAN.md`; and the live link in `README.md` replacing "coming soon"
+**Decisions:** Vercel stays on the Hobby plan (non-commercial use). The Vercel deploy check is not added to the branch ruleset; only `ci` is required.
+**Agent notes:** Vercel needed the developer's sign-in and GitHub access, so the step was walked through instead of automated. Not verified here: that production deploys come from `main` only and that a PR gets a preview URL; the next PR should show both.
+**Tester feedback:** None yet.
+**Next:** Set up the project layout and app shell (React Router tabs: Pantry, Use Soon, Settings), then create the Firebase project and add Google sign-in. The Dec 4 target for sign-in, cloud pantry and Use it soon is at risk; the Dec 6 freeze and Dec 13 due date still hold.
+**Blockers:** None.
+
+---
+
 ## 2026-12-02 — CI first run and branch protection
 
 **Goal:** Setup steps 4 and 6 in `PLAN.md`: confirm CI works, then protect `main` so a failing check cannot be merged.

@@ -24,11 +24,11 @@ Stretch goals (only after the web app is live and stable): PWA support (installa
 
 This is a five-week course project (TCSS 490 Artifact 5) and a portfolio piece. A live, working, well-documented deployment matters more than feature count.
 
-## Current status (as of 2026-12-02)
+## Current status (as of 2026-12-03)
 
-- Planning and stack decisions are done except the AI backend platform and PWA tooling (both can wait). The Vite + React + TypeScript project is scaffolded and merged (Setup step 1); it still shows the template's demo page. ESLint and Prettier are configured and merged (Setup step 2); TypeScript is pinned to 6.0.x because `typescript-eslint` does not yet support 7. Vitest and React Testing Library are set up and merged with one placeholder test (Setup step 3). A GitHub Actions workflow (`.github/workflows/ci.yml`, job `ci`) runs typecheck, lint, format check, tests and build and has passed on its first run (Setup step 4, merged). The repo is public. Branch protection is on: a ruleset named `main ci` is active on the default branch, requiring a pull request (0 approvals) and the `ci` check, blocking force pushes and deletion, with no bypass (Setup step 6; set in GitHub settings, not in the repo).
-- Next: connect the repo to Vercel and deploy the "hello world" page, then the app shell and Firebase, one step at a time (see Setup in `PLAN.md`), with the developer verifying each step before the next. On Windows PowerShell use `npm.cmd` if script execution is disabled.
-- Dates (the Nov 30 scaffolding and Dec 1 Vercel targets have passed; CI, Vercel and branch protection are still open): scaffolding (project, ESLint/Prettier, Vitest, CI) done by Nov 30, before Dec 1; "hello world" live on Vercel by Dec 1; sign-in, cloud pantry, and Use it soon live by Dec 4; feature freeze Dec 6; show and tell Dec 7; artifact due Dec 13. The original Nov 24 target (stack decided, scaffolded, live) was missed and `PLAN.md` still lists it as written.
+- Planning and stack decisions are done except the AI backend platform and PWA tooling (both can wait). The Vite + React + TypeScript project is scaffolded and merged (Setup step 1); it still shows the template's demo page. ESLint and Prettier are configured and merged (Setup step 2); TypeScript is pinned to 6.0.x because `typescript-eslint` does not yet support 7. Vitest and React Testing Library are set up and merged with one placeholder test (Setup step 3). A GitHub Actions workflow (`.github/workflows/ci.yml`, job `ci`) runs typecheck, lint, format check, tests and build and has passed on its first run (Setup step 4, merged). The repo is public. Branch protection is on: a ruleset named `main ci` is active on the default branch, requiring a pull request (0 approvals) and the `ci` check, blocking force pushes and deletion, with no bypass (Setup step 6; set in GitHub settings, not in the repo). The app is live on Vercel at https://pantry-app-one-rouge.vercel.app/ (Setup step 5), auto-deploying from `main`; it loads and works on a phone but still shows the template demo page.
+- Next: set up the project layout and app shell, then create the Firebase project and add sign-in, one step at a time (see Setup in `PLAN.md`), with the developer verifying each step before the next. On Windows PowerShell use `npm.cmd` if script execution is disabled.
+- Dates (scaffolding finished Dec 2 and the Vercel "hello world" went live Dec 3, both after their Nov 30 and Dec 1 targets; the Dec 4 target is at risk): scaffolding (project, ESLint/Prettier, Vitest, CI) done by Nov 30, before Dec 1; "hello world" live on Vercel by Dec 1; sign-in, cloud pantry, and Use it soon live by Dec 4; feature freeze Dec 6; show and tell Dec 7; artifact due Dec 13. The original Nov 24 target (stack decided, scaffolded, live) was missed and `PLAN.md` still lists it as written.
 
 ## Stack
 
@@ -82,13 +82,15 @@ Keep business logic in `domain/` so it can be unit-tested without a browser.
 
 ## Commands
 
-*Provisional: exact scripts will be confirmed once the project is scaffolded.*
+Scripts are defined in `package.json`. On Windows PowerShell, use `npm.cmd` if script execution is disabled.
 
 - Dev server: `npm run dev`
 - Production build: `npm run build`
 - Unit tests: `npm test`
 - Lint: `npm run lint`
 - Type check: `npm run typecheck`
+- Format check (what CI runs): `npm run format:check`; rewrite files: `npm run format`
+- Tests in watch mode: `npm run test:watch`
 
 Run tests, lint, and type check before saying a task is done. If something can't be verified (for example, needs a real phone or a deployed environment), say so explicitly.
 
