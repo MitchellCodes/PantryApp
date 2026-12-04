@@ -19,6 +19,25 @@ A running log of plans, decisions, and changes. Add a new entry at the **top** a
 
 ---
 
+## 2026-12-03 — Project layout and app shell
+
+**Goal:** Setup step "Set up the project layout and the app shell" in `PLAN.md`: React Router tabs for Pantry, Use Soon and Settings.
+**Done:**
+- Added `react-router` 8.5.3 (the one approved dependency), used in plain `BrowserRouter` single-page mode
+- Added `vercel.json` with a rewrite of all paths to `/index.html`, so deep links and refreshes on routes such as `/use-soon` do not 404 on Vercel (deployment configuration)
+- Added `src/routing/`: `paths.ts` (route paths and the `AppPath` type), `useAppNavigate.ts` (wraps the router's navigate), and `AppShell.tsx` + `AppShell.css` (screen on top, bottom tab bar made of real links inside a `<nav aria-label="Main">`, active tab marked `aria-current="page"`)
+- Added placeholder screens and per-feature `strings.ts` under `src/features/pantry`, `use-soon` and `settings`; unknown paths redirect to `/pantry`
+- Removed the Vite template demo (`App.css`, `src/assets/*`, `public/icons.svg`) and trimmed `index.css`
+- Replaced `src/App.test.tsx` (it tested the removed counter) with six tab navigation tests using `MemoryRouter`
+- Developer checked locally: three tabs work, refresh keeps the tab, unknown paths go to Pantry, phone width looks right
+**Decisions:** Router imports live only in `main.tsx`, `App.tsx` and `src/routing/` (the hook and the tab bar's `NavLink`); feature code never imports the router. Folders are created only when used (no empty `data/`, `domain/`, `components/`, `api/`). Not yet verified: the `vercel.json` rewrite on a real Vercel preview.
+**Agent notes:** Test and config files touched: `src/App.test.tsx` only (flagged up front per the Test integrity rule). `vercel.json` is deployment configuration. Between steps 3 and 4 the old test failed as expected until step 5 replaced it.
+**Tester feedback:** None yet.
+**Next:** Create the Firebase project (free Spark plan), enable Google sign-in, and add authorized domains (localhost and the Vercel URL). The Dec 4 target is at risk; the Dec 6 freeze and Dec 13 due date still hold.
+**Blockers:** None.
+
+---
+
 ## 2026-12-03 — Deploy "hello world" to Vercel
 
 **Goal:** Setup step 5 in `PLAN.md`: connect the repo to Vercel, deploy a page, and confirm it loads on a phone.

@@ -11,12 +11,12 @@ A budget kitchen web app that works in the browser on any phone or computer (ins
 Target users: students and anyone cooking on a tight budget, often with limited kitchen equipment (dorm, shared apartment).
 
 Core features, in priority order:
-1. **Pantry** — items with quantity, unit, location (fridge/freezer/pantry), and expiry date.
-2. **Use it soon** — list of items expiring within N days (shown on app open; optional web push reminders later).
-3. **Meal suggestions** — recipes ranked by how much of the pantry they use (expiring items weighted higher), filtered by the user's equipment.
-4. **Weekly plan + shopping list** — one-trip meal-prep plan; shopping list of only what's missing.
-5. **Costs** — cost per meal, weekly budget.
-6. **AI receipt scan** — photo of a receipt → proposed pantry items for the user to confirm.
+1. **Pantry** â€” items with quantity, unit, location (fridge/freezer/pantry), and expiry date.
+2. **Use it soon** â€” list of items expiring within N days (shown on app open; optional web push reminders later).
+3. **Meal suggestions** â€” recipes ranked by how much of the pantry they use (expiring items weighted higher), filtered by the user's equipment.
+4. **Weekly plan + shopping list** â€” one-trip meal-prep plan; shopping list of only what's missing.
+5. **Costs** â€” cost per meal, weekly budget.
+6. **AI receipt scan** â€” photo of a receipt â†’ proposed pantry items for the user to confirm.
 
 **MVP scope (decided 2026-11-28):** Google sign-in, a cloud-stored pantry, and the Use it soon list; meal suggestions only if time allows before the Dec 6 freeze. Deploy first, then add features. The weekly plan, shopping list, costs, and receipt scan come after the MVP is deployed. The only public page in scope is a simple landing page (the signed-out home route); public recipe or guide pages for search engines are out of scope and would be the trigger to reconsider Next.js.
 
@@ -26,8 +26,8 @@ This is a five-week course project (TCSS 490 Artifact 5) and a portfolio piece. 
 
 ## Current status (as of 2026-12-03)
 
-- Planning and stack decisions are done except the AI backend platform and PWA tooling (both can wait). The Vite + React + TypeScript project is scaffolded and merged (Setup step 1); it still shows the template's demo page. ESLint and Prettier are configured and merged (Setup step 2); TypeScript is pinned to 6.0.x because `typescript-eslint` does not yet support 7. Vitest and React Testing Library are set up and merged with one placeholder test (Setup step 3). A GitHub Actions workflow (`.github/workflows/ci.yml`, job `ci`) runs typecheck, lint, format check, tests and build and has passed on its first run (Setup step 4, merged). The repo is public. Branch protection is on: a ruleset named `main ci` is active on the default branch, requiring a pull request (0 approvals) and the `ci` check, blocking force pushes and deletion, with no bypass (Setup step 6; set in GitHub settings, not in the repo). The app is live on Vercel at https://pantry-app-one-rouge.vercel.app/ (Setup step 5), auto-deploying from `main`; it loads and works on a phone but still shows the template demo page.
-- Next: set up the project layout and app shell, then create the Firebase project and add sign-in, one step at a time (see Setup in `PLAN.md`), with the developer verifying each step before the next. On Windows PowerShell use `npm.cmd` if script execution is disabled.
+- Planning and stack decisions are done except the AI backend platform and PWA tooling (both can wait). The Vite + React + TypeScript project is scaffolded and merged (Setup step 1); the template demo page has since been replaced by the app shell (see below). ESLint and Prettier are configured and merged (Setup step 2); TypeScript is pinned to 6.0.x because `typescript-eslint` does not yet support 7. Vitest and React Testing Library are set up and merged with one placeholder test (Setup step 3). A GitHub Actions workflow (`.github/workflows/ci.yml`, job `ci`) runs typecheck, lint, format check, tests and build and has passed on its first run (Setup step 4, merged). The repo is public. Branch protection is on: a ruleset named `main ci` is active on the default branch, requiring a pull request (0 approvals) and the `ci` check, blocking force pushes and deletion, with no bypass (Setup step 6; set in GitHub settings, not in the repo). The app is live on Vercel at https://pantry-app-one-rouge.vercel.app/ (Setup step 5), auto-deploying from `main`; it loads and works on a phone. The project layout and app shell are built on a branch (pending merge): `react-router` tabs for Pantry, Use Soon and Settings with placeholder screens, a `useAppNavigate()` hook, a `vercel.json` rewrite so deep links and refreshes work, and `src/App.test.tsx` rewritten as tab navigation tests. The live site still shows the template page until that PR is merged.
+- Next: after the app shell PR is merged, create the Firebase project and add sign-in, one step at a time (see Setup in `PLAN.md`), with the developer verifying each step before the next. On Windows PowerShell use `npm.cmd` if script execution is disabled.
 - Dates (scaffolding finished Dec 2 and the Vercel "hello world" went live Dec 3, both after their Nov 30 and Dec 1 targets; the Dec 4 target is at risk): scaffolding (project, ESLint/Prettier, Vitest, CI) done by Nov 30, before Dec 1; "hello world" live on Vercel by Dec 1; sign-in, cloud pantry, and Use it soon live by Dec 4; feature freeze Dec 6; show and tell Dec 7; artifact due Dec 13. The original Nov 24 target (stack decided, scaffolded, live) was missed and `PLAN.md` still lists it as written.
 
 ## Stack
@@ -46,11 +46,11 @@ This is a five-week course project (TCSS 490 Artifact 5) and a portfolio piece. 
 - **Linting/formatting:** ESLint + Prettier (decided 2026-11-28)
 - **Hosting:** Vercel, static Vite build with preview deploys per PR (decided 2026-11-28; free tier is for non-commercial use)
 - **Routing:** React Router in plain single-page mode (not framework/SSR mode), wrapped behind a `useAppNavigate()`-style helper so feature code doesn't import it (decided 2026-11-28). The app is a single-page app, not server-rendered.
-- **Developer background:** Java — prefer clear, explicit, typed code over clever idioms, and explain unfamiliar concepts briefly when introducing them
+- **Developer background:** Java â€” prefer clear, explicit, typed code over clever idioms, and explain unfamiliar concepts briefly when introducing them
 
 ### Not yet decided
 
-Nothing below is chosen. Do not install, scaffold, or write code that depends on any of these until the developer picks one. When a decision comes up, present 2–3 options with trade-offs and a recommendation, then wait. Record each decision in `LOG.md` and move it up to Confirmed.
+Nothing below is chosen. Do not install, scaffold, or write code that depends on any of these until the developer picks one. When a decision comes up, present 2â€“3 options with trade-offs and a recommendation, then wait. Record each decision in `LOG.md` and move it up to Confirmed.
 
 - **AI backend platform:** Vercel Functions (candidate, same host as the app) vs. Cloudflare Workers, Firebase Functions, Supabase Edge Functions
 - **PWA tooling (stretch goal, decide when started):** `vite-plugin-pwa` (candidate) vs. hand-written service worker, Workbox
@@ -59,24 +59,33 @@ Do not add any library without asking first. When you suggest one, say why and w
 
 ## Project layout
 
-*Provisional until the project is scaffolded; revise to match what is actually built.*
+*Folders are created when first needed; those marked "planned" do not exist yet.*
 
 ```
 src/
-  features/      # One folder per feature: pantry, use-soon, meals, plan, settings
-  components/    # Shared UI components
-  data/          # Repository interfaces, Firestore implementations, in-memory fakes for tests
-  domain/        # Pure TypeScript logic: recipe matching, plan generation, cost math (no React or browser imports)
-  api/           # Client for the AI backend
-  App.tsx
-  main.tsx
+  features/      # One folder per feature, each with its screen and strings.ts
+    pantry/      #   exists (placeholder screen)
+    use-soon/    #   exists (placeholder screen)
+    settings/    #   exists (placeholder screen)
+                 #   planned: meals, plan
+  routing/       # Router shell: paths.ts, useAppNavigate.ts, AppShell (tab bar)
+  components/    # planned: shared UI components
+  data/          # planned: repository interfaces, Firestore implementations, in-memory fakes for tests
+  domain/        # planned: pure TypeScript logic (recipe matching, plan generation, cost math); no React or browser imports
+  api/           # planned: client for the AI backend
+  App.tsx        # Route table (router import allowed)
+  main.tsx       # Entry point, BrowserRouter (router import allowed)
 public/
-  recipes.json      # Curated bundled recipes
-  shelf_life.json   # Default shelf-life days by item category
-  icons/            # manifest.webmanifest is added with the PWA stretch goal
-backend/            # Serverless function for AI calls
-docs/               # Privacy policy, screenshots
+  favicon.svg
+  recipes.json      # planned: curated bundled recipes
+  shelf_life.json   # planned: default shelf-life days by item category
+  icons/            # planned: manifest.webmanifest is added with the PWA stretch goal
+vercel.json         # Deployment config: rewrites all paths to index.html for the single-page app
+backend/            # planned: serverless function for AI calls
+docs/               # planned: privacy policy, screenshots
 ```
+
+Router imports are allowed only in `main.tsx`, `App.tsx` and `src/routing/`; feature code navigates through `useAppNavigate()`.
 
 Keep business logic in `domain/` so it can be unit-tested without a browser.
 
@@ -126,7 +135,7 @@ Run tests, lint, and type check before saying a task is done. If something can't
 - **Work on a branch, never directly on `main`.** Commit and push the branch; the developer opens and merges the PR. Work that depends on a change waits until the developer confirms the merge, then sync local `main` before continuing.
 - **Implement one class/module/file at a time** and stop so the developer can verify the output before moving to the next.
 - Before writing code for a non-trivial task, briefly state the plan and which files you'll touch.
-- Prefer finishing one vertical slice (data → domain → UI → test) over scaffolding many half-built features, but still one file at a time within the slice.
+- Prefer finishing one vertical slice (data â†’ domain â†’ UI â†’ test) over scaffolding many half-built features, but still one file at a time within the slice.
 - If a task in `PLAN.md` turns out to be bigger than expected, stop and propose how to split it.
 - Ask before: adding dependencies, changing the database schema, changing architecture, or deleting files.
 - **Test integrity.** Never change, weaken, skip, or delete an existing test to make it pass, and never edit CI, lint, format, or test configuration (`.github/`, `vite.config.ts`, `eslint.config.js`, `.prettierrc`, `tsconfig*.json`, `src/setupTests.ts`) to get a check to pass. If a test fails, fix the code; if the test itself looks wrong, stop and explain why before touching it. When a change legitimately needs a test or config edit, say so up front and list each such file in the PR description so the developer can review it. For `domain/` logic, write the tests first and wait for the developer to approve them before writing the implementation. CI prints a notice when a PR touches these files; that is a visibility aid, not a lock, and the developer's review of the diff is the real check.
