@@ -38,7 +38,7 @@ A receipt scanning feature is planned but not built. If it is added, this policy
 
 ## Deleting your data
 
-You can ask for your account data to be deleted by opening an issue at <https://github.com/MitchellCodes/PantryApp/issues> (do not post private details there) and asking for contact options. Your Google account itself is managed by Google, not by Pantry.
+An in-app "Delete my account and data" option is planned and **coming soon**. It will remove your pantry data and your Pantry sign-in account. Until it is available, you can ask for deletion by opening an issue at <https://github.com/MitchellCodes/PantryApp/issues> (do not post private details there). Your Google account itself is managed by Google, not by Pantry.
 
 ## Changes
 

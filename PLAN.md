@@ -104,6 +104,12 @@ Also submit the portfolio link with an updated Artifact 5 card at the end of eac
 
 ## After the MVP is deployed
 
+**Account deletion** (the privacy policy says this is "coming soon", so it is the first item after the MVP)
+- [ ] `AuthService.deleteAccount()`: re-authenticate if Firebase requires a recent sign-in, then delete the Firebase user
+- [ ] Delete all of the user's Firestore data under `users/{uid}/...` (the client SDK cannot delete a collection in one call, so list and delete documents in batches), before deleting the account
+- [ ] Settings: "Delete my account and data" with a confirmation step; tests with the fake
+- [ ] Update `docs/privacy-policy.md` to describe the live feature and drop the interim GitHub issue wording
+
 **Plan and shopping**
 - [ ] `domain/` plan builder suggesting a set of meals that maximizes ingredient overlap — **with unit tests**
 - [ ] Shopping list: aggregate missing ingredients, normalize units, check off while shopping
