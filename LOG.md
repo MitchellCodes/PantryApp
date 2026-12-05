@@ -19,6 +19,26 @@ A running log of plans, decisions, and changes. Add a new entry at the **top** a
 
 ---
 
+## 2026-12-05 — Accounts: Google sign-in, auth-aware shell, Firestore rules
+
+**Goal:** The "Accounts" part of Phase 1 in `PLAN.md`: Google sign-in and sign-out behind a small auth interface, an auth-aware app shell with a landing page, and Firestore security rules.
+**Done:**
+- Added `firebase` 13.4.0 (the one approved dependency)
+- `src/config/firebaseConfig.ts`: the only module besides the entry shell that reads `import.meta.env`; reads the six `VITE_FIREBASE_*` settings when called and throws a clear error naming any missing ones. Added `.env.example` (names only)
+- `src/data/auth/`: `AuthService` interface and plain `AppUser` type, `FirebaseAuthService` (popup sign-in, Firebase starts on first use, closing the popup is not an error), `FakeAuthService` for tests, and tests for the fake and the user mapping
+- `src/features/auth/`: `AuthProvider` and `useAuth()` (loading / signedOut / signedIn), `LandingPage` (intro, features, "Sign in with Google", links to the privacy policy and repo), `LoadingScreen`
+- `App.tsx` shows the loading screen, the landing page (signed out; other URLs redirect to `/`) or the three tabs (signed in); Settings shows the account and a Sign out button
+- `firestore.rules`: each signed-in user can read and write only `users/{their uid}/...`; everything else is denied by default
+- `docs/privacy-policy.md` describing the Google account information and pantry data, linked from the landing page
+- Checked the production build: `@grpc/grpc-js` is not in the output
+**Decisions:** Auth state is exposed as three explicit states so the UI cannot show the landing page while still loading. Tests use the fake; no automated test touches real Firebase. The `npm audit` advisories (4 high, via Firebase's pinned `@grpc/grpc-js` 1.9.16, a Node-only package) are accepted for now: they concern gRPC servers and certificate checks, and the package is not in the browser bundle. Revisit with `npm update firebase` when Firebase bumps it.
+**Agent notes:** Test and config files touched: `src/App.test.tsx` only, and only its `renderAt` helper (it now wraps the app in an `AuthProvider` with a fake signed-in user); no assertions changed. No config files edited. `tsc` rejected a constructor parameter property (`erasableSyntaxOnly`), so the code was changed, not the config. One piece at a time with a stop after each worked well.
+**Tester feedback:** None yet.
+**Next:** Developer copies `.env.local` in, tries real Google sign-in locally, adds the six `VITE_FIREBASE_*` variables in Vercel, pastes `firestore.rules` into the Firebase console and tests it in the Rules Playground, then merges the PR. After that, the Pantry slice (`PantryItem`, repository interface, Firestore implementation). The Dec 4 target has slipped; the Dec 6 freeze and Dec 13 due date still hold.
+**Blockers:** Real Google sign-in and the rules are unverified until the developer does the steps above. The privacy policy link points at `main` and works once this branch is merged.
+
+---
+
 ## 2026-12-03 — Project layout and app shell
 
 **Goal:** Setup step "Set up the project layout and the app shell" in `PLAN.md`: React Router tabs for Pantry, Use Soon and Settings.

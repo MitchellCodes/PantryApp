@@ -74,6 +74,17 @@ describe('auth-aware app: signed out', () => {
     expect(mainNav()).not.toBeInTheDocument()
   })
 
+  it('links to the privacy policy', () => {
+    renderApp(new FakeAuthService())
+
+    expect(
+      screen.getByRole('link', { name: 'Privacy policy' }),
+    ).toHaveAttribute(
+      'href',
+      'https://github.com/MitchellCodes/PantryApp/blob/main/docs/privacy-policy.md',
+    )
+  })
+
   it('redirects a deep link such as /pantry to the landing page', () => {
     renderApp(new FakeAuthService(), '/pantry')
 

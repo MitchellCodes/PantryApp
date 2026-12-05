@@ -51,6 +51,7 @@ export function LandingPage() {
         )}
       </main>
       <footer className="landing__footer">
+        <a href={t.privacyUrl}>{t.privacyLabel}</a>
         <a href={t.repoUrl}>{t.repoLabel}</a>
       </footer>
     </div>

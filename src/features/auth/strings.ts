@@ -15,5 +15,8 @@ export const authStrings = {
     signInError: 'Sign-in failed. Please try again.',
     repoLabel: 'Source code on GitHub',
     repoUrl: 'https://github.com/MitchellCodes/PantryApp',
+    privacyLabel: 'Privacy policy',
+    privacyUrl:
+      'https://github.com/MitchellCodes/PantryApp/blob/main/docs/privacy-policy.md',
   },
 }
