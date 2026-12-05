@@ -1,10 +1,26 @@
+import { useAuth } from '../auth/useAuth'
 import { settingsStrings } from './strings'
 
 export function SettingsScreen() {
+  const auth = useAuth()
+
   return (
     <section>
       <h1>{settingsStrings.title}</h1>
       <p>{settingsStrings.placeholder}</p>
+
+      {auth.status === 'signedIn' && (
+        <section aria-labelledby="account-heading">
+          <h2 id="account-heading">{settingsStrings.accountHeading}</h2>
+          <p>
+            {settingsStrings.signedInAs}{' '}
+            {auth.user.displayName ?? auth.user.email ?? auth.user.uid}
+          </p>
+          <button type="button" onClick={() => void auth.signOut()}>
+            {settingsStrings.signOut}
+          </button>
+        </section>
+      )}
     </section>
   )
 }
