@@ -11,3 +11,6 @@ export const APP_PATHS = {
 export type AppPath = (typeof APP_PATHS)[keyof typeof APP_PATHS]
 
 export const DEFAULT_PATH: AppPath = APP_PATHS.pantry
+
+// The signed-out landing page lives here. It is not a tab, so it is not in APP_PATHS.
+export const HOME_PATH = '/'

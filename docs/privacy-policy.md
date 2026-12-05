@@ -1,0 +1,45 @@
+# Privacy Policy
+
+**Pantry** is a budget kitchen web app built as a student course project (TCSS 490). This page explains what information it stores and why. Last updated: 2026-12-05.
+
+## What Pantry stores
+
+### Your Google account information
+When you sign in with Google, Pantry receives these details from your Google account through Firebase Authentication:
+
+- your **name** (display name)
+- your **email address**
+- your **profile photo** address (URL)
+- a **user ID (uid)**, an identifier Firebase creates for your account
+
+Pantry does not receive or see your Google password. Pantry uses your uid to keep your data separate from everyone else's. Your name and email are shown in the app so you can see which account is signed in.
+
+### Your pantry data
+As the pantry features are added, Pantry stores what you enter, under your user ID:
+
+- pantry items: name, category, quantity, unit, location (fridge, freezer or pantry), expiry date and the date you added it
+- your app settings, such as how many days ahead the "Use it soon" list looks
+
+Pantry does not store anything about your location, contacts or other Google data.
+
+## Where it is stored
+
+- **Firebase (Google).** Sign-in uses Firebase Authentication, and your pantry data is stored in Cloud Firestore. Both are run by Google. Firestore security rules allow each signed-in user to read and write only their own data.
+- **Your device.** Firebase keeps a sign-in session and an offline copy of your data in your browser's storage so the app works smoothly. Signing out ends the session. Clearing your browser data removes the local copy.
+- **Vercel.** The app's pages are hosted on Vercel, which may keep standard web server logs (such as IP address and requests) as part of normal hosting. Pantry does not add any analytics or advertising.
+
+## How it is used
+
+Your information is used only to run the app: to sign you in, show your pantry, and build the lists you ask for. Pantry does not sell your information, share it for advertising, or use it for anything else.
+
+## Receipt scanning
+
+A receipt scanning feature is planned but not built. If it is added, this policy will be updated first to explain how receipt photos are handled.
+
+## Deleting your data
+
+An in-app "Delete my account and data" option is planned and **coming soon**. It will remove your pantry data and your Pantry sign-in account. Until it is available, you can ask for deletion by opening an issue at <https://github.com/MitchellCodes/PantryApp/issues> (do not post private details there). Your Google account itself is managed by Google, not by Pantry.
+
+## Changes
+
+If how Pantry handles data changes, this page will be updated and the date above changed.

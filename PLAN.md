@@ -56,16 +56,16 @@ Also submit the portfolio link with an updated Artifact 5 card at the end of eac
 - [x] Branch protection on `main` requiring the CI checks
 - [x] Decide whether the repo is public (it is public, which simplifies branch protection and Actions limits on the free plan)
 - [x] Set up the project layout from `CLAUDE.md` and the app shell (React Router tabs: Pantry, Use Soon, Settings; Meals added if Phase 2 happens)
-- [ ] Create the Firebase project (free Spark plan); enable Google sign-in; add authorized domains (localhost and the Vercel URL)
+- [x] Create the Firebase project (free Spark plan); enable Google sign-in; add authorized domains (localhost and the Vercel URL)
 - [ ] Recruit testers (aim for 5–10 people with Google accounts, any device); collect contacts privately, not in the repo
 
 ## Phase 1 — Accounts, Pantry, and Use it soon (Dec 1–4)
 
 **Accounts**
-- [ ] Google sign-in and sign-out (Firebase Authentication), exposed through a small auth interface
-- [ ] Auth-aware app shell: signed-out landing page, signed-in tabs
-- [ ] Landing page (the signed-out home route): what Pantry is, key features, "Sign in with Google" button, links to the privacy policy and repo; static content with no data loading
-- [ ] Firestore security rules: each user can read and write only their own data
+- [x] Google sign-in and sign-out (Firebase Authentication), exposed through a small auth interface
+- [x] Auth-aware app shell: signed-out landing page, signed-in tabs
+- [x] Landing page (the signed-out home route): what Pantry is, key features, "Sign in with Google" button, links to the privacy policy and repo; static content with no data loading
+- [x] Firestore security rules: each user can read and write only their own data (`firestore.rules`; published by pasting into the Firebase console)
 
 **Pantry**
 - [ ] `PantryItem` type: id, name, category, quantity, unit, location, expiryDate, addedDate
@@ -81,7 +81,7 @@ Also submit the portfolio link with an updated Artifact 5 card at the end of eac
 - [ ] Stretch: optional web push reminder (limited on iPhone; in-app list is the baseline)
 
 **Ship**
-- [ ] Privacy policy in `docs/privacy-policy.md` (covers Google account info and stored pantry data), linked from the app
+- [x] Privacy policy in `docs/privacy-policy.md` (covers Google account info and stored pantry data), linked from the app
 - [ ] In-app "Send feedback" link (email or form)
 - [ ] Send the live link to testers; note first feedback in `LOG.md`
 
@@ -103,6 +103,12 @@ Also submit the portfolio link with an updated Artifact 5 card at the end of eac
 - [ ] **Dec 6:** feature freeze
 
 ## After the MVP is deployed
+
+**Account deletion** (the privacy policy says this is "coming soon", so it is the first item after the MVP)
+- [ ] `AuthService.deleteAccount()`: re-authenticate if Firebase requires a recent sign-in, then delete the Firebase user
+- [ ] Delete all of the user's Firestore data under `users/{uid}/...` (the client SDK cannot delete a collection in one call, so list and delete documents in batches), before deleting the account
+- [ ] Settings: "Delete my account and data" with a confirmation step; tests with the fake
+- [ ] Update `docs/privacy-policy.md` to describe the live feature and drop the interim GitHub issue wording
 
 **Plan and shopping**
 - [ ] `domain/` plan builder suggesting a set of meals that maximizes ingredient overlap — **with unit tests**

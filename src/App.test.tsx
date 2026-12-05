@@ -3,14 +3,19 @@ import userEvent from '@testing-library/user-event'
 import { MemoryRouter } from 'react-router'
 import { describe, expect, it } from 'vitest'
 import App from './App'
+import { FAKE_USER, FakeAuthService } from './data/auth/FakeAuthService'
+import { AuthProvider } from './features/auth/AuthProvider'
 
 // MemoryRouter keeps the "current URL" in memory instead of the browser's
-// address bar, so each test can start at any route.
+// address bar, so each test can start at any route. The shell only shows when
+// signed in, so these tests use a fake auth service that starts signed in.
 function renderAt(path: string) {
   return render(
-    <MemoryRouter initialEntries={[path]}>
-      <App />
-    </MemoryRouter>,
+    <AuthProvider service={new FakeAuthService({ initialUser: FAKE_USER })}>
+      <MemoryRouter initialEntries={[path]}>
+        <App />
+      </MemoryRouter>
+    </AuthProvider>,
   )
 }
 

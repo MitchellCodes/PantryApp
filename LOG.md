@@ -19,6 +19,27 @@ A running log of plans, decisions, and changes. Add a new entry at the **top** a
 
 ---
 
+## 2026-12-05 — Accounts: Google sign-in, auth-aware shell, Firestore rules
+
+**Goal:** The "Accounts" part of Phase 1 in `PLAN.md`: Google sign-in and sign-out behind a small auth interface, an auth-aware app shell with a landing page, and Firestore security rules.
+**Done:**
+- Added `firebase` 13.4.0 (the one approved dependency)
+- `src/config/firebaseConfig.ts`: the only module besides the entry shell that reads `import.meta.env`; reads the six `VITE_FIREBASE_*` settings when called and throws a clear error naming any missing ones. Added `.env.example` (names only)
+- `src/data/auth/`: `AuthService` interface and plain `AppUser` type, `FirebaseAuthService` (popup sign-in, Firebase starts on first use, closing the popup is not an error), `FakeAuthService` for tests, and tests for the fake and the user mapping
+- `src/features/auth/`: `AuthProvider` and `useAuth()` (loading / signedOut / signedIn), `LandingPage` (intro, features, "Sign in with Google", links to the privacy policy and repo), `LoadingScreen`
+- `App.tsx` shows the loading screen, the landing page (signed out; other URLs redirect to `/`) or the three tabs (signed in); Settings shows the account and a Sign out button
+- `firestore.rules`: each signed-in user can read and write only `users/{their uid}/...`; everything else is denied by default
+- `docs/privacy-policy.md` describing the Google account information and pantry data, linked from the landing page
+- Checked the production build: `@grpc/grpc-js` is not in the output
+**Decisions:** Auth state is exposed as three explicit states so the UI cannot show the landing page while still loading. Tests use the fake; no automated test touches real Firebase. The `npm audit` advisories (4 high, via Firebase's pinned `@grpc/grpc-js` 1.9.16, a Node-only package) are accepted for now: they concern gRPC servers and certificate checks, and the package is not in the browser bundle. Revisit with `npm update firebase` when Firebase bumps it. Account deletion: the policy promises an in-app "Delete my account and data" option as "coming soon" (planned in `PLAN.md` after the MVP); until then it points to a GitHub issue, which is a stopgap because requests are public.
+**Agent notes:** Test and config files touched: `src/App.test.tsx` only, and only its `renderAt` helper (it now wraps the app in an `AuthProvider` with a fake signed-in user); no assertions changed. No config files edited. `tsc` rejected a constructor parameter property (`erasableSyntaxOnly`), so the code was changed, not the config. One piece at a time with a stop after each worked well.
+**Tester feedback:** None yet.
+**Next:** Developer adds the six `VITE_FIREBASE_*` variables in Vercel and merges the PR, then checks sign-in on the live site. After that, the Pantry slice (`PantryItem`, repository interface, Firestore implementation). The Dec 4 target has slipped; the Dec 6 freeze and Dec 13 due date still hold.
+**Verified by the developer:** real Google sign-in and sign-out locally (with `.env.local`), staying signed in on refresh, and closing the popup without an error; `firestore.rules` published in the Firebase console and tested in the Rules Playground. Known cosmetic quirk, left as is: after closing the popup, the sign-in button stays disabled for a few seconds. Also added an inline themed "Loading…" placeholder in `index.html` to remove the blank white flash before the app starts.
+**Blockers:** Not yet verified on the live site (needs the Vercel variables and the merge). The privacy policy link points at `main` and works once this branch is merged.
+
+---
+
 ## 2026-12-03 — Project layout and app shell
 
 **Goal:** Setup step "Set up the project layout and the app shell" in `PLAN.md`: React Router tabs for Pantry, Use Soon and Settings.

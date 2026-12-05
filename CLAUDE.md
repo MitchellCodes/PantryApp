@@ -24,10 +24,10 @@ Stretch goals (only after the web app is live and stable): PWA support (installa
 
 This is a five-week course project (TCSS 490 Artifact 5) and a portfolio piece. A live, working, well-documented deployment matters more than feature count.
 
-## Current status (as of 2026-12-03)
+## Current status (as of 2026-12-05)
 
-- Planning and stack decisions are done except the AI backend platform and PWA tooling (both can wait). The Vite + React + TypeScript project is scaffolded and merged (Setup step 1); the template demo page has since been replaced by the app shell (see below). ESLint and Prettier are configured and merged (Setup step 2); TypeScript is pinned to 6.0.x because `typescript-eslint` does not yet support 7. Vitest and React Testing Library are set up and merged with one placeholder test (Setup step 3). A GitHub Actions workflow (`.github/workflows/ci.yml`, job `ci`) runs typecheck, lint, format check, tests and build and has passed on its first run (Setup step 4, merged). The repo is public. Branch protection is on: a ruleset named `main ci` is active on the default branch, requiring a pull request (0 approvals) and the `ci` check, blocking force pushes and deletion, with no bypass (Setup step 6; set in GitHub settings, not in the repo). The app is live on Vercel at https://pantry-app-one-rouge.vercel.app/ (Setup step 5), auto-deploying from `main`; it loads and works on a phone. The project layout and app shell are built on a branch (pending merge): `react-router` tabs for Pantry, Use Soon and Settings with placeholder screens, a `useAppNavigate()` hook, a `vercel.json` rewrite so deep links and refreshes work, and `src/App.test.tsx` rewritten as tab navigation tests. The live site still shows the template page until that PR is merged.
-- Next: after the app shell PR is merged, create the Firebase project and add sign-in, one step at a time (see Setup in `PLAN.md`), with the developer verifying each step before the next. On Windows PowerShell use `npm.cmd` if script execution is disabled.
+- Planning and stack decisions are done except the AI backend platform and PWA tooling (both can wait). The Vite + React + TypeScript project is scaffolded and merged (Setup step 1); the template demo page has since been replaced by the app shell (see below). ESLint and Prettier are configured and merged (Setup step 2); TypeScript is pinned to 6.0.x because `typescript-eslint` does not yet support 7. Vitest and React Testing Library are set up and merged with one placeholder test (Setup step 3). A GitHub Actions workflow (`.github/workflows/ci.yml`, job `ci`) runs typecheck, lint, format check, tests and build and has passed on its first run (Setup step 4, merged). The repo is public. Branch protection is on: a ruleset named `main ci` is active on the default branch, requiring a pull request (0 approvals) and the `ci` check, blocking force pushes and deletion, with no bypass (Setup step 6; set in GitHub settings, not in the repo). The app is live on Vercel at https://pantry-app-one-rouge.vercel.app/ (Setup step 5), auto-deploying from `main`; it loads and works on a phone. The project layout and app shell are merged (`react-router` tabs for Pantry, Use Soon and Settings, a `useAppNavigate()` hook, a `vercel.json` rewrite so deep links work). The Firebase project exists (Google sign-in enabled, authorized domains added, Firestore in production mode). The Accounts work is on a branch (pending merge): Firebase config module and `.env.example`, `AuthService` interface with Firebase and fake implementations, `AuthProvider`/`useAuth()`, a signed-out landing page, signed-in tabs with sign-out in Settings, `firestore.rules`, and `docs/privacy-policy.md`. Verified by the developer: real Google sign-in and sign-out locally, and `firestore.rules` published and tested in the Firebase console. Not yet verified: the six `VITE_FIREBASE_*` variables in Vercel and sign-in on the live site.
+- Next: after the Accounts PR is merged and sign-in is verified on the deployed site, build the Pantry slice (`PantryItem`, repository interface, Firestore implementation, list screen), one step at a time, with the developer verifying each step before the next. On Windows PowerShell use `npm.cmd` if script execution is disabled.
 - Dates (scaffolding finished Dec 2 and the Vercel "hello world" went live Dec 3, both after their Nov 30 and Dec 1 targets; the Dec 4 target is at risk): scaffolding (project, ESLint/Prettier, Vitest, CI) done by Nov 30, before Dec 1; "hello world" live on Vercel by Dec 1; sign-in, cloud pantry, and Use it soon live by Dec 4; feature freeze Dec 6; show and tell Dec 7; artifact due Dec 13. The original Nov 24 target (stack decided, scaffolded, live) was missed and `PLAN.md` still lists it as written.
 
 ## Stack
@@ -66,11 +66,13 @@ src/
   features/      # One folder per feature, each with its screen and strings.ts
     pantry/      #   exists (placeholder screen)
     use-soon/    #   exists (placeholder screen)
-    settings/    #   exists (placeholder screen)
+    settings/    #   exists (placeholder screen plus account and sign-out)
+    auth/        #   exists: AuthProvider, useAuth, LandingPage, LoadingScreen, strings
                  #   planned: meals, plan
   routing/       # Router shell: paths.ts, useAppNavigate.ts, AppShell (tab bar)
   components/    # planned: shared UI components
-  data/          # planned: repository interfaces, Firestore implementations, in-memory fakes for tests
+  config/        # firebaseConfig.ts: the only reader of import.meta.env (besides the entry shell)
+  data/          # exists: auth/ (AuthService, Firebase and fake implementations). planned: repository interfaces, Firestore implementations, in-memory fakes for tests
   domain/        # planned: pure TypeScript logic (recipe matching, plan generation, cost math); no React or browser imports
   api/           # planned: client for the AI backend
   App.tsx        # Route table (router import allowed)
@@ -81,8 +83,10 @@ public/
   shelf_life.json   # planned: default shelf-life days by item category
   icons/            # planned: manifest.webmanifest is added with the PWA stretch goal
 vercel.json         # Deployment config: rewrites all paths to index.html for the single-page app
+firestore.rules     # Firestore security rules; pasted into the Firebase console (not deployed from the repo)
+.env.example        # Names of the VITE_FIREBASE_* settings (real values go in .env.local and Vercel)
 backend/            # planned: serverless function for AI calls
-docs/               # planned: privacy policy, screenshots
+docs/               # privacy-policy.md exists; planned: screenshots
 ```
 
 Router imports are allowed only in `main.tsx`, `App.tsx` and `src/routing/`; feature code navigates through `useAppNavigate()`.
