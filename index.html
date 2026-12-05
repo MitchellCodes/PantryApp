@@ -5,9 +5,39 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Pantry</title>
+    <!-- Shown before the JavaScript loads, so the page is not a blank white flash.
+         Colours match --bg and --text in src/index.css; React replaces the
+         placeholder inside #root as soon as the app starts. -->
+    <style>
+      html {
+        color-scheme: light dark;
+        background: #fff;
+        color: #6b6375;
+        font:
+          16px/145% system-ui,
+          'Segoe UI',
+          Roboto,
+          sans-serif;
+      }
+      @media (prefers-color-scheme: dark) {
+        html {
+          background: #16171d;
+          color: #9ca3af;
+        }
+      }
+      body {
+        margin: 0;
+      }
+      .boot {
+        min-height: 100dvh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+    </style>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root"><p class="boot">Loading…</p></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
