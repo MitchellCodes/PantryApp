@@ -1,0 +1,35 @@
+// Firestore security rules for Pantry.
+// Not deployed from this repo: paste the contents into the Firebase console
+// (Firestore Database > Rules tab) and click Publish.
+//
+// Firestore denies every request unless a rule explicitly allows it, so anything
+// not matched below (other collections, other users' data, signed-out access) is
+// refused.
+
+// Use version 2 of the rules language. In version 2, the recursive wildcard
+// {document=**} matches zero or more path segments, so it covers a user's own
+// document and everything nested under it.
+rules_version = '2';
+
+// These rules apply to Cloud Firestore (not Storage or other Firebase products).
+service cloud.firestore {
+
+  // Every Firestore project has one database; {database} matches its name.
+  match /databases/{database}/documents {
+
+    // Matches users/<anything>/<any path below it>, and binds the first
+    // <anything> to the variable userId. The app stores everything for a person
+    // under users/<their uid>/..., for example users/<uid>/pantryItems/<id>.
+    match /users/{userId}/{document=**} {
+
+      // Allow every kind of access (get, list, create, update, delete) only if:
+      //   request.auth != null        the caller is signed in (the token is
+      //                                checked by Firebase, not supplied by the app)
+      //   request.auth.uid == userId  the caller's uid equals the uid in the path,
+      //                                so people reach only their own documents
+      allow read, write: if request.auth != null && request.auth.uid == userId;
+    }
+
+    // No other match blocks: everything else is denied by default.
+  }
+}
