@@ -31,8 +31,4 @@ export interface PantryRepository {
 
   // Deletes the item with this id. Resolves normally if it is already gone.
   remove(id: string): Promise<void>
-
-  // Writes an item back under its existing id, creating it if missing. Used to undo
-  // a delete so the item keeps the same id.
-  restore(item: PantryItem): Promise<void>
 }
