@@ -19,6 +19,22 @@ A running log of plans, decisions, and changes. Add a new entry at the **top** a
 
 ---
 
+## 2026-12-04 — Firebase project setup (done by the developer in the console)
+
+**Goal:** Setup step "Create the Firebase project" in `PLAN.md`.
+**Done:**
+- Created the Firebase project on the free Spark plan and registered a web app
+- Enabled Google as a sign-in provider
+- Added authorized domains: `localhost` and the Vercel URL
+- Created Firestore in production mode (locked until rules are published; the rules came with the Accounts work)
+**Decisions:** No config values are pasted into chat or committed; they go in git-ignored `.env.local` and Vercel environment variables.
+**Agent notes:** Claude gave console navigation help only; the developer did every step.
+**Tester feedback:** None yet.
+**Next:** The Accounts work (see the entry above).
+**Blockers:** None.
+
+---
+
 ## 2026-12-05 — Accounts: Google sign-in, auth-aware shell, Firestore rules
 
 **Goal:** The "Accounts" part of Phase 1 in `PLAN.md`: Google sign-in and sign-out behind a small auth interface, an auth-aware app shell with a landing page, and Firestore security rules.
@@ -34,7 +50,7 @@ A running log of plans, decisions, and changes. Add a new entry at the **top** a
 **Decisions:** Auth state is exposed as three explicit states so the UI cannot show the landing page while still loading. Tests use the fake; no automated test touches real Firebase. The `npm audit` advisories (4 high, via Firebase's pinned `@grpc/grpc-js` 1.9.16, a Node-only package) are accepted for now: they concern gRPC servers and certificate checks, and the package is not in the browser bundle. Revisit with `npm update firebase` when Firebase bumps it. Account deletion: the policy promises an in-app "Delete my account and data" option as "coming soon" (planned in `PLAN.md` after the MVP); until then it points to a GitHub issue, which is a stopgap because requests are public.
 **Agent notes:** Test and config files touched: `src/App.test.tsx` only, and only its `renderAt` helper (it now wraps the app in an `AuthProvider` with a fake signed-in user); no assertions changed. No config files edited. `tsc` rejected a constructor parameter property (`erasableSyntaxOnly`), so the code was changed, not the config. One piece at a time with a stop after each worked well.
 **Tester feedback:** None yet.
-**Next:** The Pantry slice: `PantryItem` type, repository interface with Firestore and in-memory implementations, then the list screen, one step at a time. The Dec 6 freeze is close, so decide how much to attempt. After that, the Pantry slice (`PantryItem`, repository interface, Firestore implementation). The Dec 4 target has slipped; the Dec 6 freeze and Dec 13 due date still hold.
+**Next:** The Pantry slice: `PantryItem` type, repository interface with Firestore and in-memory implementations, then the list screen, one step at a time. The Dec 4 target has slipped; the Dec 6 freeze is close, so decide how much to attempt. The Dec 13 due date still holds.
 **Verified by the developer:** real Google sign-in and sign-out locally (with `.env.local`), staying signed in on refresh, and closing the popup without an error; `firestore.rules` published in the Firebase console and tested in the Rules Playground. Known cosmetic quirk, left as is: after closing the popup, the sign-in button stays disabled for a few seconds. Also added an inline themed "Loading…" placeholder in `index.html` to remove the blank white flash before the app starts.
 **Live site:** after merging PR #14 and adding the six `VITE_FIREBASE_*` variables in Vercel, the first sign-in failed with Google's "Access blocked: This app's request is invalid" (`redirect_uri_mismatch`). Cause: `VITE_FIREBASE_AUTH_DOMAIN` in Vercel had lost its first character when pasted, so Firebase asked Google to redirect to a domain that does not exist. It was found by searching the built JavaScript in the browser's Network tab for the baked-in value. Fixed by correcting the variable and redeploying (values are baked in at build time, so a redeploy is needed after any change). Real Google sign-in then worked on https://pantry-app-one-rouge.vercel.app/. Lesson: after pasting variables into Vercel, compare each one with `.env.local` character by character.
 **API key restriction:** the Firebase browser API key is now restricted to website referrers in Google Cloud Console (the live Vercel site, the project's `firebaseapp.com` and `web.app` addresses, and `http://localhost:5173/*`); API restrictions were left as "Don't restrict key". The key is a public identifier, so this only limits misuse if someone copies it. Developer verified sign-in and sign-out on localhost and on the live site afterwards. Previews on other Vercel addresses cannot sign in (they are not in the authorized domains or the key's referrer list); a different dev port would need adding to the list.
