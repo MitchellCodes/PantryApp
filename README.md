@@ -4,7 +4,7 @@
 
 Pantry is a web app for students and anyone cooking on a tight budget. It runs in the browser on any phone or computer. It tracks your pantry and expiry dates, shows what to use soon, suggests meals you can make from what you already have with the equipment you own, and plans a one-trip weekly shop.
 
-> 🚧 **Status:** In active development (November–December 2026). Not deployed yet. See [PLAN.md](PLAN.md) for progress.
+> 🚧 **Status:** In active development (November–December 2026). Live, with Google sign-in working; the pantry is next. See [PLAN.md](PLAN.md) for progress.
 
 ---
 
@@ -12,7 +12,7 @@ Pantry is a web app for students and anyone cooking on a tight budget. It runs i
 
 | Feature | Status |
 |---|---|
-| **Google sign-in** — your pantry follows you across devices | Planned · Phase 1 |
+| **Google sign-in** — your pantry follows you across devices | Done |
 | **Pantry** — track items, quantities, location (fridge/freezer/pantry), and expiry dates | Planned · Phase 1 |
 | **Use it soon** — list of items about to expire | Planned · Phase 1 |
 | **Meal suggestions** — recipes ranked by what's in your pantry, prioritizing expiring items, filtered by your equipment | Planned · if time allows |
@@ -39,7 +39,7 @@ _Coming soon._
 
 ## Try it
 
-**Live link:** https://pantry-app-one-rouge.vercel.app/ (currently a placeholder page while the app is built). Open it in any modern browser on a phone or computer. Installing it to your home screen and loading it offline are planned as a later PWA upgrade.
+**Live link:** https://pantry-app-one-rouge.vercel.app/ (Google sign-in works; the pantry screens are still placeholders while the app is built). Open it in any modern browser on a phone or computer. Installing it to your home screen and loading it offline are planned as a later PWA upgrade.
 
 Feedback is welcome through the in-app **Send feedback** link.
 
@@ -98,8 +98,7 @@ The app works without the backend. Only the receipt-scan feature needs it.
 
 - Pantry data will be stored under your Google account in Firebase (Firestore), protected by per-user access rules, with a local cache in your browser for offline use.
 - If receipt scanning is added, photos are sent to the backend **only when you tap "Scan receipt"**. They are processed to extract items and are not stored.
-- Full policy: [docs/privacy-policy.md](docs/privacy-policy.md) _(to be written)_
-
+- Full policy: [docs/privacy-policy.md](docs/privacy-policy.md)
 ## How this was built
 
 This app is my final project ("The Moonshot") for **TCSS 490: Generative AI and Software Development** at the University of Washington Tacoma, Autumn 2026. It was built with **Claude Code** as an AI coding agent, and I directed the work through a planned, logged workflow:
