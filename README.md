@@ -4,7 +4,7 @@
 
 Pantry is a web app for students and anyone cooking on a tight budget. It runs in the browser on any phone or computer. It tracks your pantry and expiry dates, shows what to use soon, suggests meals you can make from what you already have with the equipment you own, and plans a one-trip weekly shop.
 
-> 🚧 **Status:** In active development (November–December 2026). Live, with Google sign-in working; the pantry is next. See [PLAN.md](PLAN.md) for progress.
+> 🚧 **Status:** In active development (November–December 2026). Live, with Google sign-in working; you can add pantry items and see them in a live list; the Use it soon list is next. See [PLAN.md](PLAN.md) for progress.
 
 ---
 
@@ -13,7 +13,7 @@ Pantry is a web app for students and anyone cooking on a tight budget. It runs i
 | Feature | Status |
 |---|---|
 | **Google sign-in** — your pantry follows you across devices | Done |
-| **Pantry** — track items, quantities, location (fridge/freezer/pantry), and expiry dates | Planned · Phase 1 |
+| **Pantry** — track items, quantities, location (fridge/freezer/pantry), and expiry dates | Partly done · add and list work; edit and delete planned |
 | **Use it soon** — list of items about to expire | Planned · Phase 1 |
 | **Meal suggestions** — recipes ranked by what's in your pantry, prioritizing expiring items, filtered by your equipment | Planned · if time allows |
 | **Weekly meal-prep plan** — pick meals that share ingredients so one shopping trip covers the week | Planned · after MVP |
@@ -39,7 +39,7 @@ _Coming soon._
 
 ## Try it
 
-**Live link:** https://pantry-app-one-rouge.vercel.app/ (Google sign-in works; the pantry screens are still placeholders while the app is built). Open it in any modern browser on a phone or computer. Installing it to your home screen and loading it offline are planned as a later PWA upgrade.
+**Live link:** https://pantry-app-one-rouge.vercel.app/ (Google sign-in and the pantry list with an add form work on desktop and mobile; Use it soon and the other screens are still placeholders while the app is built). Open it in any modern browser on a phone or computer. Installing it to your home screen and loading it offline are planned as a later PWA upgrade.
 
 Feedback is welcome through the in-app **Send feedback** link.
 
@@ -96,7 +96,7 @@ The app works without the backend. Only the receipt-scan feature needs it.
 
 ## Privacy
 
-- Pantry data will be stored under your Google account in Firebase (Firestore), protected by per-user access rules, with a local cache in your browser for offline use.
+- Pantry data is stored under your Google account in Firebase (Firestore), protected by per-user access rules so each person can reach only their own items. The app needs an internet connection for now; loading it offline is planned with the PWA upgrade.
 - If receipt scanning is added, photos are sent to the backend **only when you tap "Scan receipt"**. They are processed to extract items and are not stored.
 - Full policy: [docs/privacy-policy.md](docs/privacy-policy.md)
 ## How this was built
