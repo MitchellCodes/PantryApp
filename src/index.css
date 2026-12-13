@@ -15,8 +15,24 @@
   background: var(--bg);
 }
 
+/* Dark palette. It applies when the user picked dark (data-theme="dark" on <html>),
+   or when no theme is set yet and the system prefers dark. A light choice needs no
+   override because the :root values above are the light palette. */
+:root[data-theme='dark'] {
+  --text: #9ca3af;
+  --text-h: #f3f4f6;
+  --bg: #16171d;
+  --border: #2e303a;
+  --accent: #c084fc;
+  color-scheme: dark;
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme]) {
     --text: #9ca3af;
     --text-h: #f3f4f6;
     --bg: #16171d;

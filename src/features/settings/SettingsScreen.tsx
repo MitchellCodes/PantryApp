@@ -1,5 +1,6 @@
 import { useAuth } from '../auth/useAuth'
 import { settingsStrings } from './strings'
+import { ThemeSetting } from './ThemeSetting'
 
 export function SettingsScreen() {
   const auth = useAuth()
@@ -8,6 +9,8 @@ export function SettingsScreen() {
     <section>
       <h1>{settingsStrings.title}</h1>
       <p>{settingsStrings.placeholder}</p>
+
+      <ThemeSetting />
 
       {auth.status === 'signedIn' && (
         <section aria-labelledby="account-heading">
