@@ -19,6 +19,24 @@ A running log of plans, decisions, and changes. Add a new entry at the **top** a
 
 ---
 
+## 2026-12-13 — Light/dark theme toggle in Settings
+
+**Goal:** Let the user switch between light and dark mode from Settings, remembered across visits (new item under Phase 1 in `PLAN.md`; branch `theme/toggle`).
+**Done:**
+- `src/data/theme/`: `ThemeStore` interface (`load()` returns `'light' | 'dark' | null`, `save(choice)`) and `LocalStorageThemeStore` (key `pantry.theme`); `localStorage` is only touched inside its methods, every access is guarded, and a corrupted value reads as "no choice"
+- `src/features/theme/`: `ThemeProvider`, `ThemeContext` and `useTheme()`. The provider picks the saved choice, or on a first visit the system theme (`prefers-color-scheme`, read once at mount, not saved), and writes it to `<html data-theme="light|dark">` in an effect. Without a provider the hook returns light and a no-op toggle, so existing tests that render a screen alone keep working
+- `src/features/settings/ThemeSetting.tsx`: one button, "Switch to dark mode" / "Switch to light mode", in a new Appearance section of Settings; wired in `main.tsx` around the other providers
+- CSS: `index.css`, `auth.css` and `use-soon.css` now respond to `data-theme`; the `prefers-color-scheme` media query is scoped to `:root:not([data-theme])`, so it only applies before a theme is set
+- Use Soon colours, tuned by the developer in the browser: label text (`--status-*`) kept at 4.5:1 or better on white, with a separate brighter stripe colour (`--bar-*`, 6px wide); the gold "due tomorrow" stripe is about 2.55:1, below the 3:1 guideline for non-text, and was kept on purpose because the darker gold looked too dull
+- 13 new tests (store, provider, Settings button, and a reload test using real `localStorage`)
+**Decisions:** Stored per device in `localStorage` behind a small interface (the developer chose this over a Firestore user document, which would sync across devices but needs a schema change, rules and an async load that flashes the wrong theme). One light/dark button instead of a three-way "Match system" control; the system theme still decides the first visit. The store is synchronous, unlike the repositories, so the theme is known on first render.
+**Agent notes:** Test and config files touched: only new test files; no existing test or config was changed. Work was done in a separate git worktree (`.claude/worktrees/theme-toggle`) so it did not disturb the Use Soon edits in the main folder; it has no `.env.local` and needs a copy to sign in there. Branch was cut from `use-soon/screen`, then fast-forwarded to `main` after PR #20 merged. The tests were approved before any implementation.
+**Tester feedback:** None yet.
+**Next:** Verify the toggle on the live site after merge. Then edit and delete, `firestore.rules` field checks, persistent offline cache, `shelf_life.json`.
+**Blockers:** None.
+
+---
+
 ## 2026-12-13 — Pantry slice: cloud pantry list and add-item form
 
 **Goal:** The "Pantry" part of Phase 1 in `PLAN.md`: item type, storage-agnostic repository with Firestore and in-memory versions, list screen and add form, one step at a time (PR #17).
