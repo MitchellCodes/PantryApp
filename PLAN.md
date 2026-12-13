@@ -75,6 +75,9 @@ Also submit the portfolio link with an updated Artifact 5 card at the end of eac
 - [ ] Edit item, and delete (no undo)
 - [ ] `shelf_life.json` + default expiry suggestion when a category is picked
 
+**Settings**
+- [x] Light/dark theme toggle in Settings, saved per device in the browser (first visit follows the system theme)
+
 **Use it soon**
 - [ ] `domain/` function: items expiring within N days — **with unit tests**
 - [ ] Use Soon screen sorted by expiry

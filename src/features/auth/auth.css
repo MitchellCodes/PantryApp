@@ -57,8 +57,12 @@
   margin: 0.75rem 0 0;
 }
 
+:root[data-theme='dark'] .landing__error {
+  color: #fda29b;
+}
+
 @media (prefers-color-scheme: dark) {
-  .landing__error {
+  :root:not([data-theme]) .landing__error {
     color: #fda29b;
   }
 }
