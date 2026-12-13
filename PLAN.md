@@ -72,7 +72,7 @@ Also submit the portfolio link with an updated Artifact 5 card at the end of eac
 - [x] Repository interface (storage-agnostic, async, plain data objects) + Firestore implementation with live queries, plus an in-memory fake for tests
 - [x] Pantry list screen grouped by location
 - [x] Add-item form with date picker and input validation (name, quantity > 0, unit, location, ISO dates)
-- [ ] Edit item, and delete (no undo)
+- [x] Edit item, and delete (no undo; delete asks for confirmation)
 - [ ] `shelf_life.json` + default expiry suggestion when a category is picked
 
 **Settings**

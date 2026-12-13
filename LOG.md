@@ -19,6 +19,22 @@ A running log of plans, decisions, and changes. Add a new entry at the **top** a
 
 ---
 
+## 2026-12-13 — Edit and delete pantry items
+
+**Goal:** Let the user edit and delete pantry items (Phase 1 in `PLAN.md`; branch `pantry/edit-delete`).
+**Done:**
+- `AddItemForm` takes an optional `initialItem`: the form starts pre-filled, shows an "Edit item" heading and keeps the item's original `addedDate`. Clearing the expiry date saves `null`. Same validation as adding
+- `PantryList` takes optional `onEdit` and `onDelete`; each row gets "Edit X" and "Delete X" buttons. Delete asks "Delete X?" with "Yes, delete X" and "Cancel", and a failed delete shows an error. Without the callbacks the list stays read-only
+- `PantryScreen` holds the item being edited and wires the form and list to `update` and `remove`, which already existed in the repository and `usePantry()`. No data-layer, schema or rules change
+- 14 new tests in three new files (`AddItemForm.edit.test.tsx`, `PantryList.actions.test.tsx`, `PantryScreen.edit-delete.test.tsx`), written first and approved
+**Decisions:** One form for add and edit instead of a second form. Delete uses a confirm step on the row, with no undo. Edit opens inline above the list, with no new route.
+**Agent notes:** Test and config files touched: only the three new test files; no existing test or config changed. Files were implemented one at a time (form, list, screen), each checked before the next. `npm run lint` over the whole repo reports 121 `tsconfigRootDir` errors, likely from the stale `.claude/worktrees` folder; not investigated. Not tried in a browser or on a phone.
+**Tester feedback:** None yet.
+**Next:** Verify edit and delete locally and on the live site. Then the in-app feedback link, `firestore.rules` field checks, a persistent offline cache, `shelf_life.json`.
+**Blockers:** None.
+
+---
+
 ## 2026-12-13 — Use Soon screen
 
 **Goal:** Build the Use it soon list: the `domain/` function with tests, then the screen (Phase 1 in `PLAN.md`; PRs #19 and #20).
