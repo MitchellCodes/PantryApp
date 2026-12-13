@@ -56,3 +56,16 @@
   min-height: 2.75rem;
   padding: 0 1rem;
 }
+
+.pantry-list__actions {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.25rem;
+}
+
+.pantry-list__error {
+  margin: 0.25rem 0 0;
+  color: var(--status-expired, #b00020);
+}

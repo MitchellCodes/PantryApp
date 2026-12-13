@@ -27,9 +27,21 @@ export const pantryStrings = {
     ml: 'ml',
     count: '×',
   } satisfies Record<PantryUnit, string>,
+  actions: {
+    edit: (name: string) => `Edit ${name}`,
+    editShort: 'Edit',
+    delete: (name: string) => `Delete ${name}`,
+    deleteShort: 'Delete',
+    confirmQuestion: (name: string) => `Delete ${name}?`,
+    confirmYes: (name: string) => `Yes, delete ${name}`,
+    cancel: 'Cancel',
+    deleteError:
+      'Could not delete the item. Check your connection and try again.',
+  },
   form: {
     addButton: 'Add item',
     heading: 'Add an item',
+    editHeading: 'Edit item',
     name: 'Name',
     category: 'Category (optional)',
     quantity: 'Quantity',

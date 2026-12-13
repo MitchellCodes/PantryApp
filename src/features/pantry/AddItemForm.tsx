@@ -1,5 +1,5 @@
 import { useId, useState, type FormEvent } from 'react'
-import type { NewPantryItem } from '../../domain/PantryItem'
+import type { NewPantryItem, PantryItem } from '../../domain/PantryItem'
 import {
   MAX_CATEGORY_LENGTH,
   MAX_NAME_LENGTH,
@@ -20,6 +20,10 @@ const EMPTY_INPUT: PantryItemInput = {
 }
 
 interface AddItemFormProps {
+  // When given, the form edits this item: it starts pre-filled, shows an edit
+  // heading, and keeps the item's original added date. onAdd then receives the
+  // changed values (the screen adds the id and stores them).
+  initialItem?: PantryItem
   // Stores the item. A rejected promise shows the "could not save" message.
   onAdd: (item: NewPantryItem) => Promise<unknown>
   // Called after a successful save and when the user cancels.
@@ -30,13 +34,27 @@ interface AddItemFormProps {
 
 // The add-item form. It keeps the typed text as-is, hands it to the domain
 // validator on submit, and shows the validator's error codes as messages.
+function inputFromItem(item: PantryItem): PantryItemInput {
+  return {
+    name: item.name,
+    category: item.category,
+    quantity: String(item.quantity),
+    unit: item.unit,
+    location: item.location,
+    expiryDate: item.expiryDate ?? '',
+  }
+}
+
 export function AddItemForm({
+  initialItem,
   onAdd,
   onClose,
   getToday = todayIso,
 }: AddItemFormProps) {
   const idPrefix = useId()
-  const [input, setInput] = useState<PantryItemInput>(EMPTY_INPUT)
+  const [input, setInput] = useState<PantryItemInput>(
+    initialItem === undefined ? EMPTY_INPUT : inputFromItem(initialItem),
+  )
   const [errors, setErrors] = useState<PantryItemErrors>({})
   const [saving, setSaving] = useState(false)
   const [saveFailed, setSaveFailed] = useState(false)
@@ -58,7 +76,11 @@ export function AddItemForm({
     setErrors({})
     setSaving(true)
     try {
-      await onAdd(result.item)
+      await onAdd(
+        initialItem === undefined
+          ? result.item
+          : { ...result.item, addedDate: initialItem.addedDate },
+      )
       onClose()
     } catch {
       setSaveFailed(true)
@@ -106,7 +128,9 @@ export function AddItemForm({
       onSubmit={(e) => void handleSubmit(e)}
       noValidate
     >
-      <h2>{strings.heading}</h2>
+      <h2>
+        {initialItem === undefined ? strings.heading : strings.editHeading}
+      </h2>
 
       {field('name', strings.name, (props) => (
         <input
