@@ -14,8 +14,17 @@ interface Section {
   key: string
   heading: string
   entries: ExpiringItem[]
-  // Text under each row's name saying when it expires, or null for no label.
-  label: (daysLeft: number) => string | null
+  // Text under each row's name saying when it expires.
+  label: (daysLeft: number) => string
+}
+
+// Which warning colour a row gets (see use-soon.css); rows 2 or more days away get
+// none. Colour is never the only signal: every row also has a text label.
+function statusFor(daysLeft: number): string | undefined {
+  if (daysLeft < 0) return 'expired'
+  if (daysLeft === 0) return 'today'
+  if (daysLeft === 1) return 'tomorrow'
+  return undefined
 }
 
 // Sorts by days left, ascending: the most overdue item first among expired items,
@@ -43,13 +52,13 @@ export function UseSoonList({ entries, days }: UseSoonListProps) {
       key: 'today',
       heading: useSoonStrings.sectionToday,
       entries: entries.filter((e) => e.daysLeft === 0),
-      label: () => null,
+      label: () => useSoonStrings.expiresToday,
     },
     {
       key: 'tomorrow',
       heading: useSoonStrings.sectionTomorrow,
       entries: entries.filter((e) => e.daysLeft === 1),
-      label: () => null,
+      label: () => useSoonStrings.expiresTomorrow,
     },
     {
       key: 'within',
@@ -70,12 +79,11 @@ export function UseSoonList({ entries, days }: UseSoonListProps) {
               <h2 id={headingId}>{section.heading}</h2>
               <ul className="use-soon-list">
                 {section.entries.map(({ item, daysLeft }) => {
-                  const label = section.label(daysLeft)
                   return (
                     <li
                       key={item.id}
                       className="use-soon-list__item"
-                      data-status={daysLeft < 0 ? 'expired' : undefined}
+                      data-status={statusFor(daysLeft)}
                     >
                       <span className="use-soon-list__name">{item.name}</span>
                       <span className="use-soon-list__detail">
@@ -83,9 +91,9 @@ export function UseSoonList({ entries, days }: UseSoonListProps) {
                         {' · '}
                         {pantryStrings.locationHeadings[item.location]}
                       </span>
-                      {label !== null && (
-                        <span className="use-soon-list__label">{label}</span>
-                      )}
+                      <span className="use-soon-list__label">
+                        {section.label(daysLeft)}
+                      </span>
                     </li>
                   )
                 })}

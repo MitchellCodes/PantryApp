@@ -228,16 +228,17 @@ describe('UseSoonList rows', () => {
     expect(within(rows[1]).getByText(/Pantry/)).toBeInTheDocument()
   })
 
-  // Rows in the Expired section say how long ago the item expired, because the
-  // heading cannot ("Expired" alone does not tell yesterday from last month), and
-  // rows in the "Within N days" section say how far away the date is. One test per
-  // row of the table below: each renders a single entry with the given daysLeft and
-  // checks the exact label text. The -1 row checks the singular "1 day ago". %i and
-  // %s in the test name are filled from the row, so a failure shows which daysLeft
-  // produced the wrong label.
+  // Every row says when its item expires, in every section: how long ago for expired
+  // items, "today" and "tomorrow" for the next two sections, and how far away for the
+  // "Within N days" section. One test per row of the table below: each renders a
+  // single entry with the given daysLeft and checks the exact label text. The -1 row
+  // checks the singular "1 day ago". %i and %s in the test name are filled from the
+  // row, so a failure shows which daysLeft produced the wrong label.
   it.each([
     [-3, 'Expired 3 days ago'],
     [-1, 'Expired 1 day ago'],
+    [0, 'Expires today'],
+    [1, 'Expires tomorrow'],
     [2, 'Expires in 2 days'],
     [7, 'Expires in 7 days'],
   ])('labels daysLeft %i as "%s"', (daysLeft, label) => {
@@ -245,36 +246,28 @@ describe('UseSoonList rows', () => {
     expect(screen.getByText(label)).toBeInTheDocument()
   })
 
-  // Rows in the Today and Tomorrow sections have no expiry label at all, because the
-  // section heading already says it ("Expires today" under "Today" would be
-  // redundant). The headings are still there; only the per-row text is missing. The
-  // regex matches both label wordings ("Expires today", "Expires tomorrow") and so
-  // would catch either one coming back.
-  it('shows no expiry label on rows in the Today and Tomorrow sections', () => {
-    render(<UseSoonList entries={[entry('a', 0), entry('b', 1)]} days={7} />)
-    expect(screen.getAllByRole('listitem')).toHaveLength(2)
-    expect(screen.queryByText(/^Expires /)).toBeNull()
-    expect(screen.getByRole('region', { name: 'Today' })).toBeInTheDocument()
-    expect(screen.getByRole('region', { name: 'Tomorrow' })).toBeInTheDocument()
-  })
-
-  // Only expired rows get data-status="expired", which CSS uses to colour them.
-  // Colour is never the only signal: the "Expired" heading and the "ago" label say it.
-  // Today and later rows must not get the attribute.
-  it('flags only expired rows with data-status="expired"', () => {
+  // The three urgent sections are colour coded as warnings. Each row gets a
+  // data-status attribute that CSS uses to colour it: "expired" for expired rows,
+  // "today" for rows expiring today and "tomorrow" for rows expiring tomorrow. Rows
+  // in the "Within N days" section (2 or more days away) get no data-status at all,
+  // so they stay uncoloured. Colour is never the only signal: each row also has its
+  // text label and its section heading.
+  it('flags expired, today and tomorrow rows with a data-status', () => {
     render(
       <UseSoonList
         entries={[
           entry('a', -1, 'Old'),
-          entry('b', 0, 'Today'),
-          entry('c', 3, 'Later'),
+          entry('b', 0, 'Now'),
+          entry('c', 1, 'Next'),
+          entry('d', 3, 'Later'),
         ]}
         days={7}
       />,
     )
     const rows = screen.getAllByRole('listitem')
     expect(rows[0]).toHaveAttribute('data-status', 'expired')
-    expect(rows[1]).not.toHaveAttribute('data-status', 'expired')
-    expect(rows[2]).not.toHaveAttribute('data-status', 'expired')
+    expect(rows[1]).toHaveAttribute('data-status', 'today')
+    expect(rows[2]).toHaveAttribute('data-status', 'tomorrow')
+    expect(rows[3]).not.toHaveAttribute('data-status')
   })
 })

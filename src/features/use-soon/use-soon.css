@@ -1,3 +1,20 @@
+/* Warning colours. The light values are the default and each has at least 4.5:1
+   contrast on the white page background; the dark values replace them when the
+   system is in dark mode, matching index.css. */
+.use-soon-list {
+  --status-expired: #b3261e;
+  --status-today: #b04a00;
+  --status-tomorrow: #8a6100;
+}
+
+@media (prefers-color-scheme: dark) {
+  .use-soon-list {
+    --status-expired: #ff8a80;
+    --status-today: #ffb074;
+    --status-tomorrow: #f5d060;
+  }
+}
+
 .use-soon-list {
   list-style: none;
   margin: 0 0 1rem;
@@ -21,8 +38,25 @@
   font-size: 0.9rem;
 }
 
-/* Colour is a second signal only: the heading and the label also say "Expired". */
-.use-soon-list__item[data-status='expired'] .use-soon-list__label {
-  color: #b3261e;
+/* Colour is a second signal only: the section heading and the label also say when. */
+.use-soon-list__item[data-status] {
+  border-left: 4px solid var(--status-colour);
+  padding-left: 0.75rem;
+}
+
+.use-soon-list__item[data-status] .use-soon-list__label {
+  color: var(--status-colour);
   font-weight: 600;
+}
+
+.use-soon-list__item[data-status='expired'] {
+  --status-colour: var(--status-expired);
+}
+
+.use-soon-list__item[data-status='today'] {
+  --status-colour: var(--status-today);
+}
+
+.use-soon-list__item[data-status='tomorrow'] {
+  --status-colour: var(--status-tomorrow);
 }

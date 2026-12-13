@@ -15,6 +15,8 @@ export const useSoonStrings = {
   // How long ago an expired item expired; daysAgo is at least 1.
   expiredAgo: (daysAgo: number) =>
     `Expired ${daysAgo} ${plural(daysAgo, 'day', 'days')} ago`,
+  expiresToday: 'Expires today',
+  expiresTomorrow: 'Expires tomorrow',
   // How far away the expiry date is; daysLeft is at least 2.
   expiresIn: (daysLeft: number) => `Expires in ${daysLeft} days`,
 }

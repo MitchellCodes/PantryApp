@@ -8,6 +8,7 @@ import {
   type PantryItemInput,
 } from '../../domain/validatePantryItem'
 import { pantryStrings } from './strings'
+import { todayIso } from './todayIso'
 
 const EMPTY_INPUT: PantryItemInput = {
   name: '',
@@ -16,15 +17,6 @@ const EMPTY_INPUT: PantryItemInput = {
   unit: '',
   location: '',
   expiryDate: '',
-}
-
-// Today's date in the user's time zone as YYYY-MM-DD. Called when the form is
-// submitted, never at import time.
-function todayIso(): string {
-  const now = new Date()
-  const month = String(now.getMonth() + 1).padStart(2, '0')
-  const day = String(now.getDate()).padStart(2, '0')
-  return `${now.getFullYear()}-${month}-${day}`
 }
 
 interface AddItemFormProps {
