@@ -20,3 +20,39 @@
 .pantry-list__empty {
   font-size: 0.9rem;
 }
+
+.add-item-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin: 0 0 1.5rem;
+}
+
+.add-item-form__field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.add-item-form__field input,
+.add-item-form__field select {
+  font: inherit;
+  min-height: 2.75rem;
+  padding: 0 0.5rem;
+}
+
+.add-item-form__error {
+  margin: 0;
+  color: #b42318;
+  font-size: 0.9rem;
+}
+
+.add-item-form__actions {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.add-item-form__actions button {
+  min-height: 2.75rem;
+  padding: 0 1rem;
+}
