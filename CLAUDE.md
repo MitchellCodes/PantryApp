@@ -24,10 +24,11 @@ Stretch goals (only after the web app is live and stable): PWA support (installa
 
 This is a five-week course project (TCSS 490 Artifact 5) and a portfolio piece. A live, working, well-documented deployment matters more than feature count.
 
-## Current status (as of 2026-12-05)
+## Current status (as of 2026-12-13)
 
 - Planning and stack decisions are done except the AI backend platform and PWA tooling (both can wait). The Vite + React + TypeScript project is scaffolded and merged (Setup step 1); the template demo page has since been replaced by the app shell (see below). ESLint and Prettier are configured and merged (Setup step 2); TypeScript is pinned to 6.0.x because `typescript-eslint` does not yet support 7. Vitest and React Testing Library are set up and merged with one placeholder test (Setup step 3). A GitHub Actions workflow (`.github/workflows/ci.yml`, job `ci`) runs typecheck, lint, format check, tests and build and has passed on its first run (Setup step 4, merged). The repo is public. Branch protection is on: a ruleset named `main ci` is active on the default branch, requiring a pull request (0 approvals) and the `ci` check, blocking force pushes and deletion, with no bypass (Setup step 6; set in GitHub settings, not in the repo). The app is live on Vercel at https://pantry-app-one-rouge.vercel.app/ (Setup step 5), auto-deploying from `main`; it loads and works on a phone. The project layout and app shell are merged (`react-router` tabs for Pantry, Use Soon and Settings, a `useAppNavigate()` hook, a `vercel.json` rewrite so deep links work). The Firebase project exists (Google sign-in enabled, authorized domains added, Firestore in production mode). The Accounts work is merged and live (PR #14): Firebase config module and `.env.example`, `AuthService` interface with Firebase and fake implementations, `AuthProvider`/`useAuth()`, a signed-out landing page, signed-in tabs with sign-out in Settings, `firestore.rules`, and `docs/privacy-policy.md`. Verified by the developer: real Google sign-in and sign-out locally and on the live site (the six `VITE_FIREBASE_*` variables are set in Vercel), and `firestore.rules` published and tested in the Firebase console. The Firebase browser API key is restricted to website referrers (live site, Firebase domains, `localhost:5173`) in Google Cloud Console; a new dev port or deployment address must be added there to sign in.
-- Next: build the Pantry slice (`PantryItem`, repository interface, Firestore implementation, list screen), one step at a time, with the developer verifying each step before the next. On Windows PowerShell use `npm.cmd` if script execution is disabled.
+- The Pantry slice is merged (PR #17): `PantryItem` type, `PantryRepository` with in-memory and Firestore implementations (`users/{uid}/pantryItems/{id}`), `PantryProvider`/`usePantry()`, the list screen grouped by location, `domain/validatePantryItem`, and an inline add-item form. Verified by the developer locally against the real Firebase project (add, persist after reload, live update across tabs) and on the live site on desktop and mobile. Not done: edit and delete, `firestore.rules` field checks, a persistent offline cache, `shelf_life.json`.
+- Next: the Use it soon list (`domain/` function for items expiring within N days with tests first, then the screen and the setting for N), one step at a time, with the developer verifying each step before the next. The Dec 6 freeze and the Dec 4 target have passed; the artifact is due Dec 13. On Windows PowerShell use `npm.cmd` if script execution is disabled. On Windows PowerShell use `npm.cmd` if script execution is disabled.
 - Dates (scaffolding finished Dec 2 and the Vercel "hello world" went live Dec 3, both after their Nov 30 and Dec 1 targets; the Dec 4 target was missed: sign-in went live Dec 5, while the cloud pantry and Use it soon are still to do): scaffolding (project, ESLint/Prettier, Vitest, CI) done by Nov 30, before Dec 1; "hello world" live on Vercel by Dec 1; sign-in, cloud pantry, and Use it soon live by Dec 4; feature freeze Dec 6; show and tell Dec 7; artifact due Dec 13. The original Nov 24 target (stack decided, scaffolded, live) was missed and `PLAN.md` still lists it as written.
 
 ## Stack
@@ -64,7 +65,7 @@ Do not add any library without asking first. When you suggest one, say why and w
 ```
 src/
   features/      # One folder per feature, each with its screen and strings.ts
-    pantry/      #   exists (placeholder screen)
+    pantry/      #   exists: list screen, add-item form, PantryProvider, usePantry, strings
     use-soon/    #   exists (placeholder screen)
     settings/    #   exists (placeholder screen plus account and sign-out)
     auth/        #   exists: AuthProvider, useAuth, LandingPage, LoadingScreen, strings
@@ -72,8 +73,8 @@ src/
   routing/       # Router shell: paths.ts, useAppNavigate.ts, AppShell (tab bar)
   components/    # planned: shared UI components
   config/        # firebaseConfig.ts: the only reader of import.meta.env (besides the entry shell)
-  data/          # exists: auth/ (AuthService, Firebase and fake implementations). planned: repository interfaces, Firestore implementations, in-memory fakes for tests
-  domain/        # planned: pure TypeScript logic (recipe matching, plan generation, cost math); no React or browser imports
+  data/          # exists: auth/ (AuthService, Firebase and fake implementations). pantry/ (PantryRepository, Firestore and in-memory implementations)
+  domain/        # exists: PantryItem types, validatePantryItem. planned: pure TypeScript logic (expiry, recipe matching, plan generation, cost math); no React or browser imports
   api/           # planned: client for the AI backend
   App.tsx        # Route table (router import allowed)
   main.tsx       # Entry point, BrowserRouter (router import allowed)

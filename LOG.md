@@ -19,6 +19,24 @@ A running log of plans, decisions, and changes. Add a new entry at the **top** a
 
 ---
 
+## 2026-12-13 — Pantry slice: cloud pantry list and add-item form
+
+**Goal:** The "Pantry" part of Phase 1 in `PLAN.md`: item type, storage-agnostic repository with Firestore and in-memory versions, list screen and add form, one step at a time (PR #17).
+**Done:**
+- `src/domain/PantryItem.ts`: `PantryItem`, `NewPantryItem`, `PantryLocation` (fridge / freezer / pantry) and `PantryUnit` (g / ml / count); `expiryDate` is `null` for items that never expire
+- `src/data/pantry/`: `PantryRepository` interface (live `subscribe`, `add`, `update`, `remove`), `InMemoryPantryRepository` for tests, and `FirestorePantryRepository` storing `users/{uid}/pantryItems/{id}` (covered by the existing `firestore.rules`); stored documents with the wrong shape are skipped instead of crashing the list
+- `src/features/pantry/`: `PantryProvider`, `UserPantryProvider` (one repository per signed-in uid, wired in `main.tsx`) and `usePantry()`; list screen grouped by location; inline add-item form
+- `src/domain/validatePantryItem.ts`: pure validation of the form's raw text, returning error codes that the form maps to messages. Tests were written and approved first. Limits: name 100 characters, category 50, quantity above 0 and at most 10000, whole numbers for `count`, real `YYYY-MM-DD` dates (leap years included), empty expiry means no expiry, past dates allowed
+- `PLAN.md`: undo-delete dropped; the form item now includes input validation
+**Decisions:** One document per item under `users/{uid}/pantryItems` (approved), not one array document. The repository has no undo (`restore` removed). The add form stays enabled and shows errors on submit; a button disabled until valid was rejected because it gives no reason (poor on phones and for screen readers). The add form is inline on the Pantry screen with the native date input. Validation is in `domain/`; `firestore.rules` field checks are not added yet. No persistent offline cache yet (default `getFirestore`); `README.md` and `docs/privacy-policy.md` were corrected: the app needs a connection for now, and the policy no longer promises an offline copy of pantry data (it still describes the stored sign-in session).
+**Agent notes:** Test and config files touched: `src/App.test.tsx` and `src/App.auth.test.tsx`, only their render helpers (they now wrap the app in `UserPantryProvider` with an in-memory repository); no assertions changed. No config files edited. A blank screen on the first local run was a missing `.env.local`: it was only in the old `accounts-auth` worktree folder, not the main checkout, so it was copied over. A leftover `.claude/worktrees/accounts-auth-892b2b` folder makes a plain `npm test` pick up its stale tests and fail; `npm test -- --exclude ".claude/**"` avoids it (CI is unaffected because the folder is not in the repo).
+**Tester feedback:** None yet.
+**Next:** Use it soon (another session): `domain/` function for items expiring within N days (default 3) with tests first, then the Use Soon screen and the setting for N. After that: edit and delete, `firestore.rules` field checks, persistent offline cache, `shelf_life.json`.
+**Verified by the developer:** locally against the real Firebase project: adding an item, it appearing in the list and persisting after reload, a document under `users/<uid>/pantryItems`, and a second browser tab updating live; the validation messages behaved as expected. The live Vercel site also works on desktop and mobile.
+**Blockers:** None.
+
+---
+
 ## 2026-12-04 — Firebase project setup (done by the developer in the console)
 
 **Goal:** Setup step "Create the Firebase project" in `PLAN.md`.

@@ -25,7 +25,7 @@ Pantry does not store anything about your location, contacts or other Google dat
 ## Where it is stored
 
 - **Firebase (Google).** Sign-in uses Firebase Authentication, and your pantry data is stored in Cloud Firestore. Both are run by Google. Firestore security rules allow each signed-in user to read and write only their own data.
-- **Your device.** Firebase keeps a sign-in session and an offline copy of your data in your browser's storage so the app works smoothly. Signing out ends the session. Clearing your browser data removes the local copy.
+- **Your device.** Firebase keeps a sign-in session in your browser's storage so you stay signed in. Signing out ends the session. Clearing your browser data removes it. The app does not yet keep an offline copy of your pantry.
 - **Vercel.** The app's pages are hosted on Vercel, which may keep standard web server logs (such as IP address and requests) as part of normal hosting. Pantry does not add any analytics or advertising.
 
 ## How it is used

@@ -68,10 +68,11 @@ Also submit the portfolio link with an updated Artifact 5 card at the end of eac
 - [x] Firestore security rules: each user can read and write only their own data (`firestore.rules`; published by pasting into the Firebase console)
 
 **Pantry**
-- [ ] `PantryItem` type: id, name, category, quantity, unit, location, expiryDate, addedDate
-- [ ] Repository interface (storage-agnostic, async, plain data objects) + Firestore implementation with live queries, plus an in-memory fake for tests
-- [ ] Pantry list screen grouped by location
-- [ ] Add/edit item form with date picker and input validation (name, quantity > 0, unit, location, ISO dates); delete (no undo)
+- [x] `PantryItem` type: id, name, category, quantity, unit, location, expiryDate, addedDate
+- [x] Repository interface (storage-agnostic, async, plain data objects) + Firestore implementation with live queries, plus an in-memory fake for tests
+- [x] Pantry list screen grouped by location
+- [x] Add-item form with date picker and input validation (name, quantity > 0, unit, location, ISO dates)
+- [ ] Edit item, and delete (no undo)
 - [ ] `shelf_life.json` + default expiry suggestion when a category is picked
 
 **Use it soon**
