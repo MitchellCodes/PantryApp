@@ -1,0 +1,28 @@
+.use-soon-list {
+  list-style: none;
+  margin: 0 0 1rem;
+  padding: 0;
+}
+
+.use-soon-list__item {
+  display: flex;
+  flex-direction: column;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.use-soon-list__name {
+  color: var(--text-h);
+  font-weight: 600;
+}
+
+.use-soon-list__detail,
+.use-soon-list__label {
+  font-size: 0.9rem;
+}
+
+/* Colour is a second signal only: the heading and the label also say "Expired". */
+.use-soon-list__item[data-status='expired'] .use-soon-list__label {
+  color: #b3261e;
+  font-weight: 600;
+}
