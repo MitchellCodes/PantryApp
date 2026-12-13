@@ -30,6 +30,7 @@ export const pantryStrings = {
   form: {
     addButton: 'Add item',
     heading: 'Add an item',
+    editHeading: 'Edit item',
     name: 'Name',
     category: 'Category (optional)',
     quantity: 'Quantity',
