@@ -19,6 +19,26 @@ A running log of plans, decisions, and changes. Add a new entry at the **top** a
 
 ---
 
+## 2026-12-13 — Use Soon screen
+
+**Goal:** Build the Use it soon list: the `domain/` function with tests, then the screen (Phase 1 in `PLAN.md`; PRs #19 and #20).
+**Done:**
+- `src/domain/expiry.ts`: `daysUntilExpiry(expiryDate, today)` (whole calendar days, date-only math in UTC so time zones and daylight saving cannot shift it) and `itemsExpiringSoon(items, today, days)`, which lists items with `daysLeft <= days` (so already-expired items are included), skips items with no expiry date, and sorts by days left, then name, then id. 24 tests, written first and approved (PR #19)
+- `UseSoonList` component: sections Expired, Today, Tomorrow and "Within N days"; empty sections are hidden, one overall message ("Nothing is expiring in the next 7 days.") when nothing is listed; Expired and "Within N days" sorted by days left (stable, so ties keep the domain order). Every row has an expiry label ("Expired 3 days ago", "Expires today", "Expires tomorrow", "Expires in 5 days"), and expired, today and tomorrow rows carry a `data-status` that colours them with light and dark palettes. Tests written first and approved (17 at first, since extended)
+- `UseSoonScreen`: reads `usePantry()`, handles loading and error like the Pantry screen, and shows the list for a fixed 7-day window; takes an optional `getToday` prop so tests use a fixed date. 8 tests, written first and approved
+- Moved `todayIso()` out of `AddItemForm.tsx` into `src/features/pantry/todayIso.ts`, shared by both screens (no behavior change, no test change)
+**Decisions:**
+- **Expired items are listed**, at the top, because they are the most urgent and people record food that is already off. The window is inclusive ("within 3 days" includes an item expiring in exactly 3 days).
+- **Sections instead of one flat list**, so Today and Tomorrow are not mixed with later dates. Rows in "Within N days" are 2 or more days away, so an item never appears in two sections.
+- **No days setting.** The first plan stored N in a Firestore user document (default 3, then 7, range 1 to 30). With the artifact due Dec 13 the developer chose a fixed 7-day window instead, which removed the settings repository, the new Firestore document and the Settings control. The three settings test files had been written but never committed, and were deleted. `UseSoonList` still takes a `days` prop, so a setting can be added later.
+- Colour is never the only signal: every row has a text label and a section heading.
+**Agent notes:** Domain tests were written first with a comment above every test, and the developer approved them before any implementation, as `CLAUDE.md` requires. The developer reshaped the design through review of the tests: the empty message, the section headings and labels, per-row labels and the sort order all changed before the component was written. After the first screen version the developer asked to add the Today and Tomorrow labels back and colour-code them, so `UseSoonList.test.tsx` was edited after its first commit by deliberate requirement changes, not to make code pass; this is listed in the PR description. `npm test` also runs the stale leftover worktree `.claude/worktrees/accounts-auth-892b2b/`, which has 14 failing tests unrelated to this work.
+**Tester feedback:** Looked fine on the developer's desktop. Not yet checked on a real phone or on the live site.
+**Next:** Check the Use Soon screen and the theme toggle on the live site and a phone. Then edit and delete for pantry items, the in-app feedback link, `firestore.rules` field checks, a persistent offline cache, `shelf_life.json`.
+**Blockers:** None.
+
+---
+
 ## 2026-12-13 — Light/dark theme toggle in Settings
 
 **Goal:** Let the user switch between light and dark mode from Settings, remembered across visits (new item under Phase 1 in `PLAN.md`; branch `theme/toggle`).

@@ -79,9 +79,9 @@ Also submit the portfolio link with an updated Artifact 5 card at the end of eac
 - [x] Light/dark theme toggle in Settings, saved per device in the browser (first visit follows the system theme)
 
 **Use it soon**
-- [ ] `domain/` function: items expiring within N days — **with unit tests**
-- [ ] Use Soon screen sorted by expiry
-- [ ] Setting for N (default 3)
+- [x] `domain/` function: items expiring within N days — **with unit tests** (`daysUntilExpiry`, `itemsExpiringSoon`; PR #19)
+- [x] Use Soon screen sorted by expiry: sections Expired, Today, Tomorrow and Within 7 days, each sorted by days left, with colour-coded warnings (PR #20)
+- ~~Setting for N (default 3)~~ — cut on 2026-12-13: the window is fixed at 7 days (`USE_SOON_WINDOW_DAYS`); the list component still takes a `days` prop, so a setting can be added later
 - [ ] Stretch: optional web push reminder (limited on iPhone; in-app list is the baseline)
 
 **Ship**
