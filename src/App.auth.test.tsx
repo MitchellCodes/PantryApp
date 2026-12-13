@@ -4,7 +4,9 @@ import { MemoryRouter } from 'react-router'
 import { describe, expect, it } from 'vitest'
 import App from './App'
 import { FAKE_USER, FakeAuthService } from './data/auth/FakeAuthService'
+import { InMemoryPantryRepository } from './data/pantry/InMemoryPantryRepository'
 import { AuthProvider } from './features/auth/AuthProvider'
+import { UserPantryProvider } from './features/pantry/UserPantryProvider'
 
 // A fake whose sign-in always fails, to test the error message.
 class FailingSignInService extends FakeAuthService {
@@ -13,12 +15,19 @@ class FailingSignInService extends FakeAuthService {
   }
 }
 
+// Gives the signed-in app an empty in-memory pantry instead of Firestore.
+function createFakePantry() {
+  return new InMemoryPantryRepository()
+}
+
 function renderApp(service: FakeAuthService, path = '/') {
   return render(
     <AuthProvider service={service}>
-      <MemoryRouter initialEntries={[path]}>
-        <App />
-      </MemoryRouter>
+      <UserPantryProvider createRepository={createFakePantry}>
+        <MemoryRouter initialEntries={[path]}>
+          <App />
+        </MemoryRouter>
+      </UserPantryProvider>
     </AuthProvider>,
   )
 }

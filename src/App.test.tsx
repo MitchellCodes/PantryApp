@@ -4,7 +4,14 @@ import { MemoryRouter } from 'react-router'
 import { describe, expect, it } from 'vitest'
 import App from './App'
 import { FAKE_USER, FakeAuthService } from './data/auth/FakeAuthService'
+import { InMemoryPantryRepository } from './data/pantry/InMemoryPantryRepository'
 import { AuthProvider } from './features/auth/AuthProvider'
+import { UserPantryProvider } from './features/pantry/UserPantryProvider'
+
+// Gives the signed-in app an empty in-memory pantry instead of Firestore.
+function createFakePantry() {
+  return new InMemoryPantryRepository()
+}
 
 // MemoryRouter keeps the "current URL" in memory instead of the browser's
 // address bar, so each test can start at any route. The shell only shows when
@@ -12,9 +19,11 @@ import { AuthProvider } from './features/auth/AuthProvider'
 function renderAt(path: string) {
   return render(
     <AuthProvider service={new FakeAuthService({ initialUser: FAKE_USER })}>
-      <MemoryRouter initialEntries={[path]}>
-        <App />
-      </MemoryRouter>
+      <UserPantryProvider createRepository={createFakePantry}>
+        <MemoryRouter initialEntries={[path]}>
+          <App />
+        </MemoryRouter>
+      </UserPantryProvider>
     </AuthProvider>,
   )
 }
