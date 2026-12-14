@@ -4,7 +4,7 @@
 
 Pantry is a web app for students and anyone cooking on a tight budget. It runs in the browser on any phone or computer. It tracks your pantry and expiry dates, shows what to use soon, suggests meals you can make from what you already have with the equipment you own, and plans a one-trip weekly shop.
 
-> 🚧 **Status:** MVP is live (December 2026). You can sign in with Google, add, edit and delete pantry items, and see what to use soon. Meal suggestions, the weekly plan, costs and receipt scan are not built yet. See [PLAN.md](PLAN.md) for progress.
+> 🚧 **Status:** MVP is live (December 2026). You can sign in with Google, add, edit and delete pantry items, and see what to use soon. Meal suggestions with "I cooked this" are built; the weekly plan, costs and receipt scan are not built yet. See [PLAN.md](PLAN.md) for progress.
 
 ---
 
@@ -17,7 +17,8 @@ Pantry is a web app for students and anyone cooking on a tight budget. It runs i
 | **Use it soon** — items that are expired or expire within 7 days, with colour-coded warnings | Done |
 | **Delete account** — remove your pantry data and Pantry sign-in from Settings | Done |
 | **Light/dark theme** — toggle in Settings, remembered per device | Done |
-| **Meal suggestions** — recipes ranked by what's in your pantry, prioritizing expiring items, filtered by your equipment | Planned · if time allows |
+| **Meal suggestions** — recipes ranked by what's in your pantry, prioritizing expiring items, filtered by the equipment you tick, with steps | Done · 61 bundled recipes |
+| **I cooked this** — preview, untick lines, then your pantry quantities are reduced | Done |
 | **Weekly meal-prep plan** — pick meals that share ingredients so one shopping trip covers the week | Planned · after MVP |
 | **Smart shopping list** — only what's missing from your plan | Planned · after MVP |
 | **Cost tracking** — cost per serving and a weekly budget | Planned · after MVP |
@@ -63,13 +64,13 @@ Most of the stack is decided. Choices were made one at a time and are recorded i
 
 ```
 src/
-  features/       One folder per feature: auth, pantry, use-soon, settings, theme
+  features/       One folder per feature: auth, pantry, use-soon, meals, settings, theme
   routing/        Router shell: paths, useAppNavigate(), tab bar
   config/         Reads the VITE_FIREBASE_* settings (the only place that does)
   data/           Interfaces with Firebase and in-memory/local implementations:
-                  auth, pantry (Firestore), theme (localStorage)
-  domain/         Pure TypeScript logic with unit tests: validation, expiry math
-public/           Static files (recipes.json and shelf_life.json are planned)
+                  auth, pantry (Firestore), recipes (bundled), equipment and theme (localStorage)
+  domain/         Pure TypeScript logic with unit tests: validation, expiry math, recipe matching and ranking, cooked-meal planning
+public/           Static files (shelf_life.json is planned; the recipes are in src/data/recipes)
 firestore.rules   Security rules: each user can reach only their own data
 vercel.json       Rewrites all paths to index.html for the single-page app
 docs/             Privacy policy
@@ -111,7 +112,7 @@ This app is my final project ("The Moonshot") for **TCSS 490: Generative AI and 
 
 ## Roadmap
 
-The MVP (sign-in, pantry, Use it soon) is deployed. Next: default expiry suggestions, then meal suggestions, the weekly plan, the shopping list, and cost tracking. After that: AI receipt scanning and PWA support (install and offline loading). Further out: a native Android app, a shared pantry for roommates, a potluck/group meal planner, barcode scanning, a larger recipe library, and push reminders. See [PLAN.md](PLAN.md).
+The MVP (sign-in, pantry, Use it soon) is deployed. Meal suggestions with "I cooked this" are now built too. Next: default expiry suggestions, email reminders, the weekly plan, the shopping list, and cost tracking. After that: AI receipt scanning and PWA support (install and offline loading). Further out: a native Android app, a shared pantry for roommates, a potluck/group meal planner, barcode scanning, a larger recipe library, and push reminders. See [PLAN.md](PLAN.md).
 
 ## License
 

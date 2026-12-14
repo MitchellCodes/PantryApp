@@ -91,21 +91,21 @@ Also submit the portfolio link with an updated Artifact 5 card at the end of eac
 
 ## Phase 2 — Meal suggestions (decided 2026-12-13; the Dec 6 freeze has passed)
 
-Decisions: recipes are bundled (30 generic, original budget recipes), not searched or AI-generated; the recipe source sits behind a small interface so an API or AI source can replace it later. No cost field yet (it comes with the Costs feature). Equipment is a set of checkboxes on the Meals screen that filter recipes, not a Settings page. "I cooked this" is pulled into this phase from the after-MVP list.
+Decisions: recipes are bundled (61 generic, original budget recipes; the file is `src/data/recipes/recipes.json`, imported at build time), not searched or AI-generated; the recipe source sits behind a small interface so an API or AI source can replace it later. No cost field yet (it comes with the Costs feature). Equipment is a set of checkboxes on the Meals screen that filter recipes, not a Settings page. "I cooked this" is pulled into this phase from the after-MVP list.
 
 **Meal suggestions**
 - [x] Define the recipe types (`src/domain/Recipe.ts`): ingredients with aliases and a staple flag, recipes with servings, ingredient amounts, equipment and steps
-- [ ] `domain/` validator for the recipe file (unknown ingredient ids, bad amounts, duplicate ids, unknown equipment) — **with unit tests**
-- [ ] `recipes.json`: 30 generic budget recipes plus the ingredient list; equipment tagged honestly; reviewed by the developer
-- [ ] `RecipeSource` interface with a bundled implementation
-- [ ] `domain/` ingredient matcher: pantry item names to ingredient ids (normalized names plus aliases) — **with unit tests**
-- [ ] `domain/` recipe scorer: share of non-staple ingredients on hand, a bonus for expiring items (sooner counts more), recipes needing unchecked equipment excluded — **with unit tests**
-- [ ] Meals screen: ranked list showing "you have X of Y ingredients" and which expiring items it uses, with "I have:" equipment checkboxes (default all checked; the checked boxes are saved in the browser's local storage, per device, behind a small store interface like the theme's)
-- [ ] Recipe detail screen with the steps
+- [x] `domain/` validator for the recipe file (unknown ingredient ids, bad amounts, duplicate ids, unknown equipment) — **with unit tests**
+- [x] `recipes.json`: 61 generic budget recipes plus the ingredient list; equipment tagged honestly; reviewed by the developer
+- [x] `RecipeSource` interface with a bundled implementation
+- [x] `domain/` ingredient matcher: pantry item names to ingredient ids (normalized names plus aliases) — **with unit tests**
+- [x] `domain/` recipe scorer: share of non-staple ingredients on hand, a bonus for expiring items (sooner counts more), recipes needing unchecked equipment excluded — **with unit tests**
+- [x] Meals screen: ranked list showing "you have X of Y ingredients" and which expiring items it uses, with "I have:" equipment checkboxes (default all checked; the checked boxes are saved in the browser's local storage, per device, behind a small store interface like the theme's)
+- [x] Recipe detail: each card opens in place to show ingredients, equipment and steps (one card open at a time)
 
 **Mark as cooked** (moved here from after the MVP)
-- [ ] `domain/` function that turns a recipe and the pantry into a list of changes (reduce an item, or remove it when used up): soonest-expiring item first, staples skipped, unit mismatches left alone and reported — **with unit tests**
-- [ ] "I cooked this" on the recipe screen: preview of every change, the user can untick lines, then confirm; applied through the existing `update` and `remove`
+- [x] `domain/` function that turns a recipe and the pantry into a list of changes (reduce an item, or remove it when used up): soonest-expiring item first, staples skipped, unit mismatches left alone and reported — **with unit tests**
+- [x] "I cooked this" on the recipe card: preview of every change, the user can untick lines, then confirm; applied through the existing `update` and `remove`
 - [ ] **To revisit:** saving is one item at a time (no batch call), so a partly failed save leaves the pantry half-updated. After a failure the user can press "I cooked this" again; the new preview plans from the pantry as it is, with a warning that some changes were already saved. If the user confirms every line, an item that did save (for example the rice) is reduced a second time. A safer design: remember which changes failed and offer only those as a retry. Decided 2026-12-13 to ship the warning and look at this later.
 
 **Polish**
