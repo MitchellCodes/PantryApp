@@ -191,7 +191,7 @@ describe('DeleteAccountSetting', () => {
     expect(deleteAccount).not.toHaveBeenCalled()
     expect(screen.queryByRole('alert')).toBeNull()
     expect(screen.getByRole('status')).toHaveTextContent(
-      'Nothing was deleted because the Google window was closed. To continue, try again and pick the Google account that has the data you want to delete.',
+      'Nothing was deleted because the Google window was closed. To continue, try again and pick the Google account you are currently logged in with.',
     )
     expect(screen.getByRole('button', { name: CONFIRM })).toBeEnabled()
   })

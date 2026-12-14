@@ -17,7 +17,7 @@ export const settingsStrings = {
     working: 'Deleting your account…',
     // Shown when the user closes the Google window instead of picking an account.
     cancelled:
-      'Nothing was deleted because the Google window was closed. To continue, try again and pick the Google account that has the data you want to delete.',
+      'Nothing was deleted because the Google window was closed. To continue, try again and pick the Google account you are currently logged in with.',
     // One message per step that can fail, so the user knows what state they are in.
     failed: {
       reauthenticate:
