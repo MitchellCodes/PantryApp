@@ -3,10 +3,11 @@
 export const APP_PATHS = {
   pantry: '/pantry',
   useSoon: '/use-soon',
+  meals: '/meals',
   settings: '/settings',
 } as const
 
-// A union type of the three path strings: '/pantry' | '/use-soon' | '/settings'.
+// A union type of the path strings: '/pantry' | '/use-soon' | '/meals' | '/settings'.
 // Similar to a Java enum, it lets the compiler reject paths that do not exist.
 export type AppPath = (typeof APP_PATHS)[keyof typeof APP_PATHS]
 

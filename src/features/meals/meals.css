@@ -1,0 +1,120 @@
+.equipment-picker {
+  margin-bottom: 1rem;
+}
+
+.equipment-picker__toggle {
+  min-height: 2.75rem;
+  padding: 0 1rem;
+  font: inherit;
+  font-weight: 500;
+  color: var(--text);
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  cursor: pointer;
+}
+
+.equipment-picker__group {
+  margin: 0.75rem 0 0;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+}
+
+.equipment-picker__option {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+}
+
+.meals__list {
+  list-style: none;
+  margin: 0 0 1rem;
+  padding: 0;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.recipe-card {
+  cursor: pointer;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+}
+
+.recipe-card h2 {
+  margin: 0 0 0.25rem;
+  font-size: 1.1rem;
+}
+
+.recipe-card p {
+  margin: 0.25rem 0 0;
+}
+
+.recipe-card__expiring {
+  font-weight: 500;
+  color: var(--accent);
+}
+
+.recipe-card__toggle {
+  min-height: 2.75rem;
+  margin-top: 0.5rem;
+  padding: 0 0.75rem;
+  font: inherit;
+  color: var(--accent);
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  cursor: pointer;
+}
+
+.recipe-card__details {
+  cursor: auto;
+}
+
+.recipe-card__details ul,
+.recipe-card__details ol {
+  margin: 0.5rem 0 0;
+  padding-left: 1.25rem;
+}
+
+.cooked-preview {
+  margin-top: 0.75rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--border);
+}
+
+.cooked-preview h3 {
+  margin: 0 0 0.5rem;
+  font-size: 1rem;
+}
+
+.cooked-preview__changes,
+.cooked-preview__notes {
+  list-style: none;
+  margin: 0.5rem 0 0;
+  padding: 0;
+}
+
+.cooked-preview__changes label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+}
+
+.cooked-preview__buttons {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+.cooked-preview__buttons button {
+  min-height: 2.75rem;
+  padding: 0 1rem;
+  font: inherit;
+}

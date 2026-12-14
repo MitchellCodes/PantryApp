@@ -19,6 +19,23 @@ A running log of plans, decisions, and changes. Add a new entry at the **top** a
 
 ---
 
+## 2026-12-13 — Meal suggestions and "I cooked this"
+
+**Goal:** Meal suggestions that favour expiring ingredients, filtered by equipment, plus marking a recipe as cooked (`PLAN.md` Phase 2; branch `meals/recipe-schema`).
+**Done:**
+- Domain: recipe types, `validateRecipeBook`, `matchIngredients` (pantry names to ingredient ids), `suggestRecipes` (coverage plus a 0.25 bonus for expiring ingredients, equipment filter, expired items ignored), `planCookedMeal` (soonest-expiring item first, staples skipped, unit mismatches reported)
+- Data: `src/data/recipes/recipes.json` (53 ingredients, 61 recipes, all eight kinds of equipment covered), `RecipeSource` with a validating bundled implementation, `EquipmentStore` with a localStorage version
+- UI: a Meals tab between Use Soon and Settings; a collapsible "My equipment" checklist (open on a first visit, saved per browser); ranked recipe cards with "You have X of Y", what is missing and what expiring food it uses up; Show more (10 at a time); cards open on a click, one at a time, to show ingredients, equipment and steps; "I cooked this" with a preview where lines can be unticked, then Confirm saves through the existing `update`/`remove` and closes the card, with the result shown above the list
+- About 250 new tests; the `domain/` tests were written first and approved before each implementation
+**Decisions:** Bundled recipes instead of search or AI (the source is an interface, so one can replace it). No cost field yet. Equipment is checkboxes on the Meals screen, not a Settings page. The expiring bonus is deliberately large enough that three expiring ingredients can outrank a slightly more complete recipe. Expired food is ignored by suggestions and by "I cooked this". "Not enough" still uses up everything there was and reports the shortfall. Toast needs a toaster, so a `toaster` equipment kind exists and "toast" is not a bread alias.
+**Known issue to revisit:** saving is one item at a time, so a partly failed save leaves the pantry half-updated. A retry plans from the pantry as it is, with a warning, but confirming every line would reduce an item that did save a second time. A safer design is to remember the failed changes and offer only those. Also in `PLAN.md`.
+**Agent notes:** Test and config files touched: `src/features/meals/RecipeCard.test.tsx` (render helper only, because the card became controlled), `src/App.meals-tab.test.tsx` (providers added to its render), and `src/features/meals/MealsScreen.cooked.test.tsx` (two ambiguous selectors fixed after approval: a `/Rice/` pattern also matched "Rice cooker", and `getByRole('listitem')` matched nested items). No CI, lint or config files changed. An early test comment overstated a threshold and some wording changed after review. Accidentally ran `git checkout main` mid-session and switched straight back; nothing was lost.
+**Tester feedback:** None.
+**Next:** Merge, then check Meals on the live site and a phone. Then `firestore.rules` field checks, a persistent offline cache, `shelf_life.json`, the email reminders and the weekly plan. The 1–2 minute demo video is due on the 16th.
+**Blockers:** None.
+
+---
+
 ## 2026-12-13 — Account deletion
 
 **Goal:** Let a user delete their account and data from Settings (first item after the MVP in `PLAN.md`; branch `account-deletion`).

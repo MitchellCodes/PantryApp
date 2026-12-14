@@ -1,0 +1,2886 @@
+{
+  "ingredients": [
+    {
+      "id": "salt",
+      "name": "Salt",
+      "aliases": ["table salt", "sea salt", "kosher salt"],
+      "staple": true
+    },
+    {
+      "id": "black-pepper",
+      "name": "Black pepper",
+      "aliases": ["pepper", "ground pepper", "ground black pepper"],
+      "staple": true
+    },
+    {
+      "id": "cooking-oil",
+      "name": "Cooking oil",
+      "aliases": ["oil", "vegetable oil", "olive oil", "canola oil"],
+      "staple": true
+    },
+    {
+      "id": "water",
+      "name": "Water",
+      "aliases": ["tap water"],
+      "staple": true
+    },
+    {
+      "id": "rice",
+      "name": "Rice",
+      "aliases": ["white rice", "brown rice", "jasmine rice", "basmati rice"],
+      "staple": false
+    },
+    {
+      "id": "pasta",
+      "name": "Pasta",
+      "aliases": ["spaghetti", "penne", "macaroni", "elbow macaroni"],
+      "staple": false
+    },
+    {
+      "id": "instant-noodles",
+      "name": "Instant noodles",
+      "aliases": ["ramen", "instant ramen", "ramen noodles", "cup noodles"],
+      "staple": false
+    },
+    {
+      "id": "bread",
+      "name": "Bread",
+      "aliases": [
+        "sliced bread",
+        "sandwich bread",
+        "white bread",
+        "whole wheat bread"
+      ],
+      "staple": false
+    },
+    {
+      "id": "tortilla",
+      "name": "Tortillas",
+      "aliases": ["tortilla", "flour tortillas", "flour tortilla", "wraps"],
+      "staple": false
+    },
+    {
+      "id": "oats",
+      "name": "Oats",
+      "aliases": ["rolled oats", "quick oats", "oatmeal"],
+      "staple": false
+    },
+    {
+      "id": "flour",
+      "name": "Flour",
+      "aliases": ["all-purpose flour", "plain flour"],
+      "staple": false
+    },
+    {
+      "id": "baking-powder",
+      "name": "Baking powder",
+      "aliases": [],
+      "staple": false
+    },
+    {
+      "id": "egg",
+      "name": "Egg",
+      "aliases": ["eggs"],
+      "staple": false
+    },
+    {
+      "id": "milk",
+      "name": "Milk",
+      "aliases": ["whole milk", "2% milk", "skim milk", "lowfat milk"],
+      "staple": false
+    },
+    {
+      "id": "cheese",
+      "name": "Cheese",
+      "aliases": ["cheddar", "cheddar cheese", "shredded cheese", "mozzarella"],
+      "staple": false
+    },
+    {
+      "id": "butter",
+      "name": "Butter",
+      "aliases": [],
+      "staple": false
+    },
+    {
+      "id": "chicken-breast",
+      "name": "Chicken breast",
+      "aliases": ["chicken", "chicken breasts", "boneless chicken breast"],
+      "staple": false
+    },
+    {
+      "id": "ground-beef",
+      "name": "Ground beef",
+      "aliases": ["minced beef", "hamburger meat"],
+      "staple": false
+    },
+    {
+      "id": "canned-tuna",
+      "name": "Canned tuna",
+      "aliases": ["tuna", "tinned tuna"],
+      "staple": false
+    },
+    {
+      "id": "tofu",
+      "name": "Tofu",
+      "aliases": ["firm tofu", "extra firm tofu"],
+      "staple": false
+    },
+    {
+      "id": "black-beans",
+      "name": "Black beans",
+      "aliases": ["canned black beans"],
+      "staple": false
+    },
+    {
+      "id": "chickpeas",
+      "name": "Chickpeas",
+      "aliases": ["garbanzo beans", "canned chickpeas"],
+      "staple": false
+    },
+    {
+      "id": "lentils",
+      "name": "Lentils",
+      "aliases": ["red lentils", "brown lentils", "green lentils"],
+      "staple": false
+    },
+    {
+      "id": "peanut-butter",
+      "name": "Peanut butter",
+      "aliases": [],
+      "staple": false
+    },
+    {
+      "id": "onion",
+      "name": "Onion",
+      "aliases": ["onions", "yellow onion", "red onion", "white onion"],
+      "staple": false
+    },
+    {
+      "id": "garlic",
+      "name": "Garlic",
+      "aliases": ["garlic clove", "garlic cloves"],
+      "staple": false
+    },
+    {
+      "id": "potato",
+      "name": "Potato",
+      "aliases": ["potatoes", "russet potato", "russet potatoes"],
+      "staple": false
+    },
+    {
+      "id": "sweet-potato",
+      "name": "Sweet potato",
+      "aliases": ["sweet potatoes"],
+      "staple": false
+    },
+    {
+      "id": "carrot",
+      "name": "Carrot",
+      "aliases": ["carrots"],
+      "staple": false
+    },
+    {
+      "id": "bell-pepper",
+      "name": "Bell pepper",
+      "aliases": ["bell peppers", "red pepper", "green pepper", "capsicum"],
+      "staple": false
+    },
+    {
+      "id": "broccoli",
+      "name": "Broccoli",
+      "aliases": ["broccoli florets"],
+      "staple": false
+    },
+    {
+      "id": "spinach",
+      "name": "Spinach",
+      "aliases": ["baby spinach", "fresh spinach"],
+      "staple": false
+    },
+    {
+      "id": "frozen-vegetables",
+      "name": "Frozen vegetables",
+      "aliases": [
+        "frozen veggies",
+        "mixed vegetables",
+        "frozen mixed vegetables"
+      ],
+      "staple": false
+    },
+    {
+      "id": "banana",
+      "name": "Banana",
+      "aliases": ["bananas"],
+      "staple": false
+    },
+    {
+      "id": "canned-tomatoes",
+      "name": "Canned tomatoes",
+      "aliases": ["diced tomatoes", "crushed tomatoes", "tinned tomatoes"],
+      "staple": false
+    },
+    {
+      "id": "tomato-sauce",
+      "name": "Tomato sauce",
+      "aliases": [
+        "pasta sauce",
+        "marinara",
+        "marinara sauce",
+        "spaghetti sauce"
+      ],
+      "staple": false
+    },
+    {
+      "id": "salsa",
+      "name": "Salsa",
+      "aliases": [],
+      "staple": false
+    },
+    {
+      "id": "mayonnaise",
+      "name": "Mayonnaise",
+      "aliases": ["mayo"],
+      "staple": false
+    },
+    {
+      "id": "soy-sauce",
+      "name": "Soy sauce",
+      "aliases": ["soya sauce"],
+      "staple": false
+    },
+    {
+      "id": "broth",
+      "name": "Broth",
+      "aliases": [
+        "stock",
+        "chicken broth",
+        "vegetable broth",
+        "chicken stock",
+        "vegetable stock",
+        "bouillon"
+      ],
+      "staple": false
+    },
+    {
+      "id": "curry-powder",
+      "name": "Curry powder",
+      "aliases": [],
+      "staple": false
+    },
+    {
+      "id": "chili-powder",
+      "name": "Chili powder",
+      "aliases": ["chilli powder"],
+      "staple": false
+    },
+    {
+      "id": "cumin",
+      "name": "Cumin",
+      "aliases": ["ground cumin"],
+      "staple": false
+    },
+    {
+      "id": "cinnamon",
+      "name": "Cinnamon",
+      "aliases": ["ground cinnamon"],
+      "staple": false
+    },
+    {
+      "id": "yogurt",
+      "name": "Yogurt",
+      "aliases": ["plain yogurt", "greek yogurt", "yoghurt"],
+      "staple": false
+    },
+    {
+      "id": "cucumber",
+      "name": "Cucumber",
+      "aliases": ["cucumbers"],
+      "staple": false
+    },
+    {
+      "id": "cabbage",
+      "name": "Cabbage",
+      "aliases": ["green cabbage", "red cabbage"],
+      "staple": false
+    },
+    {
+      "id": "vinegar",
+      "name": "Vinegar",
+      "aliases": ["white vinegar", "apple cider vinegar"],
+      "staple": false
+    },
+    {
+      "id": "mushrooms",
+      "name": "Mushrooms",
+      "aliases": ["mushroom", "button mushrooms", "white mushrooms"],
+      "staple": false
+    },
+    {
+      "id": "zucchini",
+      "name": "Zucchini",
+      "aliases": ["zucchinis", "courgette", "courgettes"],
+      "staple": false
+    },
+    {
+      "id": "canned-corn",
+      "name": "Canned corn",
+      "aliases": ["corn", "sweetcorn", "corn kernels"],
+      "staple": false
+    },
+    {
+      "id": "sausage",
+      "name": "Sausage",
+      "aliases": ["sausages", "italian sausage", "breakfast sausage"],
+      "staple": false
+    },
+    {
+      "id": "chicken-thighs",
+      "name": "Chicken thighs",
+      "aliases": ["chicken thigh", "boneless chicken thighs"],
+      "staple": false
+    }
+  ],
+  "recipes": [
+    {
+      "id": "egg-fried-rice",
+      "name": "Egg fried rice",
+      "servings": 2,
+      "ingredients": [
+        {
+          "ingredientId": "rice",
+          "quantity": 200,
+          "unit": "g"
+        },
+        {
+          "ingredientId": "egg",
+          "quantity": 2,
+          "unit": "count"
+        },
+        {
+          "ingredientId": "frozen-vegetables",
+          "quantity": 150,
+          "unit": "g"
+        },
+        {
+          "ingredientId": "soy-sauce",
+          "quantity": 30,
+          "unit": "ml"
+        },
+        {
+          "ingredientId": "garlic",
+          "quantity": 2,
+          "unit": "count"
+        },
+        {
+          "ingredientId": "cooking-oil",
+          "quantity": 15,
+          "unit": "ml"
+        },
+        {
+          "ingredientId": "water",
+          "quantity": 400,
+          "unit": "ml"
+        }
+      ],
+      "equipment": ["stovetop"],
+      "steps": [
+        "Cook the rice in the water until tender, then spread it on a plate to cool for a few minutes.",
+        "Heat the oil in a large pan over medium-high heat. Add the chopped garlic and the frozen vegetables and cook for 3 to 4 minutes.",
+        "Push the vegetables aside, crack the eggs into the pan and scramble them until set.",
+        "Add the rice and soy sauce, stir everything together and cook for 2 more minutes until hot."
+      ]
+    },
+    {
+      "id": "rice-cooker-beans-and-rice",
+      "name": "Rice cooker beans and rice",
+      "servings": 3,
+      "ingredients": [
+        {
+          "ingredientId": "rice",
+          "quantity": 200,
+          "unit": "g"
+        },
+        {
+          "ingredientId": "black-beans",
+          "quantity": 1,
+          "unit": "count"
+        },
+        {
+          "ingredientId": "salsa",
+          "quantity": 100,
+          "unit": "g"
+        },
+        {
+          "ingredientId": "cumin",
+          "quantity": 2,
+          "unit": "g"
+        },
+        {
+          "ingredientId": "water",
+          "quantity": 400,
+          "unit": "ml"
+        },
+        {
+          "ingredientId": "salt",
+          "quantity": 2,
+          "unit": "g"
+        }
+      ],
+      "equipment": ["rice-cooker"],
+      "steps": [
+        "Rinse the rice and put it in the rice cooker with the water.",
+        "Drain and rinse the black beans, then stir them in with the salsa, cumin and salt.",
+        "Start the rice cooker and wait until it switches to warm.",
+        "Fluff with a fork and serve."
+      ]
+    },
+    {
+      "id": "scrambled-eggs-on-toast",
+      "name": "Scrambled eggs on toast",
+      "servings": 1,
+      "ingredients": [
+        {
+          "ingredientId": "egg",
+          "quantity": 3,
+          "unit": "count"
+        },
+        {
+          "ingredientId": "bread",
+          "quantity": 2,
+          "unit": "count"
+        },
+        {
+          "ingredientId": "butter",
+          "quantity": 10,
+          "unit": "g"
+        },
+        {
+          "ingredientId": "salt",
+          "quantity": 1,
+          "unit": "g"
+        },
+        {
+          "ingredientId": "black-pepper",
+          "quantity": 1,
+          "unit": "g"
+        }
+      ],
+      "equipment": ["stovetop"],
+      "steps": [
+        "Toast the bread in a dry pan or under the grill, then set it aside.",
+        "Beat the eggs with the salt and pepper.",
+        "Melt the butter in a pan over low to medium heat, pour in the eggs and stir gently until just set.",
+        "Pile the eggs onto the toast and serve right away."
+      ]
+    },
+    {
+      "id": "microwave-mug-omelette",
+      "name": "Microwave mug omelette",
+      "servings": 1,
+      "ingredients": [
+        {
+          "ingredientId": "egg",
+          "quantity": 2,
+          "unit": "count"
+        },
+        {
+          "ingredientId": "cheese",
+          "quantity": 30,
+          "unit": "g"
+        },
+        {
+          "ingredientId": "spinach",
+          "quantity": 30,
+          "unit": "g"
+        },
+        {
+          "ingredientId": "milk",
+          "quantity": 30,
+          "unit": "ml"
+        },
+        {
+          "ingredientId": "salt",
+          "quantity": 1,
+          "unit": "g"
+        },
+        {
+          "ingredientId": "black-pepper",
+          "quantity": 1,
+          "unit": "g"
+        }
+      ],
+      "equipment": ["microwave"],
+      "steps": [
+        "Beat the eggs, milk, salt and pepper together in a large microwave-safe mug.",
+        "Stir in the chopped spinach and half of the cheese.",
+        "Microwave for 45 seconds, stir, then microwave for 30 to 45 more seconds until the egg is fully set.",
+        "Top with the rest of the cheese and let it stand for a minute before eating."
+      ]
+    },
+    {
+      "id": "overnight-oats",
+      "name": "Banana overnight oats",
+      "servings": 1,
+      "ingredients": [
+        {
+          "ingredientId": "oats",
+          "quantity": 80,
+          "unit": "g"
+        },
+        {
+          "ingredientId": "milk",
+          "quantity": 200,
+          "unit": "ml"
+        },
+        {
+          "ingredientId": "banana",
+          "quantity": 1,
+          "unit": "count"
+        },
+        {
+          "ingredientId": "cinnamon",
+          "quantity": 1,
+          "unit": "g"
+        }
+      ],
+      "equipment": [],
+      "steps": [
+        "Mix the oats, milk and cinnamon in a jar or container.",
+        "Slice in half of the banana and stir.",
+        "Cover and keep in the fridge overnight, or for at least 4 hours.",
+        "Top with the rest of the sliced banana and eat cold, or warm it first."
+      ]
+    },
+    {
+      "id": "peanut-butter-banana-toast",
+      "name": "Peanut butter banana toast",
+      "servings": 1,
+      "ingredients": [
+        {
+          "ingredientId": "bread",
+          "quantity": 2,
+          "unit": "count"
+        },
+        {
+          "ingredientId": "peanut-butter",
+          "quantity": 30,
+          "unit": "g"
+        },
+        {
+          "ingredientId": "banana",
+          "quantity": 1,
+          "unit": "count"
+        }
+      ],
+      "equipment": ["toaster"],
+      "steps": [
+        "Toast the bread.",
+        "Spread the peanut butter on each slice.",
+        "Slice the banana and lay it on top."
+      ]
+    },
+    {
+      "id": "tuna-salad-sandwich",
+      "name": "Tuna salad sandwich",
+      "servings": 2,
+      "ingredients": [
+        {
+          "ingredientId": "canned-tuna",
+          "quantity": 1,
+          "unit": "count"
+        },
+        {
+          "ingredientId": "mayonnaise",
+          "quantity": 30,
+          "unit": "g"
+        },
+        {
+          "ingredientId": "bread",
+          "quantity": 4,
+          "unit": "count"
+        },
+        {
+          "ingredientId": "black-pepper",
+          "quantity": 1,
+          "unit": "g"
+        }
+      ],
+      "equipment": [],
+      "steps": [
+        "Drain the tuna and flake it into a bowl.",
+        "Stir in the mayonnaise and pepper.",
+        "Divide the tuna salad between two slices of bread and top with the other two slices."
+      ]
+    },
+    {
+      "id": "spaghetti-with-tomato-sauce",
+      "name": "Spaghetti with tomato sauce",
+      "servings": 2,
+      "ingredients": [
+        {
+          "ingredientId": "pasta",
+          "quantity": 200,
+          "unit": "g"
+        },
+        {
+          "ingredientId": "tomato-sauce",
+          "quantity": 400,
+          "unit": "g"
+        },
+        {
+          "ingredientId": "garlic",
+          "quantity": 2,
+          "unit": "count"
+        },
+        {
+          "ingredientId": "cooking-oil",
+          "quantity": 15,
+          "unit": "ml"
+        },
+        {
+          "ingredientId": "salt",
+          "quantity": 5,
+          "unit": "g"
+        },
+        {
+          "ingredientId": "water",
+          "quantity": 2000,
+          "unit": "ml"
+        }
+      ],
+      "equipment": ["stovetop"],
+      "steps": [
+        "Boil the water with the salt, add the pasta and cook following the packet time.",
+        "Meanwhile, warm the oil in a pan over medium heat and cook the chopped garlic for 1 minute.",
+        "Add the tomato sauce and simmer for 5 to 10 minutes.",
+        "Drain the pasta, toss it with the sauce and serve."
+      ]
+    },
+    {
+      "id": "stovetop-mac-and-cheese",
+      "name": "Stovetop mac and cheese",
+      "servings": 2,
+      "ingredients": [
+        {
+          "ingredientId": "pasta",
+          "quantity": 200,
+          "unit": "g"
+        },
+        {
+          "ingredientId": "milk",
+          "quantity": 200,
+          "unit": "ml"
+        },
+        {
+          "ingredientId": "cheese",
+          "quantity": 150,
+          "unit": "g"
+        },
+        {
+          "ingredientId": "butter",
+          "quantity": 15,
+          "unit": "g"
+        },
+        {
+          "ingredientId": "salt",
+          "quantity": 5,
+          "unit": "g"
+        },
+        {
+          "ingredientId": "water",
+          "quantity": 2000,
+          "unit": "ml"
+        }
+      ],
+      "equipment": ["stovetop"],
+      "steps": [
+        "Boil the pasta in the salted water until tender, then drain it.",
+        "Return the pan to low heat and melt the butter.",
+        "Add the milk and warm it gently, then stir in the grated cheese until smooth.",
+        "Add the pasta, stir to coat and serve hot."
+      ]
+    },
+    {
+      "id": "microwave-mac-and-cheese",
+      "name": "Microwave mac and cheese",
+      "servings": 1,
+      "ingredients": [
+        {
+          "ingredientId": "pasta",
+          "quantity": 100,
+          "unit": "g"
+        },
+        {
+          "ingredientId": "water",
+          "quantity": 250,
+          "unit": "ml"
+        },
+        {
+          "ingredientId": "milk",
+          "quantity": 100,
+          "unit": "ml"
+        },
+        {
+          "ingredientId": "cheese",
+          "quantity": 60,
+          "unit": "g"
+        },
+        {
+          "ingredientId": "salt",
+          "quantity": 1,
+          "unit": "g"
+        }
+      ],
+      "equipment": ["microwave"],
+      "steps": [
+        "Put the pasta, water and salt in a large microwave-safe bowl.",
+        "Microwave for 10 to 12 minutes, stirring every 3 minutes, until the pasta is tender and most of the water is absorbed.",
+        "Stir in the milk and grated cheese and microwave for 1 more minute.",
+        "Stir until creamy and let it stand for a minute before eating."
+      ]
+    },
+    {
+      "id": "lentil-soup",
+      "name": "Lentil soup",
+      "servings": 4,
+      "ingredients": [
+        {
+          "ingredientId": "lentils",
+          "quantity": 200,
+          "unit": "g"
+        },
+        {
+          "ingredientId": "onion",
+          "quantity": 1,
+          "unit": "count"
+        },
+        {
+          "ingredientId": "carrot",
+          "quantity": 2,
+          "unit": "count"
+        },
+        {
+          "ingredientId": "garlic",
+          "quantity": 2,
+          "unit": "count"
+        },
+        {
+          "ingredientId": "canned-tomatoes",
+          "quantity": 1,
+          "unit": "count"
+        },
+        {
+          "ingredientId": "broth",
+          "quantity": 750,
+          "unit": "ml"
+        },
+        {
+          "ingredientId": "cumin",
+          "quantity": 3,
+          "unit": "g"
+        },
+        {
+          "ingredientId": "cooking-oil",
+          "quantity": 15,
+          "unit": "ml"
+        },
+        {
+          "ingredientId": "salt",
+          "quantity": 3,
+          "unit": "g"
+        }
+      ],
+      "equipment": ["stovetop"],
+      "steps": [
+        "Heat the oil in a large pot and cook the chopped onion and carrots for 5 minutes.",
+        "Add the garlic and cumin and cook for 1 minute.",
+        "Add the rinsed lentils, tomatoes and broth. Bring to a boil, then simmer for 25 to 30 minutes until the lentils are soft.",
+        "Season with salt and serve."
+      ]
+    },
+    {
+      "id": "chickpea-curry",
+      "name": "Chickpea curry with rice",
+      "servings": 3,
+      "ingredients": [
+        {
+          "ingredientId": "chickpeas",
+          "quantity": 2,
+          "unit": "count"
+        },
+        {
+          "ingredientId": "canned-tomatoes",
+          "quantity": 1,
+          "unit": "count"
+        },
+        {
+          "ingredientId": "onion",
+          "quantity": 1,
+          "unit": "count"
+        },
+        {
+          "ingredientId": "garlic",
+          "quantity": 3,
+          "unit": "count"
+        },
+        {
+          "ingredientId": "curry-powder",
+          "quantity": 10,
+          "unit": "g"
+        },
+        {
+          "ingredientId": "rice",
+          "quantity": 200,
+          "unit": "g"
+        },
+        {
+          "ingredientId": "cooking-oil",
+          "quantity": 15,
+          "unit": "ml"
+        },
+        {
+          "ingredientId": "salt",
+          "quantity": 3,
+          "unit": "g"
+        },
+        {
+          "ingredientId": "water",
+          "quantity": 400,
+          "unit": "ml"
+        }
+      ],
+      "equipment": ["stovetop"],
+      "steps": [
+        "Cook the rice in the water until tender and keep it covered.",
+        "Heat the oil in a pan and cook the chopped onion for 5 minutes, then add the garlic and curry powder for 1 minute.",
+        "Add the tomatoes and the drained chickpeas. Simmer for 15 minutes, adding a splash of water if it gets dry.",
+        "Season with salt and serve over the rice."
+      ]
+    },
+    {
+      "id": "black-bean-quesadillas",
+      "name": "Black bean quesadillas",
+      "servings": 2,
+      "ingredients": [
+        {
+          "ingredientId": "tortilla",
+          "quantity": 4,
+          "unit": "count"
+        },
+        {
+          "ingredientId": "black-beans",
+          "quantity": 1,
+          "unit": "count"
+        },
+        {
+          "ingredientId": "cheese",
+          "quantity": 120,
+          "unit": "g"
+        },
+        {
+          "ingredientId": "salsa",
+          "quantity": 100,
+          "unit": "g"
+        }
+      ],
+      "equipment": ["stovetop"],
+      "steps": [
+        "Drain and rinse the beans and mash them roughly with the salsa.",
+        "Spread the mixture over two tortillas, add the cheese and top with the other two tortillas.",
+        "Cook each quesadilla in a dry pan over medium heat for 2 to 3 minutes per side until crisp and the cheese melts.",
+        "Cut into wedges and serve."
+      ]
+    },
+    {
+      "id": "veggie-noodle-stir-fry",
+      "name": "Veggie noodle stir-fry",
+      "servings": 2,
+      "ingredients": [
+        {
+          "ingredientId": "instant-noodles",
+          "quantity": 2,
+          "unit": "count"
+        },
+        {
+          "ingredientId": "frozen-vegetables",
+          "quantity": 300,
+          "unit": "g"
+        },
+        {
+          "ingredientId": "soy-sauce",
+          "quantity": 30,
+          "unit": "ml"
+        },
+        {
+          "ingredientId": "garlic",
+          "quantity": 2,
+          "unit": "count"
+        },
+        {
+          "ingredientId": "cooking-oil",
+          "quantity": 15,
+          "unit": "ml"
+        },
+        {
+          "ingredientId": "water",
+          "quantity": 1000,
+          "unit": "ml"
+        }
+      ],
+      "equipment": ["stovetop"],
+      "steps": [
+        "Boil the noodles in the water for 2 to 3 minutes, then drain and set the seasoning packets aside.",
+        "Heat the oil in a large pan and cook the chopped garlic for 30 seconds.",
+        "Add the frozen vegetables and cook for 5 minutes until hot.",
+        "Add the noodles and soy sauce and toss for 2 minutes."
+      ]
+    },
+    {
+      "id": "kettle-veggie-ramen",
+      "name": "Kettle veggie ramen",
+      "servings": 1,
+      "ingredients": [
+        {
+          "ingredientId": "instant-noodles",
+          "quantity": 1,
+          "unit": "count"
+        },
+        {
+          "ingredientId": "frozen-vegetables",
+          "quantity": 60,
+          "unit": "g"
+        },
+        {
+          "ingredientId": "soy-sauce",
+          "quantity": 10,
+          "unit": "ml"
+        },
+        {
+          "ingredientId": "water",
+          "quantity": 500,
+          "unit": "ml"
+        }
+      ],
+      "equipment": ["kettle"],
+      "steps": [
+        "Put the noodles and frozen vegetables in a large heatproof bowl.",
+        "Boil the water in the kettle and pour it over, then cover the bowl.",
+        "Wait 4 to 5 minutes until the noodles are soft and the vegetables are hot.",
+        "Stir in the soy sauce and the seasoning packet if you like."
+      ]
+    },
+    {
+      "id": "kettle-banana-oatmeal",
+      "name": "Kettle banana oatmeal",
+      "servings": 1,
+      "ingredients": [
+        {
+          "ingredientId": "oats",
+          "quantity": 60,
+          "unit": "g"
+        },
+        {
+          "ingredientId": "water",
+          "quantity": 250,
+          "unit": "ml"
+        },
+        {
+          "ingredientId": "banana",
+          "quantity": 1,
+          "unit": "count"
+        },
+        {
+          "ingredientId": "cinnamon",
+          "quantity": 1,
+          "unit": "g"
+        }
+      ],
+      "equipment": ["kettle"],
+      "steps": [
+        "Put the oats and cinnamon in a bowl.",
+        "Boil the water in the kettle and pour it over the oats.",
+        "Cover and wait 3 to 5 minutes, then stir.",
+        "Slice the banana on top and serve."
+      ]
+    },
+    {
+      "id": "baked-potato-with-cheese",
+      "name": "Baked potato with cheese",
+      "servings": 2,
+      "ingredients": [
+        {
+          "ingredientId": "potato",
+          "quantity": 2,
+          "unit": "count"
+        },
+        {
+          "ingredientId": "butter",
+          "quantity": 20,
+          "unit": "g"
+        },
+        {
+          "ingredientId": "cheese",
+          "quantity": 60,
+          "unit": "g"
+        },
+        {
+          "ingredientId": "salt",
+          "quantity": 2,
+          "unit": "g"
+        }
+      ],
+      "equipment": ["oven"],
+      "steps": [
+        "Heat the oven to 200 C (400 F). Scrub the potatoes and prick them with a fork.",
+        "Rub with a little salt and bake directly on the rack for 50 to 60 minutes until soft inside.",
+        "Cut each potato open, add the butter and cheese and let it melt before serving."
+      ]
+    },
+    {
+      "id": "microwave-baked-potato",
+      "name": "Microwave baked potato",
+      "servings": 1,
+      "ingredients": [
+        {
+          "ingredientId": "potato",
+          "quantity": 1,
+          "unit": "count"
+        },
+        {
+          "ingredientId": "butter",
+          "quantity": 10,
+          "unit": "g"
+        },
+        {
+          "ingredientId": "cheese",
+          "quantity": 30,
+          "unit": "g"
+        },
+        {
+          "ingredientId": "salt",
+          "quantity": 1,
+          "unit": "g"
+        },
+        {
+          "ingredientId": "black-pepper",
+          "quantity": 1,
+          "unit": "g"
+        }
+      ],
+      "equipment": ["microwave"],
+      "steps": [
+        "Scrub the potato and prick it all over with a fork.",
+        "Microwave for 5 minutes, turn it over and microwave for 3 to 5 more minutes until soft when squeezed (use a towel, it is hot).",
+        "Cut it open, add the butter, cheese, salt and pepper and serve."
+      ]
+    },
+    {
+      "id": "sheet-pan-chicken-and-veg",
+      "name": "Sheet pan chicken and vegetables",
+      "servings": 3,
+      "ingredients": [
+        {
+          "ingredientId": "chicken-breast",
+          "quantity": 500,
+          "unit": "g"
+        },
+        {
+          "ingredientId": "potato",
+          "quantity": 3,
+          "unit": "count"
+        },
+        {
+          "ingredientId": "broccoli",
+          "quantity": 250,
+          "unit": "g"
+        },
+        {
+          "ingredientId": "cooking-oil",
+          "quantity": 30,
+          "unit": "ml"
+        },
+        {
+          "ingredientId": "salt",
+          "quantity": 3,
+          "unit": "g"
+        },
+        {
+          "ingredientId": "black-pepper",
+          "quantity": 1,
+          "unit": "g"
+        }
+      ],
+      "equipment": ["oven"],
+      "steps": [
+        "Heat the oven to 220 C (425 F). Cut the potatoes into small chunks and toss them with half of the oil, salt and pepper on a baking sheet. Roast for 15 minutes.",
+        "Toss the chicken and broccoli with the rest of the oil, salt and pepper.",
+        "Add them to the pan and roast for 20 to 25 minutes more, until the chicken is white all the way through with no pink and the juices run clear (74 C / 165 F).",
+        "Rest the chicken for 5 minutes before slicing."
+      ]
+    },
+    {
+      "id": "air-fryer-chicken",
+      "name": "Air fryer chicken breast",
+      "servings": 2,
+      "ingredients": [
+        {
+          "ingredientId": "chicken-breast",
+          "quantity": 400,
+          "unit": "g"
+        },
+        {
+          "ingredientId": "cooking-oil",
+          "quantity": 10,
+          "unit": "ml"
+        },
+        {
+          "ingredientId": "chili-powder",
+          "quantity": 3,
+          "unit": "g"
+        },
+        {
+          "ingredientId": "salt",
+          "quantity": 2,
+          "unit": "g"
+        }
+      ],
+      "equipment": ["air-fryer"],
+      "steps": [
+        "Heat the air fryer to 190 C (375 F).",
+        "Rub the chicken with the oil, chili powder and salt.",
+        "Cook for 15 to 20 minutes, turning once, until there is no pink inside and the thickest part reaches 74 C (165 F).",
+        "Rest for 5 minutes, then slice."
+      ]
+    },
+    {
+      "id": "air-fryer-sweet-potato-fries",
+      "name": "Air fryer sweet potato fries",
+      "servings": 2,
+      "ingredients": [
+        {
+          "ingredientId": "sweet-potato",
+          "quantity": 2,
+          "unit": "count"
+        },
+        {
+          "ingredientId": "cooking-oil",
+          "quantity": 15,
+          "unit": "ml"
+        },
+        {
+          "ingredientId": "salt",
+          "quantity": 2,
+          "unit": "g"
+        }
+      ],
+      "equipment": ["air-fryer"],
+      "steps": [
+        "Heat the air fryer to 200 C (400 F). Cut the sweet potatoes into thin sticks.",
+        "Toss them with the oil and salt.",
+        "Cook in a single layer, in batches if needed, for 15 to 20 minutes, shaking the basket halfway, until crisp at the edges."
+      ]
+    },
+    {
+      "id": "slow-cooker-beef-chili",
+      "name": "Slow cooker beef chili",
+      "servings": 6,
+      "ingredients": [
+        {
+          "ingredientId": "ground-beef",
+          "quantity": 500,
+          "unit": "g"
+        },
+        {
+          "ingredientId": "black-beans",
+          "quantity": 2,
+          "unit": "count"
+        },
+        {
+          "ingredientId": "canned-tomatoes",
+          "quantity": 2,
+          "unit": "count"
+        },
+        {
+          "ingredientId": "onion",
+          "quantity": 1,
+          "unit": "count"
+        },
+        {
+          "ingredientId": "garlic",
+          "quantity": 3,
+          "unit": "count"
+        },
+        {
+          "ingredientId": "chili-powder",
+          "quantity": 15,
+          "unit": "g"
+        },
+        {
+          "ingredientId": "cumin",
+          "quantity": 5,
+          "unit": "g"
+        },
+        {
+          "ingredientId": "salt",
+          "quantity": 4,
+          "unit": "g"
+        }
+      ],
+      "equipment": ["slow-cooker", "stovetop"],
+      "steps": [
+        "Brown the ground beef in a pan, breaking it up, until no pink remains, then drain off the fat.",
+        "Put the beef in the slow cooker with the chopped onion and garlic, the tomatoes, the drained and rinsed beans, chili powder, cumin and salt. Stir.",
+        "Cook on low for 6 to 8 hours or on high for 3 to 4 hours.",
+        "Taste, adjust the salt and serve."
+      ]
+    },
+    {
+      "id": "slow-cooker-lentil-curry",
+      "name": "Slow cooker lentil curry",
+      "servings": 4,
+      "ingredients": [
+        {
+          "ingredientId": "lentils",
+          "quantity": 250,
+          "unit": "g"
+        },
+        {
+          "ingredientId": "canned-tomatoes",
+          "quantity": 1,
+          "unit": "count"
+        },
+        {
+          "ingredientId": "onion",
+          "quantity": 1,
+          "unit": "count"
+        },
+        {
+          "ingredientId": "curry-powder",
+          "quantity": 10,
+          "unit": "g"
+        },
+        {
+          "ingredientId": "broth",
+          "quantity": 750,
+          "unit": "ml"
+        },
+        {
+          "ingredientId": "spinach",
+          "quantity": 60,
+          "unit": "g"
+        },
+        {
+          "ingredientId": "salt",
+          "quantity": 3,
+          "unit": "g"
+        }
+      ],
+      "equipment": ["slow-cooker"],
+      "steps": [
+        "Rinse the lentils and put them in the slow cooker with the chopped onion, tomatoes, curry powder, broth and salt.",
+        "Cook on low for 6 to 7 hours or on high for 3 to 4 hours, until the lentils are soft.",
+        "Stir in the spinach and let it wilt for 5 minutes before serving."
+      ]
+    },
+    {
+      "id": "rice-cooker-chicken-and-rice",
+      "name": "Rice cooker chicken and rice",
+      "servings": 3,
+      "ingredients": [
+        {
+          "ingredientId": "rice",
+          "quantity": 250,
+          "unit": "g"
+        },
+        {
+          "ingredientId": "chicken-breast",
+          "quantity": 300,
+          "unit": "g"
+        },
+        {
+          "ingredientId": "frozen-vegetables",
+          "quantity": 150,
+          "unit": "g"
+        },
+        {
+          "ingredientId": "soy-sauce",
+          "quantity": 30,
+          "unit": "ml"
+        },
+        {
+          "ingredientId": "water",
+          "quantity": 450,
+          "unit": "ml"
+        }
+      ],
+      "equipment": ["rice-cooker"],
+      "steps": [
+        "Rinse the rice and put it in the rice cooker with the water and soy sauce.",
+        "Cut the chicken into small pieces and lay it on top with the frozen vegetables. Do not stir.",
+        "Start the rice cooker and wait until it switches to warm.",
+        "Check that the chicken is white all the way through with no pink. If not, cook for another 10 minutes. Stir and serve."
+      ]
+    },
+    {
+      "id": "baked-pasta",
+      "name": "Baked pasta with spinach",
+      "servings": 4,
+      "ingredients": [
+        {
+          "ingredientId": "pasta",
+          "quantity": 250,
+          "unit": "g"
+        },
+        {
+          "ingredientId": "tomato-sauce",
+          "quantity": 400,
+          "unit": "g"
+        },
+        {
+          "ingredientId": "cheese",
+          "quantity": 150,
+          "unit": "g"
+        },
+        {
+          "ingredientId": "spinach",
+          "quantity": 60,
+          "unit": "g"
+        },
+        {
+          "ingredientId": "salt",
+          "quantity": 5,
+          "unit": "g"
+        },
+        {
+          "ingredientId": "water",
+          "quantity": 2000,
+          "unit": "ml"
+        }
+      ],
+      "equipment": ["stovetop", "oven"],
+      "steps": [
+        "Heat the oven to 200 C (400 F). Boil the pasta in the salted water for 2 minutes less than the packet says, then drain.",
+        "Mix the pasta with the tomato sauce and spinach in a baking dish and top with the cheese.",
+        "Bake for 20 minutes until the cheese is melted and bubbling at the edges."
+      ]
+    },
+    {
+      "id": "veggie-omelette",
+      "name": "Veggie omelette",
+      "servings": 1,
+      "ingredients": [
+        {
+          "ingredientId": "egg",
+          "quantity": 3,
+          "unit": "count"
+        },
+        {
+          "ingredientId": "bell-pepper",
+          "quantity": 1,
+          "unit": "count"
+        },
+        {
+          "ingredientId": "spinach",
+          "quantity": 40,
+          "unit": "g"
+        },
+        {
+          "ingredientId": "cheese",
+          "quantity": 40,
+          "unit": "g"
+        },
+        {
+          "ingredientId": "butter",
+          "quantity": 10,
+          "unit": "g"
+        },
+        {
+          "ingredientId": "salt",
+          "quantity": 1,
+          "unit": "g"
+        }
+      ],
+      "equipment": ["stovetop"],
+      "steps": [
+        "Beat the eggs with the salt.",
+        "Melt half of the butter in a pan and cook the chopped bell pepper for 3 minutes, then add the spinach until it wilts. Move to a plate.",
+        "Melt the rest of the butter, pour in the eggs and cook over medium heat until nearly set.",
+        "Add the vegetables and cheese to one half, fold the omelette over and cook for 1 more minute."
+      ]
+    },
+    {
+      "id": "eggs-in-tomato-sauce",
+      "name": "Eggs in tomato sauce",
+      "servings": 2,
+      "ingredients": [
+        {
+          "ingredientId": "egg",
+          "quantity": 4,
+          "unit": "count"
+        },
+        {
+          "ingredientId": "canned-tomatoes",
+          "quantity": 1,
+          "unit": "count"
+        },
+        {
+          "ingredientId": "onion",
+          "quantity": 1,
+          "unit": "count"
+        },
+        {
+          "ingredientId": "garlic",
+          "quantity": 2,
+          "unit": "count"
+        },
+        {
+          "ingredientId": "chili-powder",
+          "quantity": 3,
+          "unit": "g"
+        },
+        {
+          "ingredientId": "cooking-oil",
+          "quantity": 15,
+          "unit": "ml"
+        },
+        {
+          "ingredientId": "salt",
+          "quantity": 2,
+          "unit": "g"
+        }
+      ],
+      "equipment": ["stovetop"],
+      "steps": [
+        "Heat the oil in a wide pan and cook the chopped onion for 5 minutes, then add the garlic and chili powder for 1 minute.",
+        "Add the tomatoes and salt and simmer for 10 minutes until thick.",
+        "Make four dips in the sauce and crack an egg into each.",
+        "Cover and cook on low for 5 to 8 minutes until the whites are set. Serve with bread if you have it."
+      ]
+    },
+    {
+      "id": "banana-pancakes",
+      "name": "Banana pancakes",
+      "servings": 3,
+      "ingredients": [
+        {
+          "ingredientId": "flour",
+          "quantity": 150,
+          "unit": "g"
+        },
+        {
+          "ingredientId": "egg",
+          "quantity": 1,
+          "unit": "count"
+        },
+        {
+          "ingredientId": "milk",
+          "quantity": 200,
+          "unit": "ml"
+        },
+        {
+          "ingredientId": "baking-powder",
+          "quantity": 8,
+          "unit": "g"
+        },
+        {
+          "ingredientId": "banana",
+          "quantity": 1,
+          "unit": "count"
+        },
+        {
+          "ingredientId": "butter",
+          "quantity": 10,
+          "unit": "g"
+        }
+      ],
+      "equipment": ["stovetop"],
+      "steps": [
+        "Mash the banana in a bowl and whisk in the egg and milk.",
+        "Stir in the flour and baking powder until just combined. A few lumps are fine.",
+        "Melt a little butter in a pan over medium heat and pour in small rounds of batter.",
+        "Cook for 2 minutes until bubbles form, flip and cook for 1 to 2 more minutes. Repeat with the rest of the batter."
+      ]
+    },
+    {
+      "id": "potato-egg-hash",
+      "name": "Potato and egg hash",
+      "servings": 2,
+      "ingredients": [
+        {
+          "ingredientId": "potato",
+          "quantity": 3,
+          "unit": "count"
+        },
+        {
+          "ingredientId": "egg",
+          "quantity": 3,
+          "unit": "count"
+        },
+        {
+          "ingredientId": "onion",
+          "quantity": 1,
+          "unit": "count"
+        },
+        {
+          "ingredientId": "cooking-oil",
+          "quantity": 20,
+          "unit": "ml"
+        },
+        {
+          "ingredientId": "salt",
+          "quantity": 2,
+          "unit": "g"
+        },
+        {
+          "ingredientId": "black-pepper",
+          "quantity": 1,
+          "unit": "g"
+        }
+      ],
+      "equipment": ["stovetop"],
+      "steps": [
+        "Cut the potatoes into small cubes. Heat the oil in a large pan over medium heat and cook the potatoes, stirring now and then, for 12 to 15 minutes until golden and tender.",
+        "Add the chopped onion, salt and pepper and cook for 5 more minutes.",
+        "Make three gaps in the hash, crack in the eggs, cover and cook for 3 to 5 minutes until the whites are set."
+      ]
+    },
+    {
+      "id": "tofu-rice-bowl",
+      "name": "Tofu and vegetable rice bowl",
+      "servings": 2,
+      "ingredients": [
+        {
+          "ingredientId": "tofu",
+          "quantity": 300,
+          "unit": "g"
+        },
+        {
+          "ingredientId": "rice",
+          "quantity": 200,
+          "unit": "g"
+        },
+        {
+          "ingredientId": "frozen-vegetables",
+          "quantity": 200,
+          "unit": "g"
+        },
+        {
+          "ingredientId": "soy-sauce",
+          "quantity": 30,
+          "unit": "ml"
+        },
+        {
+          "ingredientId": "garlic",
+          "quantity": 2,
+          "unit": "count"
+        },
+        {
+          "ingredientId": "cooking-oil",
+          "quantity": 15,
+          "unit": "ml"
+        },
+        {
+          "ingredientId": "water",
+          "quantity": 400,
+          "unit": "ml"
+        }
+      ],
+      "equipment": ["stovetop"],
+      "steps": [
+        "Cook the rice in the water until tender.",
+        "Press the tofu with paper towels to remove extra water, then cut it into cubes.",
+        "Fry the tofu in the oil over medium-high heat for 8 to 10 minutes until golden, then add the garlic and frozen vegetables and cook for 5 minutes.",
+        "Add the soy sauce, stir and serve over the rice."
+      ]
+    },
+    {
+      "id": "spinach-chickpea-salad",
+      "name": "Spinach and chickpea salad",
+      "servings": 2,
+      "ingredients": [
+        {
+          "ingredientId": "spinach",
+          "quantity": 100,
+          "unit": "g"
+        },
+        {
+          "ingredientId": "chickpeas",
+          "quantity": 1,
+          "unit": "count"
+        },
+        {
+          "ingredientId": "cheese",
+          "quantity": 40,
+          "unit": "g"
+        },
+        {
+          "ingredientId": "cooking-oil",
+          "quantity": 15,
+          "unit": "ml"
+        },
+        {
+          "ingredientId": "salt",
+          "quantity": 1,
+          "unit": "g"
+        },
+        {
+          "ingredientId": "black-pepper",
+          "quantity": 1,
+          "unit": "g"
+        }
+      ],
+      "equipment": [],
+      "steps": [
+        "Drain and rinse the chickpeas.",
+        "Put the spinach in a bowl and top with the chickpeas and the cheese, cut into small cubes or crumbled.",
+        "Drizzle with the oil, add the salt and pepper and toss well.",
+        "Eat right away, or pack it and keep it in the fridge for up to a day."
+      ]
+    },
+    {
+      "id": "cold-soy-garlic-tofu",
+      "name": "Cold soy-garlic tofu",
+      "servings": 2,
+      "ingredients": [
+        {
+          "ingredientId": "tofu",
+          "quantity": 300,
+          "unit": "g"
+        },
+        {
+          "ingredientId": "soy-sauce",
+          "quantity": 20,
+          "unit": "ml"
+        },
+        {
+          "ingredientId": "garlic",
+          "quantity": 1,
+          "unit": "count"
+        },
+        {
+          "ingredientId": "carrot",
+          "quantity": 1,
+          "unit": "count"
+        }
+      ],
+      "equipment": [],
+      "steps": [
+        "Check the package: only use this recipe if the tofu says it is ready to eat. Otherwise pick a cooked recipe.",
+        "Drain the tofu, pat it dry with paper towels and cut it into cubes.",
+        "Grate the carrot and crush the garlic very finely.",
+        "Stir the garlic into the soy sauce, pour it over the tofu, top with the carrot and eat cold."
+      ]
+    },
+    {
+      "id": "black-bean-salsa-wrap",
+      "name": "Black bean and salsa wrap",
+      "servings": 2,
+      "ingredients": [
+        {
+          "ingredientId": "tortilla",
+          "quantity": 2,
+          "unit": "count"
+        },
+        {
+          "ingredientId": "black-beans",
+          "quantity": 1,
+          "unit": "count"
+        },
+        {
+          "ingredientId": "salsa",
+          "quantity": 100,
+          "unit": "g"
+        },
+        {
+          "ingredientId": "cheese",
+          "quantity": 60,
+          "unit": "g"
+        }
+      ],
+      "equipment": [],
+      "steps": [
+        "Drain and rinse the black beans.",
+        "Lay the tortillas flat and spread the beans down the middle of each.",
+        "Add the salsa and the grated or crumbled cheese.",
+        "Fold in the sides, roll up tightly and cut in half."
+      ]
+    },
+    {
+      "id": "tuna-stuffed-bell-peppers",
+      "name": "Tuna-stuffed bell peppers",
+      "servings": 2,
+      "ingredients": [
+        {
+          "ingredientId": "canned-tuna",
+          "quantity": 1,
+          "unit": "count"
+        },
+        {
+          "ingredientId": "mayonnaise",
+          "quantity": 30,
+          "unit": "g"
+        },
+        {
+          "ingredientId": "bell-pepper",
+          "quantity": 2,
+          "unit": "count"
+        },
+        {
+          "ingredientId": "black-pepper",
+          "quantity": 1,
+          "unit": "g"
+        }
+      ],
+      "equipment": [],
+      "steps": [
+        "Drain the tuna and flake it into a bowl.",
+        "Stir in the mayonnaise and black pepper.",
+        "Cut the bell peppers in half from top to bottom and scoop out the seeds.",
+        "Spoon the tuna into the pepper halves and eat them with a fork."
+      ]
+    },
+    {
+      "id": "tuna-chickpea-salad",
+      "name": "Tuna and chickpea salad",
+      "servings": 2,
+      "ingredients": [
+        {
+          "ingredientId": "canned-tuna",
+          "quantity": 1,
+          "unit": "count"
+        },
+        {
+          "ingredientId": "chickpeas",
+          "quantity": 1,
+          "unit": "count"
+        },
+        {
+          "ingredientId": "bell-pepper",
+          "quantity": 1,
+          "unit": "count"
+        },
+        {
+          "ingredientId": "cooking-oil",
+          "quantity": 15,
+          "unit": "ml"
+        },
+        {
+          "ingredientId": "salt",
+          "quantity": 1,
+          "unit": "g"
+        },
+        {
+          "ingredientId": "black-pepper",
+          "quantity": 1,
+          "unit": "g"
+        }
+      ],
+      "equipment": [],
+      "steps": [
+        "Drain the tuna and rinse and drain the chickpeas.",
+        "Dice the bell pepper.",
+        "Mix everything in a bowl with the oil, salt and pepper and serve."
+      ]
+    },
+    {
+      "id": "cucumber-yogurt-salad",
+      "name": "Cucumber yogurt salad",
+      "servings": 2,
+      "ingredients": [
+        {
+          "ingredientId": "yogurt",
+          "quantity": 200,
+          "unit": "g"
+        },
+        {
+          "ingredientId": "cucumber",
+          "quantity": 1,
+          "unit": "count"
+        },
+        {
+          "ingredientId": "garlic",
+          "quantity": 1,
+          "unit": "count"
+        },
+        {
+          "ingredientId": "salt",
+          "quantity": 1,
+          "unit": "g"
+        }
+      ],
+      "equipment": [],
+      "steps": [
+        "Dice the cucumber and finely crush the garlic.",
+        "Stir them into the yogurt with the salt.",
+        "Serve as a side, a dip or a cold lunch with bread."
+      ]
+    },
+    {
+      "id": "creamy-cabbage-slaw",
+      "name": "Creamy cabbage slaw",
+      "servings": 3,
+      "ingredients": [
+        {
+          "ingredientId": "cabbage",
+          "quantity": 250,
+          "unit": "g"
+        },
+        {
+          "ingredientId": "carrot",
+          "quantity": 2,
+          "unit": "count"
+        },
+        {
+          "ingredientId": "mayonnaise",
+          "quantity": 50,
+          "unit": "g"
+        },
+        {
+          "ingredientId": "vinegar",
+          "quantity": 15,
+          "unit": "ml"
+        },
+        {
+          "ingredientId": "salt",
+          "quantity": 1,
+          "unit": "g"
+        },
+        {
+          "ingredientId": "black-pepper",
+          "quantity": 1,
+          "unit": "g"
+        }
+      ],
+      "equipment": [],
+      "steps": [
+        "Shred the cabbage very thinly and grate the carrots.",
+        "Mix the mayonnaise, vinegar, salt and pepper in a large bowl.",
+        "Add the cabbage and carrots, toss well and rest for 10 minutes before serving."
+      ]
+    },
+    {
+      "id": "garlic-cabbage-egg-stir-fry",
+      "name": "Garlic cabbage and egg stir-fry",
+      "servings": 2,
+      "ingredients": [
+        {
+          "ingredientId": "cabbage",
+          "quantity": 300,
+          "unit": "g"
+        },
+        {
+          "ingredientId": "egg",
+          "quantity": 2,
+          "unit": "count"
+        },
+        {
+          "ingredientId": "garlic",
+          "quantity": 2,
+          "unit": "count"
+        },
+        {
+          "ingredientId": "soy-sauce",
+          "quantity": 20,
+          "unit": "ml"
+        },
+        {
+          "ingredientId": "cooking-oil",
+          "quantity": 15,
+          "unit": "ml"
+        }
+      ],
+      "equipment": ["stovetop"],
+      "steps": [
+        "Shred the cabbage and chop the garlic.",
+        "Heat the oil in a large pan, scramble the eggs until just set and move them to a plate.",
+        "Add the garlic and cabbage and stir-fry for 5 to 7 minutes until soft.",
+        "Return the eggs, add the soy sauce and toss for 1 minute."
+      ]
+    },
+    {
+      "id": "sausage-pepper-pasta",
+      "name": "Sausage and pepper pasta",
+      "servings": 3,
+      "ingredients": [
+        {
+          "ingredientId": "pasta",
+          "quantity": 250,
+          "unit": "g"
+        },
+        {
+          "ingredientId": "sausage",
+          "quantity": 300,
+          "unit": "g"
+        },
+        {
+          "ingredientId": "bell-pepper",
+          "quantity": 1,
+          "unit": "count"
+        },
+        {
+          "ingredientId": "onion",
+          "quantity": 1,
+          "unit": "count"
+        },
+        {
+          "ingredientId": "tomato-sauce",
+          "quantity": 400,
+          "unit": "g"
+        },
+        {
+          "ingredientId": "cooking-oil",
+          "quantity": 10,
+          "unit": "ml"
+        },
+        {
+          "ingredientId": "salt",
+          "quantity": 5,
+          "unit": "g"
+        },
+        {
+          "ingredientId": "water",
+          "quantity": 2000,
+          "unit": "ml"
+        }
+      ],
+      "equipment": ["stovetop"],
+      "steps": [
+        "Boil the pasta in the salted water until tender, then drain.",
+        "Meanwhile, heat the oil in a large pan and cook the sliced sausage for 8 to 10 minutes until browned and no pink remains inside (71 C / 160 F).",
+        "Add the sliced onion and bell pepper and cook for 5 minutes, then stir in the tomato sauce and simmer for 5 minutes.",
+        "Toss with the pasta and serve."
+      ]
+    },
+    {
+      "id": "garlic-mushroom-pasta",
+      "name": "Garlic mushroom pasta",
+      "servings": 2,
+      "ingredients": [
+        {
+          "ingredientId": "pasta",
+          "quantity": 200,
+          "unit": "g"
+        },
+        {
+          "ingredientId": "mushrooms",
+          "quantity": 200,
+          "unit": "g"
+        },
+        {
+          "ingredientId": "garlic",
+          "quantity": 3,
+          "unit": "count"
+        },
+        {
+          "ingredientId": "butter",
+          "quantity": 20,
+          "unit": "g"
+        },
+        {
+          "ingredientId": "salt",
+          "quantity": 5,
+          "unit": "g"
+        },
+        {
+          "ingredientId": "black-pepper",
+          "quantity": 1,
+          "unit": "g"
+        },
+        {
+          "ingredientId": "water",
+          "quantity": 2000,
+          "unit": "ml"
+        }
+      ],
+      "equipment": ["stovetop"],
+      "steps": [
+        "Boil the pasta in the salted water until tender. Keep a cup of the cooking water, then drain.",
+        "Melt the butter in a large pan and cook the sliced mushrooms for 6 to 8 minutes until golden.",
+        "Add the chopped garlic and pepper for 1 minute.",
+        "Toss in the pasta with a splash of the cooking water and serve."
+      ]
+    },
+    {
+      "id": "black-bean-soup",
+      "name": "Black bean soup",
+      "servings": 3,
+      "ingredients": [
+        {
+          "ingredientId": "black-beans",
+          "quantity": 2,
+          "unit": "count"
+        },
+        {
+          "ingredientId": "onion",
+          "quantity": 1,
+          "unit": "count"
+        },
+        {
+          "ingredientId": "garlic",
+          "quantity": 2,
+          "unit": "count"
+        },
+        {
+          "ingredientId": "broth",
+          "quantity": 500,
+          "unit": "ml"
+        },
+        {
+          "ingredientId": "cumin",
+          "quantity": 3,
+          "unit": "g"
+        },
+        {
+          "ingredientId": "cooking-oil",
+          "quantity": 15,
+          "unit": "ml"
+        },
+        {
+          "ingredientId": "salt",
+          "quantity": 2,
+          "unit": "g"
+        }
+      ],
+      "equipment": ["stovetop"],
+      "steps": [
+        "Heat the oil in a pot and cook the chopped onion for 5 minutes, then add the garlic and cumin for 1 minute.",
+        "Add the drained and rinsed beans and the broth and simmer for 15 minutes.",
+        "Mash some of the beans with a fork or spoon against the side of the pot to thicken it.",
+        "Season with salt and serve."
+      ]
+    },
+    {
+      "id": "corn-and-potato-chowder",
+      "name": "Corn and potato chowder",
+      "servings": 4,
+      "ingredients": [
+        {
+          "ingredientId": "potato",
+          "quantity": 3,
+          "unit": "count"
+        },
+        {
+          "ingredientId": "canned-corn",
+          "quantity": 1,
+          "unit": "count"
+        },
+        {
+          "ingredientId": "onion",
+          "quantity": 1,
+          "unit": "count"
+        },
+        {
+          "ingredientId": "milk",
+          "quantity": 300,
+          "unit": "ml"
+        },
+        {
+          "ingredientId": "broth",
+          "quantity": 500,
+          "unit": "ml"
+        },
+        {
+          "ingredientId": "butter",
+          "quantity": 15,
+          "unit": "g"
+        },
+        {
+          "ingredientId": "salt",
+          "quantity": 2,
+          "unit": "g"
+        },
+        {
+          "ingredientId": "black-pepper",
+          "quantity": 1,
+          "unit": "g"
+        }
+      ],
+      "equipment": ["stovetop"],
+      "steps": [
+        "Melt the butter in a pot and cook the chopped onion for 5 minutes.",
+        "Add the diced potatoes and broth and simmer for 15 minutes until the potatoes are tender.",
+        "Add the drained corn and the milk and heat gently for 5 minutes without boiling.",
+        "Mash a few of the potatoes against the side of the pot to thicken it, season and serve."
+      ]
+    },
+    {
+      "id": "simple-tomato-soup",
+      "name": "Simple tomato soup",
+      "servings": 3,
+      "ingredients": [
+        {
+          "ingredientId": "canned-tomatoes",
+          "quantity": 2,
+          "unit": "count"
+        },
+        {
+          "ingredientId": "onion",
+          "quantity": 1,
+          "unit": "count"
+        },
+        {
+          "ingredientId": "garlic",
+          "quantity": 2,
+          "unit": "count"
+        },
+        {
+          "ingredientId": "broth",
+          "quantity": 400,
+          "unit": "ml"
+        },
+        {
+          "ingredientId": "butter",
+          "quantity": 15,
+          "unit": "g"
+        },
+        {
+          "ingredientId": "salt",
+          "quantity": 2,
+          "unit": "g"
+        },
+        {
+          "ingredientId": "black-pepper",
+          "quantity": 1,
+          "unit": "g"
+        }
+      ],
+      "equipment": ["stovetop"],
+      "steps": [
+        "Melt the butter in a pot and cook the chopped onion for 5 minutes, then add the garlic for 1 minute.",
+        "Add the tomatoes and broth and simmer for 20 minutes.",
+        "Mash it with a fork or potato masher until mostly smooth, or blend it if you have a blender.",
+        "Season with salt and pepper and serve."
+      ]
+    },
+    {
+      "id": "grilled-cheese-sandwich",
+      "name": "Grilled cheese sandwich",
+      "servings": 2,
+      "ingredients": [
+        {
+          "ingredientId": "bread",
+          "quantity": 4,
+          "unit": "count"
+        },
+        {
+          "ingredientId": "cheese",
+          "quantity": 100,
+          "unit": "g"
+        },
+        {
+          "ingredientId": "butter",
+          "quantity": 20,
+          "unit": "g"
+        }
+      ],
+      "equipment": ["stovetop"],
+      "steps": [
+        "Butter one side of each slice of bread.",
+        "Put the cheese between two slices with the buttered sides facing out. Repeat for the second sandwich.",
+        "Cook in a pan over medium-low heat for 3 to 4 minutes per side until golden and the cheese has melted."
+      ]
+    },
+    {
+      "id": "zucchini-egg-skillet",
+      "name": "Zucchini and egg skillet",
+      "servings": 2,
+      "ingredients": [
+        {
+          "ingredientId": "zucchini",
+          "quantity": 2,
+          "unit": "count"
+        },
+        {
+          "ingredientId": "egg",
+          "quantity": 4,
+          "unit": "count"
+        },
+        {
+          "ingredientId": "onion",
+          "quantity": 1,
+          "unit": "count"
+        },
+        {
+          "ingredientId": "cheese",
+          "quantity": 40,
+          "unit": "g"
+        },
+        {
+          "ingredientId": "cooking-oil",
+          "quantity": 15,
+          "unit": "ml"
+        },
+        {
+          "ingredientId": "salt",
+          "quantity": 1,
+          "unit": "g"
+        }
+      ],
+      "equipment": ["stovetop"],
+      "steps": [
+        "Heat the oil in a pan and cook the sliced onion for 4 minutes.",
+        "Add the sliced zucchini and the salt and cook for 6 to 8 minutes until soft.",
+        "Beat the eggs, pour them over the vegetables and stir gently until almost set.",
+        "Sprinkle with the cheese, cover for 1 minute so it melts and serve."
+      ]
+    },
+    {
+      "id": "chickpea-spinach-stew",
+      "name": "Chickpea and spinach stew",
+      "servings": 3,
+      "ingredients": [
+        {
+          "ingredientId": "chickpeas",
+          "quantity": 2,
+          "unit": "count"
+        },
+        {
+          "ingredientId": "spinach",
+          "quantity": 100,
+          "unit": "g"
+        },
+        {
+          "ingredientId": "canned-tomatoes",
+          "quantity": 1,
+          "unit": "count"
+        },
+        {
+          "ingredientId": "onion",
+          "quantity": 1,
+          "unit": "count"
+        },
+        {
+          "ingredientId": "garlic",
+          "quantity": 2,
+          "unit": "count"
+        },
+        {
+          "ingredientId": "cumin",
+          "quantity": 3,
+          "unit": "g"
+        },
+        {
+          "ingredientId": "cooking-oil",
+          "quantity": 15,
+          "unit": "ml"
+        },
+        {
+          "ingredientId": "salt",
+          "quantity": 2,
+          "unit": "g"
+        }
+      ],
+      "equipment": ["stovetop"],
+      "steps": [
+        "Heat the oil in a pot and cook the chopped onion for 5 minutes, then add the garlic and cumin for 1 minute.",
+        "Add the tomatoes and the drained and rinsed chickpeas and simmer for 15 minutes.",
+        "Stir in the spinach until it wilts, season with salt and serve."
+      ]
+    },
+    {
+      "id": "tuna-tomato-pasta",
+      "name": "Tuna tomato pasta",
+      "servings": 2,
+      "ingredients": [
+        {
+          "ingredientId": "pasta",
+          "quantity": 200,
+          "unit": "g"
+        },
+        {
+          "ingredientId": "canned-tuna",
+          "quantity": 1,
+          "unit": "count"
+        },
+        {
+          "ingredientId": "canned-tomatoes",
+          "quantity": 1,
+          "unit": "count"
+        },
+        {
+          "ingredientId": "garlic",
+          "quantity": 2,
+          "unit": "count"
+        },
+        {
+          "ingredientId": "cooking-oil",
+          "quantity": 15,
+          "unit": "ml"
+        },
+        {
+          "ingredientId": "salt",
+          "quantity": 5,
+          "unit": "g"
+        },
+        {
+          "ingredientId": "water",
+          "quantity": 2000,
+          "unit": "ml"
+        }
+      ],
+      "equipment": ["stovetop"],
+      "steps": [
+        "Boil the pasta in the salted water until tender, then drain.",
+        "Heat the oil in a pan and cook the chopped garlic for 1 minute.",
+        "Add the tomatoes and simmer for 8 minutes, then stir in the drained tuna for 1 minute.",
+        "Toss with the pasta and serve."
+      ]
+    },
+    {
+      "id": "french-toast",
+      "name": "French toast",
+      "servings": 2,
+      "ingredients": [
+        {
+          "ingredientId": "bread",
+          "quantity": 4,
+          "unit": "count"
+        },
+        {
+          "ingredientId": "egg",
+          "quantity": 2,
+          "unit": "count"
+        },
+        {
+          "ingredientId": "milk",
+          "quantity": 100,
+          "unit": "ml"
+        },
+        {
+          "ingredientId": "butter",
+          "quantity": 15,
+          "unit": "g"
+        },
+        {
+          "ingredientId": "cinnamon",
+          "quantity": 1,
+          "unit": "g"
+        }
+      ],
+      "equipment": ["stovetop"],
+      "steps": [
+        "Whisk the eggs, milk and cinnamon in a shallow dish.",
+        "Melt a little butter in a pan over medium heat.",
+        "Dip each slice of bread in the egg mixture for a few seconds on each side, then fry for 2 to 3 minutes per side until golden and the egg is cooked through."
+      ]
+    },
+    {
+      "id": "roasted-chickpeas-and-vegetables",
+      "name": "Roasted chickpeas and vegetables",
+      "servings": 2,
+      "ingredients": [
+        {
+          "ingredientId": "chickpeas",
+          "quantity": 1,
+          "unit": "count"
+        },
+        {
+          "ingredientId": "carrot",
+          "quantity": 3,
+          "unit": "count"
+        },
+        {
+          "ingredientId": "broccoli",
+          "quantity": 200,
+          "unit": "g"
+        },
+        {
+          "ingredientId": "bell-pepper",
+          "quantity": 1,
+          "unit": "count"
+        },
+        {
+          "ingredientId": "cooking-oil",
+          "quantity": 20,
+          "unit": "ml"
+        },
+        {
+          "ingredientId": "chili-powder",
+          "quantity": 3,
+          "unit": "g"
+        },
+        {
+          "ingredientId": "salt",
+          "quantity": 2,
+          "unit": "g"
+        }
+      ],
+      "equipment": ["oven"],
+      "steps": [
+        "Heat the oven to 220 C (425 F).",
+        "Drain, rinse and pat dry the chickpeas. Cut the carrots, broccoli and bell pepper into bite-size pieces.",
+        "Toss everything on a baking sheet with the oil, chili powder and salt.",
+        "Roast for 25 to 30 minutes, stirring once, until browned at the edges."
+      ]
+    },
+    {
+      "id": "baked-chicken-thighs-and-potatoes",
+      "name": "Baked chicken thighs and potatoes",
+      "servings": 3,
+      "ingredients": [
+        {
+          "ingredientId": "chicken-thighs",
+          "quantity": 600,
+          "unit": "g"
+        },
+        {
+          "ingredientId": "potato",
+          "quantity": 4,
+          "unit": "count"
+        },
+        {
+          "ingredientId": "onion",
+          "quantity": 1,
+          "unit": "count"
+        },
+        {
+          "ingredientId": "cooking-oil",
+          "quantity": 20,
+          "unit": "ml"
+        },
+        {
+          "ingredientId": "salt",
+          "quantity": 3,
+          "unit": "g"
+        },
+        {
+          "ingredientId": "black-pepper",
+          "quantity": 1,
+          "unit": "g"
+        }
+      ],
+      "equipment": ["oven"],
+      "steps": [
+        "Heat the oven to 210 C (410 F). Cut the potatoes into chunks and the onion into wedges.",
+        "Toss them in a baking dish with half of the oil, salt and pepper.",
+        "Rub the chicken with the rest of the oil, salt and pepper and set it on top.",
+        "Bake for 40 to 45 minutes until the potatoes are tender and the chicken has no pink and reaches 74 C (165 F)."
+      ]
+    },
+    {
+      "id": "sausage-and-vegetable-tray-bake",
+      "name": "Sausage and vegetable tray bake",
+      "servings": 3,
+      "ingredients": [
+        {
+          "ingredientId": "sausage",
+          "quantity": 400,
+          "unit": "g"
+        },
+        {
+          "ingredientId": "potato",
+          "quantity": 3,
+          "unit": "count"
+        },
+        {
+          "ingredientId": "onion",
+          "quantity": 1,
+          "unit": "count"
+        },
+        {
+          "ingredientId": "bell-pepper",
+          "quantity": 1,
+          "unit": "count"
+        },
+        {
+          "ingredientId": "cooking-oil",
+          "quantity": 15,
+          "unit": "ml"
+        },
+        {
+          "ingredientId": "salt",
+          "quantity": 2,
+          "unit": "g"
+        }
+      ],
+      "equipment": ["oven"],
+      "steps": [
+        "Heat the oven to 210 C (410 F). Cut the potatoes, onion and bell pepper into chunks.",
+        "Toss the vegetables with the oil and salt on a baking sheet and roast for 15 minutes.",
+        "Add the sausages and roast for 25 to 30 minutes more, turning once, until the sausages are browned with no pink inside (71 C / 160 F)."
+      ]
+    },
+    {
+      "id": "black-bean-enchilada-bake",
+      "name": "Black bean enchilada bake",
+      "servings": 4,
+      "ingredients": [
+        {
+          "ingredientId": "tortilla",
+          "quantity": 6,
+          "unit": "count"
+        },
+        {
+          "ingredientId": "black-beans",
+          "quantity": 2,
+          "unit": "count"
+        },
+        {
+          "ingredientId": "salsa",
+          "quantity": 300,
+          "unit": "g"
+        },
+        {
+          "ingredientId": "cheese",
+          "quantity": 150,
+          "unit": "g"
+        }
+      ],
+      "equipment": ["oven"],
+      "steps": [
+        "Heat the oven to 190 C (375 F).",
+        "Mix the drained and rinsed beans with half of the salsa and half of the cheese.",
+        "Spread a little salsa in a baking dish, then layer tortillas, the bean mixture and more salsa, finishing with a layer of tortillas.",
+        "Top with the rest of the salsa and cheese and bake for 25 minutes until bubbling."
+      ]
+    },
+    {
+      "id": "baked-eggs-with-spinach",
+      "name": "Baked eggs with spinach",
+      "servings": 2,
+      "ingredients": [
+        {
+          "ingredientId": "egg",
+          "quantity": 4,
+          "unit": "count"
+        },
+        {
+          "ingredientId": "spinach",
+          "quantity": 100,
+          "unit": "g"
+        },
+        {
+          "ingredientId": "cheese",
+          "quantity": 60,
+          "unit": "g"
+        },
+        {
+          "ingredientId": "milk",
+          "quantity": 50,
+          "unit": "ml"
+        },
+        {
+          "ingredientId": "salt",
+          "quantity": 1,
+          "unit": "g"
+        },
+        {
+          "ingredientId": "black-pepper",
+          "quantity": 1,
+          "unit": "g"
+        }
+      ],
+      "equipment": ["oven"],
+      "steps": [
+        "Heat the oven to 190 C (375 F) and grease two small baking dishes or one medium one.",
+        "Divide the spinach and half of the cheese between the dishes and make a gap for each egg.",
+        "Crack the eggs in, pour over the milk and add the salt, pepper and the rest of the cheese.",
+        "Bake for 12 to 15 minutes until the whites are set."
+      ]
+    },
+    {
+      "id": "microwave-black-bean-rice-bowl",
+      "name": "Microwave black bean rice bowl",
+      "servings": 2,
+      "ingredients": [
+        {
+          "ingredientId": "rice",
+          "quantity": 150,
+          "unit": "g"
+        },
+        {
+          "ingredientId": "water",
+          "quantity": 375,
+          "unit": "ml"
+        },
+        {
+          "ingredientId": "black-beans",
+          "quantity": 1,
+          "unit": "count"
+        },
+        {
+          "ingredientId": "salsa",
+          "quantity": 100,
+          "unit": "g"
+        },
+        {
+          "ingredientId": "cheese",
+          "quantity": 60,
+          "unit": "g"
+        }
+      ],
+      "equipment": ["microwave"],
+      "steps": [
+        "Rinse the rice and put it in a large microwave-safe bowl with the water. Cover loosely.",
+        "Microwave on high for 5 minutes, then on medium power for 10 to 12 minutes until the water is absorbed.",
+        "Stir in the drained beans and salsa, top with the cheese and microwave for 1 to 2 minutes until hot.",
+        "Let it stand for 2 minutes and fluff before serving."
+      ]
+    },
+    {
+      "id": "microwave-sweet-potato-and-beans",
+      "name": "Microwave sweet potato and beans",
+      "servings": 2,
+      "ingredients": [
+        {
+          "ingredientId": "sweet-potato",
+          "quantity": 2,
+          "unit": "count"
+        },
+        {
+          "ingredientId": "black-beans",
+          "quantity": 1,
+          "unit": "count"
+        },
+        {
+          "ingredientId": "cheese",
+          "quantity": 60,
+          "unit": "g"
+        },
+        {
+          "ingredientId": "salsa",
+          "quantity": 100,
+          "unit": "g"
+        }
+      ],
+      "equipment": ["microwave"],
+      "steps": [
+        "Scrub the sweet potatoes and prick them all over with a fork.",
+        "Microwave for 6 to 8 minutes, turning halfway, until soft when squeezed (use a towel, they are hot).",
+        "Split them open and fill with the drained beans, salsa and cheese.",
+        "Microwave for 1 more minute so the cheese melts."
+      ]
+    },
+    {
+      "id": "air-fryer-chickpeas",
+      "name": "Air fryer crispy chickpeas",
+      "servings": 2,
+      "ingredients": [
+        {
+          "ingredientId": "chickpeas",
+          "quantity": 1,
+          "unit": "count"
+        },
+        {
+          "ingredientId": "cooking-oil",
+          "quantity": 10,
+          "unit": "ml"
+        },
+        {
+          "ingredientId": "cumin",
+          "quantity": 2,
+          "unit": "g"
+        },
+        {
+          "ingredientId": "salt",
+          "quantity": 1,
+          "unit": "g"
+        }
+      ],
+      "equipment": ["air-fryer"],
+      "steps": [
+        "Heat the air fryer to 200 C (400 F). Drain, rinse and thoroughly dry the chickpeas.",
+        "Toss them with the oil, cumin and salt.",
+        "Cook for 12 to 15 minutes, shaking the basket every 5 minutes, until crisp. They get crunchier as they cool."
+      ]
+    },
+    {
+      "id": "air-fryer-potato-wedges",
+      "name": "Air fryer potato wedges",
+      "servings": 2,
+      "ingredients": [
+        {
+          "ingredientId": "potato",
+          "quantity": 3,
+          "unit": "count"
+        },
+        {
+          "ingredientId": "cooking-oil",
+          "quantity": 15,
+          "unit": "ml"
+        },
+        {
+          "ingredientId": "chili-powder",
+          "quantity": 2,
+          "unit": "g"
+        },
+        {
+          "ingredientId": "salt",
+          "quantity": 2,
+          "unit": "g"
+        }
+      ],
+      "equipment": ["air-fryer"],
+      "steps": [
+        "Heat the air fryer to 200 C (400 F). Cut the potatoes into wedges.",
+        "Toss them with the oil, chili powder and salt.",
+        "Cook for 18 to 22 minutes, shaking the basket halfway, until golden and soft inside."
+      ]
+    },
+    {
+      "id": "rice-cooker-lentil-rice",
+      "name": "Rice cooker lentil rice",
+      "servings": 3,
+      "ingredients": [
+        {
+          "ingredientId": "rice",
+          "quantity": 150,
+          "unit": "g"
+        },
+        {
+          "ingredientId": "lentils",
+          "quantity": 100,
+          "unit": "g"
+        },
+        {
+          "ingredientId": "water",
+          "quantity": 600,
+          "unit": "ml"
+        },
+        {
+          "ingredientId": "cumin",
+          "quantity": 2,
+          "unit": "g"
+        },
+        {
+          "ingredientId": "salt",
+          "quantity": 2,
+          "unit": "g"
+        }
+      ],
+      "equipment": ["rice-cooker"],
+      "steps": [
+        "Rinse the rice and lentils together and put them in the rice cooker.",
+        "Add the water, cumin and salt and stir once.",
+        "Start the rice cooker and wait until it switches to warm.",
+        "Let it rest for 10 minutes, then fluff and serve."
+      ]
+    },
+    {
+      "id": "slow-cooker-chicken-stew",
+      "name": "Slow cooker chicken stew",
+      "servings": 4,
+      "ingredients": [
+        {
+          "ingredientId": "chicken-thighs",
+          "quantity": 500,
+          "unit": "g"
+        },
+        {
+          "ingredientId": "potato",
+          "quantity": 3,
+          "unit": "count"
+        },
+        {
+          "ingredientId": "carrot",
+          "quantity": 3,
+          "unit": "count"
+        },
+        {
+          "ingredientId": "onion",
+          "quantity": 1,
+          "unit": "count"
+        },
+        {
+          "ingredientId": "broth",
+          "quantity": 500,
+          "unit": "ml"
+        },
+        {
+          "ingredientId": "salt",
+          "quantity": 2,
+          "unit": "g"
+        },
+        {
+          "ingredientId": "black-pepper",
+          "quantity": 1,
+          "unit": "g"
+        }
+      ],
+      "equipment": ["slow-cooker"],
+      "steps": [
+        "Cut the potatoes, carrots and onion into chunks and put them in the slow cooker.",
+        "Lay the chicken on top and pour over the broth. Add the salt and pepper.",
+        "Cook on low for 6 to 8 hours or on high for 3 to 4 hours, until the chicken has no pink and reaches 74 C (165 F).",
+        "Shred the chicken with two forks, stir it back into the stew and serve."
+      ]
+    },
+    {
+      "id": "slow-cooker-chickpea-tomato-stew",
+      "name": "Slow cooker chickpea tomato stew",
+      "servings": 4,
+      "ingredients": [
+        {
+          "ingredientId": "chickpeas",
+          "quantity": 2,
+          "unit": "count"
+        },
+        {
+          "ingredientId": "canned-tomatoes",
+          "quantity": 2,
+          "unit": "count"
+        },
+        {
+          "ingredientId": "onion",
+          "quantity": 1,
+          "unit": "count"
+        },
+        {
+          "ingredientId": "spinach",
+          "quantity": 60,
+          "unit": "g"
+        },
+        {
+          "ingredientId": "cumin",
+          "quantity": 3,
+          "unit": "g"
+        },
+        {
+          "ingredientId": "salt",
+          "quantity": 2,
+          "unit": "g"
+        }
+      ],
+      "equipment": ["slow-cooker"],
+      "steps": [
+        "Put the drained and rinsed chickpeas, the tomatoes, the chopped onion, cumin and salt in the slow cooker and stir.",
+        "Cook on low for 6 hours or on high for 3 hours.",
+        "Stir in the spinach and let it wilt for 5 minutes before serving."
+      ]
+    },
+    {
+      "id": "kettle-peanut-noodles",
+      "name": "Kettle peanut noodles",
+      "servings": 1,
+      "ingredients": [
+        {
+          "ingredientId": "instant-noodles",
+          "quantity": 1,
+          "unit": "count"
+        },
+        {
+          "ingredientId": "peanut-butter",
+          "quantity": 20,
+          "unit": "g"
+        },
+        {
+          "ingredientId": "soy-sauce",
+          "quantity": 15,
+          "unit": "ml"
+        },
+        {
+          "ingredientId": "water",
+          "quantity": 400,
+          "unit": "ml"
+        }
+      ],
+      "equipment": ["kettle"],
+      "steps": [
+        "Put the noodles in a heatproof bowl.",
+        "Boil the water in the kettle and pour it over the noodles. Cover and wait 3 to 4 minutes.",
+        "Drain most of the water, leaving a few spoonfuls.",
+        "Stir in the peanut butter and soy sauce until it makes a sauce and eat right away."
+      ]
+    }
+  ]
+}
