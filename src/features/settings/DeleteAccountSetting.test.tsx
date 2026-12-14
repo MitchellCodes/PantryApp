@@ -174,8 +174,8 @@ describe('DeleteAccountSetting', () => {
   })
 
   // The user confirms, then closes the Google popup (not the Cancel button).
-  // Nothing is deleted, and a message says so and tells them to pick the account that
-  // has the data. It is not an error alert. The confirmation stays open, so the
+  // Nothing is deleted, and a message says so and tells them to pick the account they
+  // are currently logged in with. It is not an error alert. The confirmation stays open, so the
   // confirm button is still there and enabled again (it was disabled while working)
   // and they can try again or press Cancel.
   it('says nothing was deleted when the popup is closed', async () => {
