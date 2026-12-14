@@ -23,6 +23,8 @@ export function MealsScreen({ getToday = todayIso }: MealsScreenProps) {
   const recipes = useRecipes()
   const { equipment, hasSavedChoice, toggle } = useEquipment()
   const [shown, setShown] = useState(PAGE_SIZE)
+  // The recipe whose details are open, if any. Opening one closes the others.
+  const [openId, setOpenId] = useState<string | null>(null)
 
   const today = getToday()
   const book = recipes.status === 'ready' ? recipes.book : null
@@ -69,6 +71,14 @@ export function MealsScreen({ getToday = todayIso }: MealsScreenProps) {
                 key={suggestion.recipe.id}
                 suggestion={suggestion}
                 ingredientNames={ingredientNames}
+                open={openId === suggestion.recipe.id}
+                onToggle={() => {
+                  setOpenId(
+                    openId === suggestion.recipe.id
+                      ? null
+                      : suggestion.recipe.id,
+                  )
+                }}
               />
             ))}
           </ul>

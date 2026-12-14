@@ -536,3 +536,90 @@ describe('MealsScreen: show more', () => {
     expect(screen.queryByRole('button', { name: 'Show more' })).toBeNull()
   })
 })
+
+// The card for a recipe, found from its heading. (cardFor above lists every list item
+// in the Recipes list, which also includes the ingredient and step items of an open card.)
+function openCardFor(name: string): HTMLElement {
+  const card = screen.getByRole('heading', { level: 2, name }).closest('li')
+  if (card === null) throw new Error(`no card for ${name}`)
+  return card
+}
+
+describe('MealsScreen: one open card at a time', () => {
+  const TWO = bookOf(
+    recipe('Aaa rice', [['rice', 100, 'g']]),
+    recipe('Bbb rice', [['rice', 100, 'g']]),
+  )
+
+  function stepsLists() {
+    return screen.queryAllByRole('list', { name: 'Steps' })
+  }
+
+  it('opens a card when it is clicked', async () => {
+    const { user } = renderScreen({
+      book: TWO,
+      items: [pantryItem({ id: '1' })],
+    })
+    await ready()
+    await user.click(within(openCardFor('Aaa rice')).getByRole('heading'))
+    expect(stepsLists()).toHaveLength(1)
+    expect(
+      within(openCardFor('Aaa rice')).getByRole('list', { name: 'Steps' }),
+    ).toBeInTheDocument()
+  })
+
+  // Opening a second card closes the first.
+  it('closes the open card when another is opened', async () => {
+    const { user } = renderScreen({
+      book: TWO,
+      items: [pantryItem({ id: '1' })],
+    })
+    await ready()
+    await user.click(within(openCardFor('Aaa rice')).getByRole('heading'))
+    await user.click(within(openCardFor('Bbb rice')).getByRole('heading'))
+
+    expect(stepsLists()).toHaveLength(1)
+    expect(
+      within(openCardFor('Bbb rice')).getByRole('list', { name: 'Steps' }),
+    ).toBeInTheDocument()
+    expect(
+      within(openCardFor('Aaa rice')).getByRole('button', {
+        name: 'Show steps',
+      }),
+    ).toHaveAttribute('aria-expanded', 'false')
+  })
+
+  it('does the same when the Show steps button is used', async () => {
+    const { user } = renderScreen({
+      book: TWO,
+      items: [pantryItem({ id: '1' })],
+    })
+    await ready()
+    await user.click(
+      within(openCardFor('Aaa rice')).getByRole('button', {
+        name: 'Show steps',
+      }),
+    )
+    await user.click(
+      within(openCardFor('Bbb rice')).getByRole('button', {
+        name: 'Show steps',
+      }),
+    )
+    expect(stepsLists()).toHaveLength(1)
+    expect(
+      within(openCardFor('Bbb rice')).getByRole('list', { name: 'Steps' }),
+    ).toBeInTheDocument()
+  })
+
+  it('closes the card when the open one is clicked again, leaving none open', async () => {
+    const { user } = renderScreen({
+      book: TWO,
+      items: [pantryItem({ id: '1' })],
+    })
+    await ready()
+    const heading = within(openCardFor('Aaa rice')).getByRole('heading')
+    await user.click(heading)
+    await user.click(heading)
+    expect(stepsLists()).toHaveLength(0)
+  })
+})

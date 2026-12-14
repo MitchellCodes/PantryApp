@@ -1,4 +1,3 @@
-import { useState } from 'react'
 import type { PantryUnit } from '../../domain/PantryItem'
 import type { RecipeSuggestion } from '../../domain/suggestRecipes'
 import { mealsStrings } from './strings'
@@ -7,6 +6,10 @@ interface RecipeCardProps {
   suggestion: RecipeSuggestion
   // Ingredient id -> display name, from the recipe book.
   ingredientNames: ReadonlyMap<string, string>
+  // Whether the details are showing, and how to flip that. The screen owns this so
+  // that only one card is open at a time.
+  open: boolean
+  onToggle: () => void
 }
 
 function expiryText(daysLeft: number): string {
@@ -22,8 +25,12 @@ function amountText(quantity: number, unit: PantryUnit): string {
 
 // One recipe in the ranked list: its name, how much of it the pantry covers, what is
 // missing and which expiring items it would use up.
-export function RecipeCard({ suggestion, ingredientNames }: RecipeCardProps) {
-  const [open, setOpen] = useState(false)
+export function RecipeCard({
+  suggestion,
+  ingredientNames,
+  open,
+  onToggle,
+}: RecipeCardProps) {
   const name = (id: string) => ingredientNames.get(id) ?? id
   const total = suggestion.have.length + suggestion.missing.length
 
@@ -47,7 +54,7 @@ export function RecipeCard({ suggestion, ingredientNames }: RecipeCardProps) {
         const target = event.target as HTMLElement
         if (target.closest('button') !== null) return
         if (target.closest('.recipe-card__details') !== null) return
-        setOpen(!open)
+        onToggle()
       }}
     >
       <h2>{suggestion.recipe.name}</h2>
@@ -60,9 +67,7 @@ export function RecipeCard({ suggestion, ingredientNames }: RecipeCardProps) {
         type="button"
         className="recipe-card__toggle"
         aria-expanded={open}
-        onClick={() => {
-          setOpen(!open)
-        }}
+        onClick={onToggle}
       >
         {open ? mealsStrings.hideSteps : mealsStrings.showSteps}
       </button>

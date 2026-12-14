@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it } from 'vitest'
@@ -37,13 +38,27 @@ function suggestionFor(recipe: Recipe): RecipeSuggestion {
   }
 }
 
+// The card is controlled (the screen decides which card is open), so these tests
+// give it a small stand-in that holds the open state, like the screen does.
+function Harness({ recipe }: { recipe: Recipe }) {
+  const [open, setOpen] = useState(false)
+  return (
+    <ul>
+      <RecipeCard
+        suggestion={suggestionFor(recipe)}
+        ingredientNames={NAMES}
+        open={open}
+        onToggle={() => {
+          setOpen(!open)
+        }}
+      />
+    </ul>
+  )
+}
+
 function renderCard(recipe: Recipe = RECIPE) {
   const user = userEvent.setup()
-  render(
-    <ul>
-      <RecipeCard suggestion={suggestionFor(recipe)} ingredientNames={NAMES} />
-    </ul>,
-  )
+  render(<Harness recipe={recipe} />)
   return user
 }
 
