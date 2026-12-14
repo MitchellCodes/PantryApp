@@ -10,7 +10,8 @@ export type DeleteAccountStep =
   'reauthenticate' | 'removeData' | 'deleteAccount'
 
 export type DeleteAccountState =
-  | { status: 'idle' } // nothing running (also after the user cancels the popup)
+  | { status: 'idle' } // nothing has been run yet
+  | { status: 'cancelled' } // the user closed the Google popup; nothing was deleted
   | { status: 'working' }
   | { status: 'done' } // account deleted; the user is now signed out
   | { status: 'failed'; step: DeleteAccountStep }
@@ -47,8 +48,9 @@ export function useDeleteAccount(): DeleteAccount {
     try {
       const verified = await reauthenticate()
       if (!verified) {
-        // The user closed the popup: not an error, and nothing is deleted.
-        setState({ status: 'idle' })
+        // The user closed the popup: not an error, and nothing is deleted. A
+        // separate status lets the screen tell them so.
+        setState({ status: 'cancelled' })
         return
       }
       step = 'removeData'

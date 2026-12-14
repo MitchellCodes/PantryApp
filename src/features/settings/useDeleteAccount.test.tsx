@@ -108,7 +108,7 @@ describe('useDeleteAccount', () => {
   })
 
   // The user closes the Google popup. This is a cancel, not an error: nothing is
-  // deleted, the user stays signed in, and the status goes back to idle with no
+  // deleted, the user stays signed in, and the status is "cancelled" (not "failed", and
   // error shown.
   it('deletes nothing when the user cancels reauthentication', async () => {
     const { view, removeAll, deleteAccount, authStates } = setup({
@@ -122,7 +122,7 @@ describe('useDeleteAccount', () => {
     expect(removeAll).not.toHaveBeenCalled()
     expect(deleteAccount).not.toHaveBeenCalled()
     expect(authStates.at(-1)).toEqual(FAKE_USER)
-    expect(view.result.current.state).toEqual({ status: 'idle' })
+    expect(view.result.current.state).toEqual({ status: 'cancelled' })
   })
 
   // Reauthentication really fails (network error, or a different Google account was

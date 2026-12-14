@@ -174,10 +174,11 @@ describe('DeleteAccountSetting', () => {
   })
 
   // The user confirms, then closes the Google popup (not the Cancel button).
-  // Nothing is deleted and no error is shown. The confirmation stays open, so the
+  // Nothing is deleted, and a message says so and tells them to pick the account that
+  // has the data. It is not an error alert. The confirmation stays open, so the
   // confirm button is still there and enabled again (it was disabled while working)
   // and they can try again or press Cancel.
-  it('shows no error and deletes nothing when the popup is closed', async () => {
+  it('says nothing was deleted when the popup is closed', async () => {
     const user = userEvent.setup()
     const { auth, repo, removeAll, deleteAccount } = setup({
       reauthenticates: false,
@@ -189,7 +190,26 @@ describe('DeleteAccountSetting', () => {
     expect(removeAll).not.toHaveBeenCalled()
     expect(deleteAccount).not.toHaveBeenCalled()
     expect(screen.queryByRole('alert')).toBeNull()
+    expect(screen.getByRole('status')).toHaveTextContent(
+      'Nothing was deleted because the Google window was closed. To continue, try again and pick the Google account that has the data you want to delete.',
+    )
     expect(screen.getByRole('button', { name: CONFIRM })).toBeEnabled()
+  })
+
+  // Closing the confirmation with Cancel and opening it again starts fresh: the
+  // earlier "nothing was deleted" message must not linger.
+  it('forgets an old message when the confirmation is closed and reopened', async () => {
+    const user = userEvent.setup()
+    const { auth, repo } = setup({ reauthenticates: false })
+    renderSetting(auth, repo)
+
+    await confirmDeletion(user)
+    expect(screen.getByRole('status')).toBeInTheDocument()
+
+    await user.click(screen.getByRole('button', { name: 'Cancel' }))
+    await user.click(screen.getByRole('button', { name: OPEN }))
+
+    expect(screen.queryByRole('status')).toBeNull()
   })
 
   // Each failing step gets its own message, so the user knows what state they are in.
@@ -197,7 +217,7 @@ describe('DeleteAccountSetting', () => {
   it.each([
     [
       'reauthenticate',
-      "We couldn't verify your Google account, so nothing was deleted. Please try again.",
+      "We couldn't verify your Google account, so nothing was deleted. Please try again and pick the Google account that has the data you want to delete.",
     ],
     [
       'removeData',

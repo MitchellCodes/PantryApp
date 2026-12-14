@@ -15,10 +15,13 @@ export const settingsStrings = {
     confirm: 'Yes, delete my account and data',
     cancel: 'Cancel',
     working: 'Deleting your account…',
+    // Shown when the user closes the Google window instead of picking an account.
+    cancelled:
+      'Nothing was deleted because the Google window was closed. To continue, try again and pick the Google account that has the data you want to delete.',
     // One message per step that can fail, so the user knows what state they are in.
     failed: {
       reauthenticate:
-        "We couldn't verify your Google account, so nothing was deleted. Please try again.",
+        "We couldn't verify your Google account, so nothing was deleted. Please try again and pick the Google account that has the data you want to delete.",
       removeData:
         "We couldn't delete all of your pantry data, so your account was kept. Check your connection and try again.",
       deleteAccount:
