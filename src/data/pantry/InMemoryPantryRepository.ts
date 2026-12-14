@@ -65,6 +65,14 @@ export class InMemoryPantryRepository implements PantryRepository {
     return Promise.resolve()
   }
 
+  removeAll(): Promise<void> {
+    if (this.items.size > 0) {
+      this.items.clear()
+      this.notify()
+    }
+    return Promise.resolve()
+  }
+
   // Copies, so a caller changing a returned item can't change the stored one.
   private snapshot(): PantryItem[] {
     return [...this.items.values()].map((item) => ({ ...item }))

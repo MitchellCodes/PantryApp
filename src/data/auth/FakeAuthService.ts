@@ -20,6 +20,9 @@ interface FakeAuthOptions {
   initialUser?: AppUser | null
   // Who signInWithGoogle() signs in.
   signInUser?: AppUser
+  // What reauthenticateWithGoogle() resolves with: false simulates the user
+  // cancelling the popup. Defaults to true.
+  reauthenticates?: boolean
 }
 
 // In-memory AuthService for tests. No network, no Firebase.
@@ -27,12 +30,14 @@ export class FakeAuthService implements AuthService {
   private resolved: boolean
   private user: AppUser | null
   private readonly signInUser: AppUser
+  private readonly reauthenticates: boolean
   private readonly listeners = new Set<AuthListener>()
 
   constructor(options: FakeAuthOptions = {}) {
     this.resolved = options.resolved ?? true
     this.user = options.initialUser ?? null
     this.signInUser = options.signInUser ?? FAKE_USER
+    this.reauthenticates = options.reauthenticates ?? true
   }
 
   signInWithGoogle(): Promise<void> {
@@ -41,6 +46,21 @@ export class FakeAuthService implements AuthService {
   }
 
   signOut(): Promise<void> {
+    this.setUser(null)
+    return Promise.resolve()
+  }
+
+  reauthenticateWithGoogle(): Promise<boolean> {
+    if (this.user === null) {
+      return Promise.reject(new Error('Not signed in'))
+    }
+    return Promise.resolve(this.reauthenticates)
+  }
+
+  deleteAccount(): Promise<void> {
+    if (this.user === null) {
+      return Promise.reject(new Error('Not signed in'))
+    }
     this.setUser(null)
     return Promise.resolve()
   }

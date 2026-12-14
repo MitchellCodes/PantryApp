@@ -4,9 +4,11 @@ import {
   collection,
   deleteDoc,
   doc,
+  getDocs,
   getFirestore,
   onSnapshot,
   updateDoc,
+  writeBatch,
   type CollectionReference,
   type DocumentData,
   type Firestore,
@@ -66,6 +68,22 @@ export function toPantryItem(
     expiryDate,
     addedDate,
   }
+}
+
+// Firestore allows at most 500 writes in one batch.
+const MAX_BATCH_SIZE = 500
+
+// Splits a list into consecutive groups of at most `size` items (the last group may
+// be smaller). Empty input gives no groups. Pure function, so it is unit tested.
+export function chunk<T>(items: readonly T[], size: number): T[][] {
+  if (!Number.isInteger(size) || size < 1) {
+    throw new RangeError('chunk size must be a positive integer')
+  }
+  const groups: T[][] = []
+  for (let start = 0; start < items.length; start += size) {
+    groups.push(items.slice(start, start + size))
+  }
+  return groups
 }
 
 // The fields written to Firestore. Listed explicitly so nothing extra (such as an
@@ -129,6 +147,20 @@ export class FirestorePantryRepository implements PantryRepository {
   // deleteDoc succeeds even if the document is already gone.
   remove(id: string): Promise<void> {
     return deleteDoc(doc(this.itemsCollection(), id))
+  }
+
+  // Firestore cannot delete a whole collection in one call, so this lists the
+  // documents (every one, even malformed ones) and deletes them in batches. A batch
+  // is applied all-or-nothing and holds at most 500 writes, Firestore's limit.
+  async removeAll(): Promise<void> {
+    const snapshot = await getDocs(this.itemsCollection())
+    for (const group of chunk(snapshot.docs, MAX_BATCH_SIZE)) {
+      const batch = writeBatch(this.getDb())
+      for (const document of group) {
+        batch.delete(document.ref)
+      }
+      await batch.commit()
+    }
   }
 
   private itemsCollection(): CollectionReference {

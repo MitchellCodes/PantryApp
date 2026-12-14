@@ -19,6 +19,24 @@ A running log of plans, decisions, and changes. Add a new entry at the **top** a
 
 ---
 
+## 2026-12-13 — Account deletion
+
+**Goal:** Let a user delete their account and data from Settings (first item after the MVP in `PLAN.md`; branch `account-deletion`).
+**Done:**
+- `AuthService` gained `reauthenticateWithGoogle()` (true when verified, false when the popup is closed) and `deleteAccount()`, with fake and Firebase implementations
+- `PantryRepository.removeAll()` with in-memory and Firestore implementations; Firestore lists every document (even malformed ones) and deletes in batches of 500 via a tested `chunk()` helper
+- `useDeleteAccount()` hook: re-authenticate, then delete the data, then delete the account, stopping at the first failure; statuses idle, working, cancelled, done, failed (with the failing step). Both contexts expose the new methods
+- Settings: "Delete my account and data" with a confirmation step, disabled buttons while working, and a message per outcome (closed window, wrong account, each failing step). The confirmation is its own component so reopening it starts fresh
+- `docs/privacy-policy.md` now describes the live feature and the leftover Google app-access entry; the interim GitHub issue wording is gone
+- 34 new tests; written first and approved before each implementation
+**Decisions:** Always re-authenticate with the popup instead of reacting to Firebase's recent-login error (one predictable path). Delete the data before the account, because the security rules need a signed-in user. Delete the Firebase user as well as the data, never the Google account. A closed popup is a `cancelled` status with a message, not an error.
+**Agent notes:** Test and config files touched: one existing test, `src/features/use-soon/UseSoonScreen.test.tsx`, got one added line (`removeAll`) because its hand-written repository stand-in must match the new interface; no assertion changed. Three tests written earlier on this branch were reworded when the closed-window message was added. No CI, lint or config files changed. A cleanup of the stale `.claude/worktrees` folders briefly emptied the main `node_modules` (restored with `npm ci`); that also fixed the 121 lint errors noted in the previous entry. Two comments claiming a test checked something it could not (a delete call after a cancel, a disabled button) were corrected, and the checks were moved to the hook and component tests.
+**Tester feedback:** None.
+**Next:** Developer checks account deletion on the live site after merging. Then meal suggestions that favour expiring ingredients (schema first), `firestore.rules` field checks, a persistent offline cache, `shelf_life.json`.
+**Blockers:** None.
+
+---
+
 ## 2026-12-13 — Edit and delete pantry items
 
 **Goal:** Let the user edit and delete pantry items (Phase 1 in `PLAN.md`; branch `pantry/edit-delete`).

@@ -1,4 +1,5 @@
 import { useAuth } from '../auth/useAuth'
+import { DeleteAccountSetting } from './DeleteAccountSetting'
 import { settingsStrings } from './strings'
 import { ThemeSetting } from './ThemeSetting'
 
@@ -22,6 +23,7 @@ export function SettingsScreen() {
           <button type="button" onClick={() => void auth.signOut()}>
             {settingsStrings.signOut}
           </button>
+          <DeleteAccountSetting />
         </section>
       )}
     </section>

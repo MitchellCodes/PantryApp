@@ -1,8 +1,10 @@
 import { getApp, getApps, initializeApp } from 'firebase/app'
 import {
   GoogleAuthProvider,
+  deleteUser,
   getAuth,
   onAuthStateChanged,
+  reauthenticateWithPopup,
   signInWithPopup,
   signOut,
   type Auth,
@@ -66,6 +68,32 @@ export class FirebaseAuthService implements AuthService {
 
   signOut(): Promise<void> {
     return signOut(this.getAuth())
+  }
+
+  async reauthenticateWithGoogle(): Promise<boolean> {
+    const user = this.getAuth().currentUser
+    if (user === null) {
+      throw new Error('Not signed in')
+    }
+    try {
+      // Firebase rejects with auth/user-mismatch if a different Google account
+      // is chosen in the popup.
+      await reauthenticateWithPopup(user, new GoogleAuthProvider())
+      return true
+    } catch (error) {
+      if (isCancelled(error)) {
+        return false
+      }
+      throw error
+    }
+  }
+
+  async deleteAccount(): Promise<void> {
+    const user = this.getAuth().currentUser
+    if (user === null) {
+      throw new Error('Not signed in')
+    }
+    await deleteUser(user)
   }
 
   onAuthStateChanged(listener: AuthListener): Unsubscribe {

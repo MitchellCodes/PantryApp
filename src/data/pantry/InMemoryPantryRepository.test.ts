@@ -135,3 +135,45 @@ describe('InMemoryPantryRepository', () => {
     expect(onItems).toHaveBeenCalledExactlyOnceWith([seeded])
   })
 })
+
+// removeAll is used when the user deletes their account.
+describe('InMemoryPantryRepository.removeAll', () => {
+  // Every item goes, and subscribers hear one update with an empty list.
+  it('removes every item and notifies once', async () => {
+    const repo = new InMemoryPantryRepository()
+    await repo.add(MILK)
+    await repo.add({ ...MILK, name: 'Eggs' })
+    const onItems = vi.fn()
+    repo.subscribe(onItems, vi.fn())
+    await flush()
+    onItems.mockClear()
+
+    await repo.removeAll()
+
+    expect(onItems).toHaveBeenCalledExactlyOnceWith([])
+  })
+
+  // Nothing stored: it still resolves, and sends no update.
+  it('is a no-op on an empty pantry', async () => {
+    const repo = new InMemoryPantryRepository()
+    const onItems = vi.fn()
+    repo.subscribe(onItems, vi.fn())
+    await flush()
+    onItems.mockClear()
+
+    await expect(repo.removeAll()).resolves.toBeUndefined()
+    expect(onItems).not.toHaveBeenCalled()
+  })
+
+  // Items added after removeAll are kept: it empties the pantry, not the repo.
+  it('can be used again after removing everything', async () => {
+    const repo = new InMemoryPantryRepository()
+    await repo.add(MILK)
+    await repo.removeAll()
+    const added = await repo.add(MILK)
+    const onItems = vi.fn()
+    repo.subscribe(onItems, vi.fn())
+    await flush()
+    expect(onItems).toHaveBeenCalledExactlyOnceWith([added])
+  })
+})

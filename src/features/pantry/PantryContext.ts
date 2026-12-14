@@ -12,6 +12,8 @@ export type PantryContextValue = PantryState & {
   add(item: NewPantryItem): Promise<PantryItem>
   update(item: PantryItem): Promise<void>
   remove(id: string): Promise<void>
+  // Deletes every item the user has stored (used by account deletion).
+  removeAll(): Promise<void>
 }
 
 // A React "context" is a value any component below the provider can read without

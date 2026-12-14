@@ -1,6 +1,6 @@
 # Privacy Policy
 
-**Pantry** is a budget kitchen web app built as a student course project (TCSS 490). This page explains what information it stores and why. Last updated: 2026-12-05.
+**Pantry** is a budget kitchen web app built as a student course project (TCSS 490). This page explains what information it stores and why. Last updated: 2026-12-13.
 
 ## What Pantry stores
 
@@ -38,7 +38,14 @@ A receipt scanning feature is planned but not built. If it is added, this policy
 
 ## Deleting your data
 
-An in-app "Delete my account and data" option is planned and **coming soon**. It will remove your pantry data and your Pantry sign-in account. Until it is available, you can ask for deletion by opening an issue at <https://github.com/MitchellCodes/PantryApp/issues> (do not post private details there). Your Google account itself is managed by Google, not by Pantry.
+You can delete your data yourself: open **Settings** and choose **Delete my account and data**. After a confirmation step, Google asks you to sign in again to prove it is you (pick the same Google account you are signed in with). Pantry then deletes:
+
+- all of your pantry items, and
+- your Pantry sign-in account, which removes your name, email address, profile photo address and user ID from Firebase Authentication.
+
+This cannot be undone. If you close the Google window or pick a different account, nothing is deleted. If something goes wrong partway (for example, the network drops), the app tells you which step failed and you can try again.
+
+Deleting your Pantry account does not delete your Google account, which is managed by Google, not by Pantry. After deleting, Pantry may still appear in the list of apps with access to your Google account; you can remove it there at <https://myaccount.google.com/connections>. Signing in to Pantry again later creates a new, empty account.
 
 ## Changes
 

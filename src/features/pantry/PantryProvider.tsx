@@ -42,6 +42,7 @@ export function PantryProvider({ repository, children }: PantryProviderProps) {
       add: (item) => repository.add(item),
       update: (item) => repository.update(item),
       remove: (id) => repository.remove(id),
+      removeAll: () => repository.removeAll(),
     }),
     [state, repository],
   )

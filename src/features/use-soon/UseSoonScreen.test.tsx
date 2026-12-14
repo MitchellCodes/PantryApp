@@ -80,6 +80,7 @@ describe('UseSoonScreen', () => {
       add: () => Promise.reject(new Error('unused')),
       update: () => Promise.reject(new Error('unused')),
       remove: () => Promise.reject(new Error('unused')),
+      removeAll: () => Promise.reject(new Error('unused')),
     }
     renderScreen(failing)
     expect(await screen.findByRole('alert')).toHaveTextContent(

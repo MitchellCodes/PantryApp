@@ -108,11 +108,13 @@ Also submit the portfolio link with an updated Artifact 5 card at the end of eac
 
 ## After the MVP is deployed
 
-**Account deletion** (the privacy policy says this is "coming soon", so it is the first item after the MVP)
-- [ ] `AuthService.deleteAccount()`: re-authenticate if Firebase requires a recent sign-in, then delete the Firebase user
-- [ ] Delete all of the user's Firestore data under `users/{uid}/...` (the client SDK cannot delete a collection in one call, so list and delete documents in batches), before deleting the account
-- [ ] Settings: "Delete my account and data" with a confirmation step; tests with the fake
-- [ ] Update `docs/privacy-policy.md` to describe the live feature and drop the interim GitHub issue wording
+**Account deletion** (done 2026-12-13, branch `account-deletion`)
+- [x] `AuthService.reauthenticateWithGoogle()` and `deleteAccount()` (always re-authenticates with the Google popup first, then deletes the Firebase user)
+- [x] `PantryRepository.removeAll()`: lists and deletes the user's documents under `users/{uid}/pantryItems` in batches of 500, before the account is deleted
+- [x] `useDeleteAccount()` hook runs the three steps in order and reports idle, working, cancelled, done or failed (with the failing step); tests written first
+- [x] Settings: "Delete my account and data" with a confirmation step and a message for each outcome; tests with the fakes
+- [x] Updated `docs/privacy-policy.md` to describe the live feature and dropped the interim GitHub issue wording
+- [ ] Developer verifies against real Firebase on the live site (throwaway Google account)
 
 **Email reminders** (added 2026-12-13)
 - [ ] Email users when items are about to go bad, with a prompt to check back in the app (reuses `itemsExpiringSoon` from `domain/`)

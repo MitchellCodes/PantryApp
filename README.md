@@ -15,6 +15,7 @@ Pantry is a web app for students and anyone cooking on a tight budget. It runs i
 | **Google sign-in** — your pantry follows you across devices | Done |
 | **Pantry** — track items, quantities, location (fridge/freezer/pantry), and expiry dates | Done · add, edit, delete, grouped by location |
 | **Use it soon** — items that are expired or expire within 7 days, with colour-coded warnings | Done |
+| **Delete account** — remove your pantry data and Pantry sign-in from Settings | Done |
 | **Light/dark theme** — toggle in Settings, remembered per device | Done |
 | **Meal suggestions** — recipes ranked by what's in your pantry, prioritizing expiring items, filtered by your equipment | Planned · if time allows |
 | **Weekly meal-prep plan** — pick meals that share ingredients so one shopping trip covers the week | Planned · after MVP |
