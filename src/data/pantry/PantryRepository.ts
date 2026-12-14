@@ -31,4 +31,10 @@ export interface PantryRepository {
 
   // Deletes the item with this id. Resolves normally if it is already gone.
   remove(id: string): Promise<void>
+
+  // Deletes every item this user has stored, including any that the app can no
+  // longer read, and resolves when all are gone. Used when the user deletes their
+  // account. Resolves normally if there is nothing to delete. If it rejects partway,
+  // some items may already be deleted; calling it again deletes the rest.
+  removeAll(): Promise<void>
 }

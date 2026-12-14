@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
-import { toPantryItem } from './FirestorePantryRepository'
+import { chunk, toPantryItem } from './FirestorePantryRepository'
 
-// Only the converter is tested here: it is pure. The class itself talks to the real
+// Only the pure helpers (toPantryItem, chunk) are tested here. The class itself talks to the real
 // Firestore, so it is checked by hand against the Firebase project (the same way
 // FirebaseAuthService is).
 
@@ -49,5 +49,52 @@ describe('toPantryItem', () => {
     ['missing added date', { ...VALID, addedDate: undefined }],
   ])('rejects a document with %s', (_label, data) => {
     expect(toPantryItem('abc', data)).toBeNull()
+  })
+})
+
+// chunk decides how removeAll() splits documents into delete batches.
+describe('chunk', () => {
+  // Nothing to delete means no batches at all.
+  it('returns no groups for an empty list', () => {
+    expect(chunk([], 500)).toEqual([])
+  })
+
+  // Fewer items than the limit stay in one group.
+  it('keeps a short list in one group', () => {
+    expect(chunk([1, 2, 3], 500)).toEqual([[1, 2, 3]])
+  })
+
+  // Exactly the limit is one full group, with no empty group after it.
+  it('does not add an empty group at an exact multiple', () => {
+    expect(chunk([1, 2, 3, 4], 2)).toEqual([
+      [1, 2],
+      [3, 4],
+    ])
+  })
+
+  // One over the limit spills into a second group of one.
+  it('puts the remainder in a final smaller group', () => {
+    expect(chunk([1, 2, 3, 4, 5], 2)).toEqual([[1, 2], [3, 4], [5]])
+  })
+
+  // 501 documents need two batches, 500 then 1.
+  it('splits 501 items into batches of 500 and 1', () => {
+    const groups = chunk(
+      Array.from({ length: 501 }, (_, i) => i),
+      500,
+    )
+    expect(groups.map((g) => g.length)).toEqual([500, 1])
+  })
+
+  // The input list is not modified.
+  it('does not change the input', () => {
+    const input = [1, 2, 3]
+    chunk(input, 2)
+    expect(input).toEqual([1, 2, 3])
+  })
+
+  // A size of zero would loop forever; non-integers and negatives are wrong too.
+  it.each([0, -1, 1.5, Number.NaN])('rejects size %s', (size) => {
+    expect(() => chunk([1], size)).toThrow(RangeError)
   })
 })
