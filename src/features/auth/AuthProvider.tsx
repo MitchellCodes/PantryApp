@@ -31,6 +31,8 @@ export function AuthProvider({ service, children }: AuthProviderProps) {
       ...state,
       signIn: () => service.signInWithGoogle(),
       signOut: () => service.signOut(),
+      reauthenticate: () => service.reauthenticateWithGoogle(),
+      deleteAccount: () => service.deleteAccount(),
     }),
     [state, service],
   )
