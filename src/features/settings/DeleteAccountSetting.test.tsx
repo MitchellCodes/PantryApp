@@ -217,7 +217,7 @@ describe('DeleteAccountSetting', () => {
   it.each([
     [
       'reauthenticate',
-      "We couldn't verify your Google account, so nothing was deleted. Please try again and pick the Google account that has the data you want to delete.",
+      "We couldn't verify your Google account, so nothing was deleted. Please try again and pick the Google account you are currently logged in with.",
     ],
     [
       'removeData',
