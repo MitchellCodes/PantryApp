@@ -42,7 +42,7 @@ _Coming soon._
 
 **Live link:** https://pantry-app-one-rouge.vercel.app/ (Google sign-in, the pantry with add, edit and delete, and the Use it soon list work on desktop and mobile). Open it in any modern browser on a phone or computer. Installing it to your home screen and loading it offline are planned as a later PWA upgrade.
 
-Feedback is welcome by opening an issue at <https://github.com/MitchellCodes/PantryApp/issues> (an in-app feedback link is planned).
+Feedback is welcome by opening an issue at <https://github.com/MitchellCodes/PantryApp/issues>.
 
 ## Tech stack
 
@@ -110,7 +110,7 @@ This app is my final project ("The Moonshot") for **TCSS 490: Generative AI and 
 
 ## Roadmap
 
-The MVP (sign-in, pantry, Use it soon) is deployed. Next: an in-app feedback link, default expiry suggestions, then meal suggestions, the weekly plan, the shopping list, and cost tracking. After that: AI receipt scanning and PWA support (install and offline loading). Further out: a native Android app, a shared pantry for roommates, a potluck/group meal planner, barcode scanning, a larger recipe library, and push reminders. See [PLAN.md](PLAN.md).
+The MVP (sign-in, pantry, Use it soon) is deployed. Next: default expiry suggestions, then meal suggestions, the weekly plan, the shopping list, and cost tracking. After that: AI receipt scanning and PWA support (install and offline loading). Further out: a native Android app, a shared pantry for roommates, a potluck/group meal planner, barcode scanning, a larger recipe library, and push reminders. See [PLAN.md](PLAN.md).
 
 ## License
 
