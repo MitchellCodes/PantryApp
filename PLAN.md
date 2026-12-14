@@ -25,7 +25,7 @@ Also submit the portfolio link with an updated Artifact 5 card at the end of eac
 
 - [ ] Genuine five-week attempt with a repo that has a log of plans and changes (`PLAN.md`, `LOG.md`, commit history)
 - [ ] App live at a public URL, auto-deployed from `main`, working on phone and desktop
-- [ ] Real testers have used it and their feedback is logged
+- ~~Real testers have used it and their feedback is logged~~ — cut on 2026-12-13: no tester feedback is expected
 - [ ] Portfolio card: title, live link, repo link, short reflection
 
 ---
@@ -57,7 +57,7 @@ Also submit the portfolio link with an updated Artifact 5 card at the end of eac
 - [x] Decide whether the repo is public (it is public, which simplifies branch protection and Actions limits on the free plan)
 - [x] Set up the project layout from `CLAUDE.md` and the app shell (React Router tabs: Pantry, Use Soon, Settings; Meals added if Phase 2 happens)
 - [x] Create the Firebase project (free Spark plan); enable Google sign-in; add authorized domains (localhost and the Vercel URL)
-- [ ] Recruit testers (aim for 5–10 people with Google accounts, any device); collect contacts privately, not in the repo
+- ~~Recruit testers (aim for 5–10 people with Google accounts, any device)~~ — cut on 2026-12-13
 
 ## Phase 1 — Accounts, Pantry, and Use it soon (Dec 1–4)
 
@@ -86,8 +86,8 @@ Also submit the portfolio link with an updated Artifact 5 card at the end of eac
 
 **Ship**
 - [x] Privacy policy in `docs/privacy-policy.md` (covers Google account info and stored pantry data), linked from the app
-- [ ] In-app "Send feedback" link (email or form)
-- [ ] Send the live link to testers; note first feedback in `LOG.md`
+- ~~In-app "Send feedback" link (email or form)~~ — cut on 2026-12-13: no tester feedback is expected; the README points to GitHub issues instead
+- ~~Send the live link to testers; note first feedback in `LOG.md`~~ — cut on 2026-12-13
 
 ## Phase 2 — Meal suggestions (Dec 5–6, only if time allows)
 
@@ -103,7 +103,7 @@ Also submit the portfolio link with an updated Artifact 5 card at the end of eac
 - [ ] Add real screenshots to the landing page once the UI exists
 - [ ] Empty states for every screen; first-run onboarding (pick equipment, add a few items)
 - [ ] Check layout on phone and desktop; basic accessibility pass
-- [ ] Incorporate tester feedback; log it in `LOG.md`
+- ~~Incorporate tester feedback; log it in `LOG.md`~~ — cut on 2026-12-13
 - [ ] **Dec 6:** feature freeze
 
 ## After the MVP is deployed
@@ -113,6 +113,11 @@ Also submit the portfolio link with an updated Artifact 5 card at the end of eac
 - [ ] Delete all of the user's Firestore data under `users/{uid}/...` (the client SDK cannot delete a collection in one call, so list and delete documents in batches), before deleting the account
 - [ ] Settings: "Delete my account and data" with a confirmation step; tests with the fake
 - [ ] Update `docs/privacy-policy.md` to describe the live feature and drop the interim GitHub issue wording
+
+**Email reminders** (added 2026-12-13)
+- [ ] Email users when items are about to go bad, with a prompt to check back in the app (reuses `itemsExpiringSoon` from `domain/`)
+- [ ] Needs a scheduled backend job and an email-sending service, so it depends on the backend platform decision; decide that and the email service (options and recommendation first) before building
+- [ ] Opt-in setting in Settings (default off), an unsubscribe link in every email, and a privacy policy update (the email address is already stored from Google sign-in, but now it is used for sending)
 
 **Plan and shopping**
 - [ ] `domain/` plan builder suggesting a set of meals that maximizes ingredient overlap — **with unit tests**
@@ -162,6 +167,5 @@ Also submit the portfolio link with an updated Artifact 5 card at the end of eac
 | Firebase or Google sign-in setup problems (consent screen, authorized domains, security rules) | Set up the Firebase project at the start of Phase 1; test sign-in on the deployed URL early |
 | Recipe data takes too long to write | Start with 30 recipes; have the agent draft entries, then review and fix them yourself |
 | AI receipt parsing is unreliable | Always show a review/edit screen; manual entry remains the main path |
-| Fewer testers than hoped | Anyone with the link can test; swap testing with classmates |
 | Scope creep | Anything outside Phases 0–2 waits until the MVP is deployed; the after-MVP list and stretch goals are not started early |
 | Free-tier limits or terms change (Vercel Hobby is non-commercial; Firebase Spark has daily quotas) | Recheck limits when each service is set up; stay on free plans; cap spending on the AI API if receipt scan is built |
