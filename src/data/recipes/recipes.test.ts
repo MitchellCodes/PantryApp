@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest'
+import { matchIngredientId } from '../../domain/matchIngredients'
 import { validateRecipeBook } from '../../domain/validateRecipeBook'
 import recipeData from './recipes.json'
 
@@ -28,6 +29,20 @@ describe('bundled recipes.json', () => {
       .map((ingredient) => ingredient.id)
       .filter((id) => !used.has(id))
     expect(unused).toEqual([])
+  })
+
+  // Every name and alias must lead back to its own ingredient. This catches two
+  // ingredients that only collide once simple plurals are ignored (for example "peas"
+  // and "pea" listed on different ingredients), which the validator cannot see.
+  it('has names and aliases that each match their own ingredient', () => {
+    const wrong: string[] = []
+    for (const ingredient of recipeData.ingredients) {
+      for (const text of [ingredient.name, ...ingredient.aliases]) {
+        const found = matchIngredientId(text, recipeData.ingredients)
+        if (found !== ingredient.id) wrong.push(`${text} -> ${found}`)
+      }
+    }
+    expect(wrong).toEqual([])
   })
 
   // The matcher's equipment filter needs variety to be worth having: some recipes
