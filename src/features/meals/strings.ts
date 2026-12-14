@@ -35,4 +35,11 @@ export const mealsStrings = {
   expiresTomorrow: 'expires tomorrow',
   expiresIn: (days: number) => `expires in ${days} days`,
   showMore: 'Show more',
+  showSteps: 'Show steps',
+  hideSteps: 'Hide steps',
+  ingredientsList: 'Ingredients',
+  stepsList: 'Steps',
+  serves: (servings: number) => `Serves ${servings}`,
+  needs: (names: string[]) => `Needs: ${names.join(', ')}`,
+  noEquipment: 'No equipment needed',
 }

@@ -58,3 +58,21 @@
   font-weight: 500;
   color: var(--accent);
 }
+
+.recipe-card__toggle {
+  min-height: 2.75rem;
+  margin-top: 0.5rem;
+  padding: 0 0.75rem;
+  font: inherit;
+  color: var(--accent);
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  cursor: pointer;
+}
+
+.recipe-card__details ul,
+.recipe-card__details ol {
+  margin: 0.5rem 0 0;
+  padding-left: 1.25rem;
+}

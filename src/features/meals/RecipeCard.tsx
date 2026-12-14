@@ -1,3 +1,5 @@
+import { useState } from 'react'
+import type { PantryUnit } from '../../domain/PantryItem'
 import type { RecipeSuggestion } from '../../domain/suggestRecipes'
 import { mealsStrings } from './strings'
 
@@ -13,9 +15,15 @@ function expiryText(daysLeft: number): string {
   return mealsStrings.expiresIn(daysLeft)
 }
 
+// "200 g", "15 ml"; a count is just the number ("2").
+function amountText(quantity: number, unit: PantryUnit): string {
+  return unit === 'count' ? String(quantity) : `${quantity} ${unit}`
+}
+
 // One recipe in the ranked list: its name, how much of it the pantry covers, what is
 // missing and which expiring items it would use up.
 export function RecipeCard({ suggestion, ingredientNames }: RecipeCardProps) {
+  const [open, setOpen] = useState(false)
   const name = (id: string) => ingredientNames.get(id) ?? id
   const total = suggestion.have.length + suggestion.missing.length
 
@@ -35,6 +43,43 @@ export function RecipeCard({ suggestion, ingredientNames }: RecipeCardProps) {
       {missing.length > 0 && <p>{mealsStrings.missing(missing)}</p>}
       {usesUp.length > 0 && (
         <p className="recipe-card__expiring">{mealsStrings.usesUp(usesUp)}</p>
+      )}
+      <button
+        type="button"
+        className="recipe-card__toggle"
+        aria-expanded={open}
+        onClick={() => {
+          setOpen(!open)
+        }}
+      >
+        {open ? mealsStrings.hideSteps : mealsStrings.showSteps}
+      </button>
+      {open && (
+        <div className="recipe-card__details">
+          <p>{mealsStrings.serves(suggestion.recipe.servings)}</p>
+          <p>
+            {suggestion.recipe.equipment.length === 0
+              ? mealsStrings.noEquipment
+              : mealsStrings.needs(
+                  suggestion.recipe.equipment.map(
+                    (e) => mealsStrings.equipmentLabels[e],
+                  ),
+                )}
+          </p>
+          <ul aria-label={mealsStrings.ingredientsList}>
+            {suggestion.recipe.ingredients.map((line) => (
+              <li key={line.ingredientId}>
+                {name(line.ingredientId)}:{' '}
+                {amountText(line.quantity, line.unit)}
+              </li>
+            ))}
+          </ul>
+          <ol aria-label={mealsStrings.stepsList}>
+            {suggestion.recipe.steps.map((step, index) => (
+              <li key={index}>{step}</li>
+            ))}
+          </ol>
+        </div>
       )}
     </li>
   )
