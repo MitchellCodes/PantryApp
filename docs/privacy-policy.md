@@ -18,14 +18,13 @@ Pantry does not receive or see your Google password. Pantry uses your uid to kee
 As the pantry features are added, Pantry stores what you enter, under your user ID:
 
 - pantry items: name, category, quantity, unit, location (fridge, freezer or pantry), expiry date and the date you added it
-- your app settings, such as how many days ahead the "Use it soon" list looks
 
 Pantry does not store anything about your location, contacts or other Google data.
 
 ## Where it is stored
 
 - **Firebase (Google).** Sign-in uses Firebase Authentication, and your pantry data is stored in Cloud Firestore. Both are run by Google. Firestore security rules allow each signed-in user to read and write only their own data.
-- **Your device.** Firebase keeps a sign-in session in your browser's storage so you stay signed in. Signing out ends the session. Clearing your browser data removes it. The app does not yet keep an offline copy of your pantry.
+- **Your device.** Firebase keeps a sign-in session in your browser's storage so you stay signed in. Signing out ends the session. Your light or dark theme choice is also saved in your browser, on that device only, and is not sent to Pantry's servers. Clearing your browser data removes both. The app does not yet keep an offline copy of your pantry.
 - **Vercel.** The app's pages are hosted on Vercel, which may keep standard web server logs (such as IP address and requests) as part of normal hosting. Pantry does not add any analytics or advertising.
 
 ## How it is used
