@@ -89,15 +89,23 @@ Also submit the portfolio link with an updated Artifact 5 card at the end of eac
 - ~~In-app "Send feedback" link (email or form)~~ — cut on 2026-12-13: no tester feedback is expected; the README points to GitHub issues instead
 - ~~Send the live link to testers; note first feedback in `LOG.md`~~ — cut on 2026-12-13
 
-## Phase 2 — Meal suggestions (Dec 5–6, only if time allows)
+## Phase 2 — Meal suggestions (decided 2026-12-13; the Dec 6 freeze has passed)
+
+Decisions: recipes are bundled (30 generic, original budget recipes), not searched or AI-generated; the recipe source sits behind a small interface so an API or AI source can replace it later. No cost field yet (it comes with the Costs feature). Equipment is a set of checkboxes on the Meals screen that filter recipes, not a Settings page. "I cooked this" is pulled into this phase from the after-MVP list.
 
 **Meal suggestions**
-- [ ] Define `recipes.json` schema: name, servings, ingredients (name, qty, unit), equipment list, steps, estimated cost
-- [ ] Write 30+ budget recipes; tag equipment honestly
-- [ ] Equipment settings (stovetop, oven, microwave, air fryer, rice cooker, slow cooker, kettle)
-- [ ] `domain/` recipe matcher: score = share of ingredients in pantry, bonus for expiring items, exclude recipes needing missing equipment — **with unit tests**
-- [ ] Meals screen: ranked list showing "you have X of Y ingredients" and which expiring items it uses
-- [ ] Recipe detail screen
+- [x] Define the recipe types (`src/domain/Recipe.ts`): ingredients with aliases and a staple flag, recipes with servings, ingredient amounts, equipment and steps
+- [ ] `domain/` validator for the recipe file (unknown ingredient ids, bad amounts, duplicate ids, unknown equipment) — **with unit tests**
+- [ ] `recipes.json`: 30 generic budget recipes plus the ingredient list; equipment tagged honestly; reviewed by the developer
+- [ ] `RecipeSource` interface with a bundled implementation
+- [ ] `domain/` ingredient matcher: pantry item names to ingredient ids (normalized names plus aliases) — **with unit tests**
+- [ ] `domain/` recipe scorer: share of non-staple ingredients on hand, a bonus for expiring items (sooner counts more), recipes needing unchecked equipment excluded — **with unit tests**
+- [ ] Meals screen: ranked list showing "you have X of Y ingredients" and which expiring items it uses, with "I have:" equipment checkboxes (default all checked; remembered per device only if the developer asks)
+- [ ] Recipe detail screen with the steps
+
+**Mark as cooked** (moved here from after the MVP)
+- [ ] `domain/` function that turns a recipe and the pantry into a list of changes (reduce an item, or remove it when used up): soonest-expiring item first, staples skipped, unit mismatches left alone and reported — **with unit tests**
+- [ ] "I cooked this" on the recipe screen: preview of every change, the user can untick lines, then confirm; applied through the existing `update` and `remove`
 
 **Polish**
 - [ ] Add real screenshots to the landing page once the UI exists
@@ -124,7 +132,6 @@ Also submit the portfolio link with an updated Artifact 5 card at the end of eac
 **Plan and shopping**
 - [ ] `domain/` plan builder suggesting a set of meals that maximizes ingredient overlap — **with unit tests**
 - [ ] Shopping list: aggregate missing ingredients, normalize units, check off while shopping
-- [ ] "Mark as cooked" subtracts ingredients from the pantry
 
 **Costs**
 - [ ] Per-item price entry; cost per serving and weekly total (**unit tests** for edge cases)
