@@ -100,7 +100,7 @@ Decisions: recipes are bundled (30 generic, original budget recipes), not search
 - [ ] `RecipeSource` interface with a bundled implementation
 - [ ] `domain/` ingredient matcher: pantry item names to ingredient ids (normalized names plus aliases) — **with unit tests**
 - [ ] `domain/` recipe scorer: share of non-staple ingredients on hand, a bonus for expiring items (sooner counts more), recipes needing unchecked equipment excluded — **with unit tests**
-- [ ] Meals screen: ranked list showing "you have X of Y ingredients" and which expiring items it uses, with "I have:" equipment checkboxes (default all checked; remembered per device only if the developer asks)
+- [ ] Meals screen: ranked list showing "you have X of Y ingredients" and which expiring items it uses, with "I have:" equipment checkboxes (default all checked; the checked boxes are saved in the browser's local storage, per device, behind a small store interface like the theme's)
 - [ ] Recipe detail screen with the steps
 
 **Mark as cooked** (moved here from after the MVP)
