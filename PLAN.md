@@ -137,7 +137,7 @@ Also submit the portfolio link with an updated Artifact 5 card at the end of eac
 
 - [ ] Demo script (3–5 min): problem → live demo (sign in, add item, use-soon, suggestions if built) → how I directed the agent → what I learned
 - [ ] Record a short backup demo video in case of live-demo problems
-- [ ] Clean up README: what it is, live link, screenshots, how to build, architecture summary
+- [x] Clean up README: what it is, live link, how to build, architecture summary (screenshots still to add)
 - [ ] Fill in portfolio card and submit on Canvas
 
 ## Stretch goals (after the core is solid)

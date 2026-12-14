@@ -4,7 +4,7 @@
 
 Pantry is a web app for students and anyone cooking on a tight budget. It runs in the browser on any phone or computer. It tracks your pantry and expiry dates, shows what to use soon, suggests meals you can make from what you already have with the equipment you own, and plans a one-trip weekly shop.
 
-> 🚧 **Status:** In active development (November–December 2026). Live, with Google sign-in working; you can add pantry items and see them in a live list; the Use it soon list is next. See [PLAN.md](PLAN.md) for progress.
+> 🚧 **Status:** MVP is live (December 2026). You can sign in with Google, add, edit and delete pantry items, and see what to use soon. Meal suggestions, the weekly plan, costs and receipt scan are not built yet. See [PLAN.md](PLAN.md) for progress.
 
 ---
 
@@ -13,8 +13,9 @@ Pantry is a web app for students and anyone cooking on a tight budget. It runs i
 | Feature | Status |
 |---|---|
 | **Google sign-in** — your pantry follows you across devices | Done |
-| **Pantry** — track items, quantities, location (fridge/freezer/pantry), and expiry dates | Partly done · add and list work; edit and delete planned |
-| **Use it soon** — list of items about to expire | Planned · Phase 1 |
+| **Pantry** — track items, quantities, location (fridge/freezer/pantry), and expiry dates | Done · add, edit, delete, grouped by location |
+| **Use it soon** — items that are expired or expire within 7 days, with colour-coded warnings | Done |
+| **Light/dark theme** — toggle in Settings, remembered per device | Done |
 | **Meal suggestions** — recipes ranked by what's in your pantry, prioritizing expiring items, filtered by your equipment | Planned · if time allows |
 | **Weekly meal-prep plan** — pick meals that share ingredients so one shopping trip covers the week | Planned · after MVP |
 | **Smart shopping list** — only what's missing from your plan | Planned · after MVP |
@@ -39,9 +40,9 @@ _Coming soon._
 
 ## Try it
 
-**Live link:** https://pantry-app-one-rouge.vercel.app/ (Google sign-in and the pantry list with an add form work on desktop and mobile; Use it soon and the other screens are still placeholders while the app is built). Open it in any modern browser on a phone or computer. Installing it to your home screen and loading it offline are planned as a later PWA upgrade.
+**Live link:** https://pantry-app-one-rouge.vercel.app/ (Google sign-in, the pantry with add, edit and delete, and the Use it soon list work on desktop and mobile). Open it in any modern browser on a phone or computer. Installing it to your home screen and loading it offline are planned as a later PWA upgrade.
 
-Feedback is welcome through the in-app **Send feedback** link.
+Feedback is welcome by opening an issue at <https://github.com/MitchellCodes/PantryApp/issues>.
 
 ## Tech stack
 
@@ -55,50 +56,50 @@ Most of the stack is decided. Choices were made one at a time and are recorded i
 - Testing with Vitest and React Testing Library; linting with ESLint and Prettier
 - AI features go through a small serverless backend that holds the API key, so no secrets ship in the app
 
-**To be decided:** AI backend platform, PWA tooling (stretch). See "Not yet decided" in [CLAUDE.md](CLAUDE.md).
+**Not yet decided:** AI backend platform, PWA tooling (stretch). See "Not yet decided" in [CLAUDE.md](CLAUDE.md).
 
 ## Project structure
 
-Provisional, until the project is scaffolded:
-
 ```
 src/
-  features/       One folder per feature (pantry, use-soon, meals, plan, settings)
-  components/     Shared UI components
-  data/           Repository interfaces and Firestore implementations
-  domain/         Pure logic (recipe matching, plan building, cost math)
-  api/            Client for the AI backend
-public/
-  recipes.json    Bundled budget recipes
-  shelf_life.json Default shelf-life days by category
-backend/          Serverless function for receipt scanning (if built)
-docs/             Privacy policy, screenshots
+  features/       One folder per feature: auth, pantry, use-soon, settings, theme
+  routing/        Router shell: paths, useAppNavigate(), tab bar
+  config/         Reads the VITE_FIREBASE_* settings (the only place that does)
+  data/           Interfaces with Firebase and in-memory/local implementations:
+                  auth, pantry (Firestore), theme (localStorage)
+  domain/         Pure TypeScript logic with unit tests: validation, expiry math
+public/           Static files (recipes.json and shelf_life.json are planned)
+firestore.rules   Security rules: each user can reach only their own data
+vercel.json       Rewrites all paths to index.html for the single-page app
+docs/             Privacy policy
 ```
 
-Business logic lives in `domain/` with no UI or browser dependencies, so it's covered by fast unit tests.
+Architecture in short: screens talk to storage and sign-in only through small interfaces in `data/` (for example `PantryRepository`), so Firebase could be swapped out and tests use in-memory fakes. Business logic lives in `domain/` with no UI or browser dependencies, so it is covered by fast unit tests. Framework-specific code (router, environment settings) is kept in a thin shell.
 
 ## Building from source
 
-_Instructions will be added once the project is scaffolded._ The expected shape is: clone the repo, install dependencies, and run a dev server, plus commands for tests, lint, and a production build.
+You need Node.js and a Firebase project with Google sign-in and Firestore enabled.
 
 ```bash
-git clone <repo-url>
+git clone https://github.com/MitchellCodes/PantryApp.git
 cd PantryApp
+npm install
+cp .env.example .env.local   # fill in the six VITE_FIREBASE_* values from your Firebase web app
+npm run dev
 ```
 
-### Backend (optional, for receipt scanning)
+Add your dev address (for example `localhost:5173`) to the Firebase authorized domains to sign in. Publish `firestore.rules` in the Firebase console.
 
-The app works without the backend. Only the receipt-scan feature needs it.
+Other commands: `npm test`, `npm run lint`, `npm run typecheck`, `npm run format:check`, `npm run build`. CI runs all of them on every pull request.
 
-1. See `backend/README.md` for setup on the chosen platform.
-2. Set the AI provider API key as an **environment secret** on the platform. Never commit it.
-3. Point the app at the backend URL through an untracked environment file.
+The receipt-scan backend is not built yet.
 
 ## Privacy
 
 - Pantry data is stored under your Google account in Firebase (Firestore), protected by per-user access rules so each person can reach only their own items. The app needs an internet connection for now; loading it offline is planned with the PWA upgrade.
-- If receipt scanning is added, photos are sent to the backend **only when you tap "Scan receipt"**. They are processed to extract items and are not stored.
+- If receipt scanning is added (not built yet), photos are sent to the backend **only when you tap "Scan receipt"**. They are processed to extract items and are not stored.
 - Full policy: [docs/privacy-policy.md](docs/privacy-policy.md)
+
 ## How this was built
 
 This app is my final project ("The Moonshot") for **TCSS 490: Generative AI and Software Development** at the University of Washington Tacoma, Autumn 2026. It was built with **Claude Code** as an AI coding agent, and I directed the work through a planned, logged workflow:
@@ -109,8 +110,8 @@ This app is my final project ("The Moonshot") for **TCSS 490: Generative AI and 
 
 ## Roadmap
 
-Once the MVP (sign-in, pantry, Use it soon) is deployed, the next features are meal suggestions (if not already done), the weekly plan, the shopping list, and cost tracking. After that: AI receipt scanning and PWA support (install and offline loading). Further out: a native Android app, a shared pantry for roommates, a potluck/group meal planner, barcode scanning, a larger recipe library, and push reminders. See [PLAN.md](PLAN.md).
+The MVP (sign-in, pantry, Use it soon) is deployed. Next: default expiry suggestions, then meal suggestions, the weekly plan, the shopping list, and cost tracking. After that: AI receipt scanning and PWA support (install and offline loading). Further out: a native Android app, a shared pantry for roommates, a potluck/group meal planner, barcode scanning, a larger recipe library, and push reminders. See [PLAN.md](PLAN.md).
 
 ## License
 
-_TBD._ Choose one before making the repo public (for example, MIT or Apache 2.0).
+_TBD._ The repo is public but has no license file yet, so all rights are reserved by default. Choose one (for example, MIT or Apache 2.0).
