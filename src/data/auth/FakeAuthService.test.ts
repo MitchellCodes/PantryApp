@@ -98,8 +98,8 @@ describe('FakeAuthService account deletion', () => {
     await expect(service.reauthenticateWithGoogle()).resolves.toBe(true)
   })
 
-  // Cancelling the popup is not an error: it resolves false, and the caller
-  // must not go on to delete anything.
+  // Cancelling the popup is not an error: it resolves false. (That the caller then
+  // deletes nothing is tested with the delete-account hook, which owns that flow.)
   it('resolves false when the user cancels reauthentication', async () => {
     const service = new FakeAuthService({
       initialUser: FAKE_USER,
