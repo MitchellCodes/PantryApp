@@ -40,6 +40,7 @@
 }
 
 .recipe-card {
+  cursor: pointer;
   padding: 0.75rem 1rem;
   border: 1px solid var(--border);
   border-radius: 0.5rem;
@@ -69,6 +70,10 @@
   border: 1px solid var(--border);
   border-radius: 0.5rem;
   cursor: pointer;
+}
+
+.recipe-card__details {
+  cursor: auto;
 }
 
 .recipe-card__details ul,

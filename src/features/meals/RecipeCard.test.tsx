@@ -109,4 +109,38 @@ describe('RecipeCard details', () => {
     ).toBeInTheDocument()
     expect(screen.queryByRole('list', { name: 'Steps' })).toBeNull()
   })
+
+  // The whole card is a click target, not just the button.
+  it('opens when the card is clicked anywhere outside the button', async () => {
+    const user = renderCard()
+    await user.click(screen.getByRole('heading', { name: 'Egg fried rice' }))
+    expect(screen.getByRole('list', { name: 'Steps' })).toBeInTheDocument()
+    expect(
+      screen.getByRole('button', { name: 'Hide steps' }),
+    ).toBeInTheDocument()
+  })
+
+  it('closes when the card is clicked again', async () => {
+    const user = renderCard()
+    const heading = screen.getByRole('heading', { name: 'Egg fried rice' })
+    await user.click(heading)
+    await user.click(heading)
+    expect(screen.queryByRole('list', { name: 'Steps' })).toBeNull()
+  })
+
+  // The button sits inside the card: one press must toggle once, not twice.
+  it('toggles only once when the button itself is clicked', async () => {
+    const user = renderCard()
+    await user.click(screen.getByRole('button', { name: 'Show steps' }))
+    expect(screen.getByRole('list', { name: 'Steps' })).toBeInTheDocument()
+  })
+
+  // Clicking in the opened details (for example to select a step's text) leaves it open.
+  it('stays open when the opened details are clicked', async () => {
+    const user = renderCard()
+    await user.click(screen.getByRole('button', { name: 'Show steps' }))
+    await user.click(screen.getByText('Fry the egg.'))
+    await user.click(screen.getByText('Serves 2'))
+    expect(screen.getByRole('list', { name: 'Steps' })).toBeInTheDocument()
+  })
 })

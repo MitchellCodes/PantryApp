@@ -37,7 +37,19 @@ export function RecipeCard({ suggestion, ingredientNames }: RecipeCardProps) {
   )
 
   return (
-    <li className="recipe-card">
+    // The whole card opens and closes on a click, for mouse and touch users. The
+    // button inside is what keyboard and screen-reader users use, so a click on the
+    // button is left to its own handler (otherwise it would toggle twice), and a click
+    // inside the opened details does not close it (so text can be selected).
+    <li
+      className="recipe-card"
+      onClick={(event) => {
+        const target = event.target as HTMLElement
+        if (target.closest('button') !== null) return
+        if (target.closest('.recipe-card__details') !== null) return
+        setOpen(!open)
+      }}
+    >
       <h2>{suggestion.recipe.name}</h2>
       <p>{mealsStrings.haveCount(suggestion.have.length, total)}</p>
       {missing.length > 0 && <p>{mealsStrings.missing(missing)}</p>}
