@@ -1538,6 +1538,50 @@
         "Fry the tofu in the oil over medium-high heat for 8 to 10 minutes until golden, then add the garlic and frozen vegetables and cook for 5 minutes.",
         "Add the soy sauce, stir and serve over the rice."
       ]
+    },
+    {
+      "id": "spinach-chickpea-salad",
+      "name": "Spinach and chickpea salad",
+      "servings": 2,
+      "ingredients": [
+        {
+          "ingredientId": "spinach",
+          "quantity": 100,
+          "unit": "g"
+        },
+        {
+          "ingredientId": "chickpeas",
+          "quantity": 1,
+          "unit": "count"
+        },
+        {
+          "ingredientId": "cheese",
+          "quantity": 40,
+          "unit": "g"
+        },
+        {
+          "ingredientId": "cooking-oil",
+          "quantity": 15,
+          "unit": "ml"
+        },
+        {
+          "ingredientId": "salt",
+          "quantity": 1,
+          "unit": "g"
+        },
+        {
+          "ingredientId": "black-pepper",
+          "quantity": 1,
+          "unit": "g"
+        }
+      ],
+      "equipment": [],
+      "steps": [
+        "Drain and rinse the chickpeas.",
+        "Put the spinach in a bowl and top with the chickpeas and the cheese, cut into small cubes or crumbled.",
+        "Drizzle with the oil, add the salt and pepper and toss well.",
+        "Eat right away, or pack it and keep it in the fridge for up to a day."
+      ]
     }
   ]
 }

@@ -12,9 +12,9 @@ describe('bundled recipes.json', () => {
     expect(result.ok ? [] : result.errors).toEqual([])
   })
 
-  // The plan calls for 30 recipes to start with.
-  it('has 30 recipes', () => {
-    expect(recipeData.recipes).toHaveLength(30)
+  // The plan calls for 30 or more recipes.
+  it('has at least 30 recipes', () => {
+    expect(recipeData.recipes.length).toBeGreaterThanOrEqual(30)
   })
 
   // An ingredient no recipe uses is dead weight, usually a leftover from an edit.
@@ -36,7 +36,7 @@ describe('bundled recipes.json', () => {
     const noEquipment = recipeData.recipes.filter(
       (recipe) => recipe.equipment.length === 0,
     )
-    expect(noEquipment.length).toBeGreaterThanOrEqual(2)
+    expect(noEquipment.length).toBeGreaterThanOrEqual(3)
 
     const equipmentUsed = new Set(
       recipeData.recipes.flatMap((recipe) => recipe.equipment),
