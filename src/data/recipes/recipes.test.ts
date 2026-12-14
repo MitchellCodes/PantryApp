@@ -1,5 +1,8 @@
 import { describe, expect, it } from 'vitest'
 import { matchIngredientId } from '../../domain/matchIngredients'
+import type { PantryItem } from '../../domain/PantryItem'
+import type { RecipeBook } from '../../domain/Recipe'
+import { suggestRecipes } from '../../domain/suggestRecipes'
 import { validateRecipeBook } from '../../domain/validateRecipeBook'
 import recipeData from './recipes.json'
 
@@ -43,6 +46,46 @@ describe('bundled recipes.json', () => {
       }
     }
     expect(wrong).toEqual([])
+  })
+
+  // End to end with the real data: a pantry with eggs, cheese, milk and spinach that
+  // expires tomorrow, and only a microwave, should put the mug omelette first (all of
+  // its ingredients on hand, one of them expiring) and offer nothing that needs
+  // other equipment.
+  it('suggests the microwave mug omelette first for a matching pantry', () => {
+    const pantry = (
+      name: string,
+      quantity: number,
+      unit: PantryItem['unit'],
+      expiryDate: string | null,
+    ): PantryItem => ({
+      id: name,
+      name,
+      category: '',
+      quantity,
+      unit,
+      location: 'fridge',
+      expiryDate,
+      addedDate: '2026-12-10',
+    })
+    const suggestions = suggestRecipes(
+      recipeData as RecipeBook,
+      [
+        pantry('Eggs', 6, 'count', '2026-12-20'),
+        pantry('Cheddar cheese', 200, 'g', '2026-12-30'),
+        pantry('Whole milk', 500, 'ml', '2026-12-18'),
+        pantry('Baby spinach', 100, 'g', '2026-12-14'),
+      ],
+      { today: '2026-12-13', availableEquipment: ['microwave'] },
+    )
+
+    expect(suggestions[0]?.recipe.id).toBe('microwave-mug-omelette')
+    expect(suggestions[0]?.coverage).toBe(1)
+    expect(
+      suggestions.every((s) =>
+        s.recipe.equipment.every((e) => e === 'microwave'),
+      ),
+    ).toBe(true)
   })
 
   // The matcher's equipment filter needs variety to be worth having: some recipes
