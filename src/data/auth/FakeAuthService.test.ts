@@ -89,6 +89,50 @@ describe('FakeAuthService', () => {
   })
 })
 
+// Account deletion contract: reauthenticate, then delete. Added for the account
+// deletion feature; the tests above are unchanged.
+describe('FakeAuthService account deletion', () => {
+  // Normal case: a signed-in user is verified again.
+  it('reauthenticates a signed-in user', async () => {
+    const service = new FakeAuthService({ initialUser: FAKE_USER })
+    await expect(service.reauthenticateWithGoogle()).resolves.toBe(true)
+  })
+
+  // Cancelling the popup is not an error: it resolves false, and the caller
+  // must not go on to delete anything.
+  it('resolves false when the user cancels reauthentication', async () => {
+    const service = new FakeAuthService({
+      initialUser: FAKE_USER,
+      reauthenticates: false,
+    })
+    await expect(service.reauthenticateWithGoogle()).resolves.toBe(false)
+  })
+
+  // Nobody to verify: a real failure, not a cancel.
+  it('rejects reauthentication when signed out', async () => {
+    await expect(
+      new FakeAuthService().reauthenticateWithGoogle(),
+    ).rejects.toThrow('Not signed in')
+  })
+
+  // Deleting the account signs the user out, so listeners (and the UI) see null.
+  it('deleting the account signs the user out', async () => {
+    const service = new FakeAuthService({ initialUser: FAKE_USER })
+    const listener = vi.fn()
+    service.onAuthStateChanged(listener)
+
+    await service.deleteAccount()
+    expect(listener).toHaveBeenLastCalledWith(null)
+  })
+
+  // Nothing to delete when signed out.
+  it('rejects deleting the account when signed out', async () => {
+    await expect(new FakeAuthService().deleteAccount()).rejects.toThrow(
+      'Not signed in',
+    )
+  })
+})
+
 // toAppUser (in FirebaseAuthService.ts) turns Firebase's user object into our
 // plain AppUser. FirebaseAuthService itself (popup, init on first use, ignoring a
 // closed popup) has no automated test: that would need mocking Firebase or the

@@ -25,6 +25,17 @@ export interface AuthService {
 
   signOut(): Promise<void>
 
+  // Asks the signed-in user to prove who they are again (the Google popup).
+  // Resolves true when verified, false when the user cancels the popup. Rejects on
+  // real failures (network error, or the user picked a different Google account)
+  // and when nobody is signed in. Call it right before deleteAccount().
+  reauthenticateWithGoogle(): Promise<boolean>
+
+  // Permanently deletes the app's record of the signed-in user (not their Google
+  // account). On success the user is signed out, so listeners receive null. Rejects
+  // when nobody is signed in, or when Firebase requires a more recent sign-in.
+  deleteAccount(): Promise<void>
+
   // Subscribes to sign-in state. The listener is not called until the service has
   // worked out the initial state (a returning user is restored asynchronously), so
   // "no call yet" means "still loading". After that it is called on every change.
