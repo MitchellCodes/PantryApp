@@ -106,6 +106,7 @@ Decisions: recipes are bundled (30 generic, original budget recipes), not search
 **Mark as cooked** (moved here from after the MVP)
 - [ ] `domain/` function that turns a recipe and the pantry into a list of changes (reduce an item, or remove it when used up): soonest-expiring item first, staples skipped, unit mismatches left alone and reported — **with unit tests**
 - [ ] "I cooked this" on the recipe screen: preview of every change, the user can untick lines, then confirm; applied through the existing `update` and `remove`
+- [ ] **To revisit:** saving is one item at a time (no batch call), so a partly failed save leaves the pantry half-updated. After a failure the user can press "I cooked this" again; the new preview plans from the pantry as it is, with a warning that some changes were already saved. If the user confirms every line, an item that did save (for example the rice) is reduced a second time. A safer design: remember which changes failed and offer only those as a retry. Decided 2026-12-13 to ship the warning and look at this later.
 
 **Polish**
 - [ ] Add real screenshots to the landing page once the UI exists

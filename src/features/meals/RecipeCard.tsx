@@ -1,5 +1,7 @@
-import type { PantryUnit } from '../../domain/PantryItem'
+import type { CookedMealPlan, PantryChange } from '../../domain/planCookedMeal'
 import type { RecipeSuggestion } from '../../domain/suggestRecipes'
+import { amountText } from './amountText'
+import { CookedPreview } from './CookedPreview'
 import { mealsStrings } from './strings'
 
 interface RecipeCardProps {
@@ -10,17 +12,24 @@ interface RecipeCardProps {
   // that only one card is open at a time.
   open: boolean
   onToggle: () => void
+  // "I cooked this": the preview being shown for this card (null = none), and what
+  // pressing its buttons does. The screen owns all of it.
+  cooked?: {
+    preview: {
+      plan: CookedMealPlan
+      retryNotice: boolean
+      saving: boolean
+    } | null
+    onStart: () => void
+    onConfirm: (changes: PantryChange[]) => void
+    onCancel: () => void
+  }
 }
 
 function expiryText(daysLeft: number): string {
   if (daysLeft === 0) return mealsStrings.expiresToday
   if (daysLeft === 1) return mealsStrings.expiresTomorrow
   return mealsStrings.expiresIn(daysLeft)
-}
-
-// "200 g", "15 ml"; a count is just the number ("2").
-function amountText(quantity: number, unit: PantryUnit): string {
-  return unit === 'count' ? String(quantity) : `${quantity} ${unit}`
 }
 
 // One recipe in the ranked list: its name, how much of it the pantry covers, what is
@@ -30,6 +39,7 @@ export function RecipeCard({
   ingredientNames,
   open,
   onToggle,
+  cooked,
 }: RecipeCardProps) {
   const name = (id: string) => ingredientNames.get(id) ?? id
   const total = suggestion.have.length + suggestion.missing.length
@@ -96,6 +106,22 @@ export function RecipeCard({
               <li key={index}>{step}</li>
             ))}
           </ol>
+          {cooked !== undefined && cooked.preview === null && (
+            <button type="button" onClick={cooked.onStart}>
+              {mealsStrings.cookedButton}
+            </button>
+          )}
+          {cooked?.preview != null && (
+            <CookedPreview
+              recipe={suggestion.recipe}
+              plan={cooked.preview.plan}
+              ingredientNames={ingredientNames}
+              saving={cooked.preview.saving}
+              retryNotice={cooked.preview.retryNotice}
+              onConfirm={cooked.onConfirm}
+              onCancel={cooked.onCancel}
+            />
+          )}
         </div>
       )}
     </li>

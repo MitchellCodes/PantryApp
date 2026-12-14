@@ -81,3 +81,40 @@
   margin: 0.5rem 0 0;
   padding-left: 1.25rem;
 }
+
+.cooked-preview {
+  margin-top: 0.75rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--border);
+}
+
+.cooked-preview h3 {
+  margin: 0 0 0.5rem;
+  font-size: 1rem;
+}
+
+.cooked-preview__changes,
+.cooked-preview__notes {
+  list-style: none;
+  margin: 0.5rem 0 0;
+  padding: 0;
+}
+
+.cooked-preview__changes label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+}
+
+.cooked-preview__buttons {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+.cooked-preview__buttons button {
+  min-height: 2.75rem;
+  padding: 0 1rem;
+  font: inherit;
+}

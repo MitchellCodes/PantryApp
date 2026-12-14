@@ -42,4 +42,26 @@ export const mealsStrings = {
   serves: (servings: number) => `Serves ${servings}`,
   needs: (names: string[]) => `Needs: ${names.join(', ')}`,
   noEquipment: 'No equipment needed',
+  cookedButton: 'I cooked this',
+  previewTitle: 'Update your pantry?',
+  retryNotice:
+    'Some changes from your last try were already saved, so these amounts start from your pantry as it is now.',
+  nothingToUpdate: 'There is nothing in your pantry to update for this recipe.',
+  changeLine: (name: string, used: string, left: string) =>
+    `${name}: use ${used} (${left})`,
+  usedUp: 'used up, will be removed',
+  left: (amount: string) => `${amount} left`,
+  noteNotInPantry: (name: string) =>
+    `${name}: not in your pantry, so nothing was changed.`,
+  noteUnitMismatch: (name: string) =>
+    `${name}: your pantry measures it in a different unit, so it was left alone.`,
+  noteNotEnough: (name: string, short: string) =>
+    `${name}: you were ${short} short. Everything you had is used up.`,
+  confirm: 'Confirm',
+  cancel: 'Cancel',
+  close: 'Close',
+  savedAll: 'Pantry updated.',
+  savedSome: (names: string[]) =>
+    `Some changes could not be saved: ${names.join(', ')}. The rest were saved.`,
+  savedNone: 'Could not save the changes. Check your connection and try again.',
 }
