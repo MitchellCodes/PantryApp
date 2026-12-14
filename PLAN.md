@@ -86,7 +86,7 @@ Also submit the portfolio link with an updated Artifact 5 card at the end of eac
 
 **Ship**
 - [x] Privacy policy in `docs/privacy-policy.md` (covers Google account info and stored pantry data), linked from the app
-- [ ] In-app "Send feedback" link (email or form)
+- ~~In-app "Send feedback" link (email or form)~~ — cut on 2026-12-13: no tester feedback is expected; the README points to GitHub issues instead
 - [ ] Send the live link to testers; note first feedback in `LOG.md`
 
 ## Phase 2 — Meal suggestions (Dec 5–6, only if time allows)
