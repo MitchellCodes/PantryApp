@@ -1,0 +1,54 @@
+import { describe, expect, it } from 'vitest'
+import { validateRecipeBook } from '../../domain/validateRecipeBook'
+import recipeData from './recipes.json'
+
+// Checks the bundled recipe file itself, using the same validator the app will run
+// when it loads the file. A typo in a recipe (an unknown ingredient id, a bad unit, a
+// duplicate id) fails here, in CI, instead of silently breaking suggestions.
+describe('bundled recipes.json', () => {
+  // The whole file passes every rule in validateRecipeBook.
+  it('passes the recipe validator', () => {
+    const result = validateRecipeBook(recipeData)
+    expect(result.ok ? [] : result.errors).toEqual([])
+  })
+
+  // The plan calls for 30 recipes to start with.
+  it('has 30 recipes', () => {
+    expect(recipeData.recipes).toHaveLength(30)
+  })
+
+  // An ingredient no recipe uses is dead weight, usually a leftover from an edit.
+  it('has no ingredient that no recipe uses', () => {
+    const used = new Set(
+      recipeData.recipes.flatMap((recipe) =>
+        recipe.ingredients.map((line) => line.ingredientId),
+      ),
+    )
+    const unused = recipeData.ingredients
+      .map((ingredient) => ingredient.id)
+      .filter((id) => !used.has(id))
+    expect(unused).toEqual([])
+  })
+
+  // The matcher's equipment filter needs variety to be worth having: some recipes
+  // that need no equipment, and some for each piece of equipment.
+  it('covers no-equipment recipes and every kind of equipment', () => {
+    const noEquipment = recipeData.recipes.filter(
+      (recipe) => recipe.equipment.length === 0,
+    )
+    expect(noEquipment.length).toBeGreaterThanOrEqual(3)
+
+    const equipmentUsed = new Set(
+      recipeData.recipes.flatMap((recipe) => recipe.equipment),
+    )
+    expect([...equipmentUsed].sort()).toEqual([
+      'air-fryer',
+      'kettle',
+      'microwave',
+      'oven',
+      'rice-cooker',
+      'slow-cooker',
+      'stovetop',
+    ])
+  })
+})
