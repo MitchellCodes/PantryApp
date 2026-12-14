@@ -122,7 +122,7 @@ Run tests, lint, and type check before saying a task is done. If something can't
 - **Keep framework-specific code in a thin shell.** Imports from the router, `import.meta.env`, and other Vite-specific APIs live only in the routing, entry, and config files (e.g. `main.tsx`, `App.tsx`, a `config` module). Feature components, hooks, `data/`, and `domain/` must not import them directly, so the app could move to another React setup such as Next.js by rewriting only that shell.
 - **Wrap framework APIs behind small helpers.** For example, a `useAppNavigate()` hook instead of calling the router everywhere, and one `config` module that reads environment settings. Components receive navigation and config through these helpers or props.
 - **No browser-only work at module load.** Don't touch `window`, `localStorage`, or IndexedDB when a file is imported; do it inside effects, event handlers, or functions called at runtime. This keeps code safe if it ever runs on a server.
-- Data model changes must stay compatible with existing Firestore documents (add optional fields, migrate old documents; never delete or reset user data once testers have the app).
+- Data model changes must stay compatible with existing Firestore documents (add optional fields, migrate old documents; never delete or reset user data once real users have the app).
 - Dates: store as ISO `YYYY-MM-DD` strings (date-only, no time zones); parse and compare in `domain/`.
 - Units: normalize quantities into a small fixed set (g, ml, count) in `domain/` before comparing.
 - Mobile first: design for a phone-width screen, then scale up. Check keyboard and screen-reader basics.
@@ -153,7 +153,7 @@ Run tests, lint, and type check before saying a task is done. If something can't
 ## Release context
 
 - Distribution: a public web deployment on Vercel with a live URL, auto-deployed from `main` via CI. No app store and no tester minimums.
-- Testers are anyone with the link and a Google account (sign-in is required); feedback, if any, goes through GitHub issues (the in-app "Send feedback" link was cut on 2026-12-13).
+- Anyone with the link and a Google account can use the app (sign-in is required). Tester recruitment, tester feedback and the in-app "Send feedback" link were cut on 2026-12-13; issues, if any, go through GitHub issues.
 - Keep `main` deployable at all times; use branch preview deploys to check changes before merging.
 - Cost: the MVP runs on free tiers (Vercel Hobby for non-commercial use, the Firebase Spark plan, GitHub). Stay on those plans. The AI model API for receipt scan is the only planned paid piece and needs a spending cap. Free-tier limits change, so recheck them when each service is set up.
 - Android app (stretch): only after the web app is stable. A native build or a PWA wrapper (e.g. Trusted Web Activity) would be decided then and recorded in `LOG.md`.
