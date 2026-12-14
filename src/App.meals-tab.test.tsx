@@ -3,8 +3,12 @@ import { MemoryRouter } from 'react-router'
 import { describe, expect, it } from 'vitest'
 import App from './App'
 import { FAKE_USER, FakeAuthService } from './data/auth/FakeAuthService'
+import { LocalStorageEquipmentStore } from './data/equipment/LocalStorageEquipmentStore'
 import { InMemoryPantryRepository } from './data/pantry/InMemoryPantryRepository'
 import { AuthProvider } from './features/auth/AuthProvider'
+import { BundledRecipeSource } from './data/recipes/BundledRecipeSource'
+import { EquipmentProvider } from './features/meals/EquipmentProvider'
+import { RecipeProvider } from './features/meals/RecipeProvider'
 import { UserPantryProvider } from './features/pantry/UserPantryProvider'
 
 function renderAt(path: string) {
@@ -13,9 +17,13 @@ function renderAt(path: string) {
       <UserPantryProvider
         createRepository={() => new InMemoryPantryRepository()}
       >
-        <MemoryRouter initialEntries={[path]}>
-          <App />
-        </MemoryRouter>
+        <RecipeProvider source={new BundledRecipeSource()}>
+          <EquipmentProvider store={new LocalStorageEquipmentStore()}>
+            <MemoryRouter initialEntries={[path]}>
+              <App />
+            </MemoryRouter>
+          </EquipmentProvider>
+        </RecipeProvider>
       </UserPantryProvider>
     </AuthProvider>,
   )
