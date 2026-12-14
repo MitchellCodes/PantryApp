@@ -36,7 +36,7 @@ describe('bundled recipes.json', () => {
     const noEquipment = recipeData.recipes.filter(
       (recipe) => recipe.equipment.length === 0,
     )
-    expect(noEquipment.length).toBeGreaterThanOrEqual(3)
+    expect(noEquipment.length).toBeGreaterThanOrEqual(2)
 
     const equipmentUsed = new Set(
       recipeData.recipes.flatMap((recipe) => recipe.equipment),
@@ -49,6 +49,7 @@ describe('bundled recipes.json', () => {
       'rice-cooker',
       'slow-cooker',
       'stovetop',
+      'toaster',
     ])
   })
 })

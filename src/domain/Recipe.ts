@@ -17,6 +17,7 @@ export const EQUIPMENT = [
   'rice-cooker',
   'slow-cooker',
   'kettle',
+  'toaster',
 ] as const
 
 export type Equipment = (typeof EQUIPMENT)[number]

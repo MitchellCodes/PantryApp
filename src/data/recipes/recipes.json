@@ -519,9 +519,9 @@
           "unit": "count"
         }
       ],
-      "equipment": [],
+      "equipment": ["toaster"],
       "steps": [
-        "Toast the bread if you like it toasted.",
+        "Toast the bread.",
         "Spread the peanut butter on each slice.",
         "Slice the banana and lay it on top."
       ]
