@@ -19,6 +19,20 @@ A running log of plans, decisions, and changes. Add a new entry at the **top** a
 
 ---
 
+## 2026-12-16 — Demo video (Artifact 5)
+
+**Goal:** The 60–120 second demo video of the moonshot, made by a script in `demo/` (branch `demo/video`; due Dec 16, 11:59 PM).
+**Done:**
+- `demo/make-demo.mjs` (`npm run demo`): starts a demo build of the app with Vite, drives it with Playwright while recording, then converts to `demo/pantry-demo.mp4` with ffmpeg and checks the length with ffprobe (fails outside 60–120 s). Result: 106 seconds.
+- `demo/main.tsx`: the real app wired to `FakeAuthService` and a seeded `InMemoryPantryRepository` (no Google account or Firebase needed); `demo/host.html`: a stage with the app in a phone frame and large captions beside it; `demo/vite.config.ts`: separate Vite config so the app's own config and entry are untouched
+- Walkthrough: landing and sign-in, pantry list, add an item, Use Soon, Meals with equipment filtering, a recipe's steps, "I cooked this" preview and confirm, the pantry afterwards, dark mode, closing card
+**Decisions:** Playwright (dev dependency) plus ffmpeg (installed with winget, not an npm package). Fake auth instead of a real sign-in so the script runs unattended and never handles credentials. Captions are drawn in the page so they are burned into the recording; ffmpeg only converts and trims. `demo/out/` (scratch recordings) is git-ignored; the finished `.mp4` is committed. Files that are not app code but were touched: `.gitignore`, `package.json`, `package-lock.json` (no CI, lint, format or test config changed).
+**Agent notes:** The first layout was a phone-width app on a 1280x720 page, with captions covering the Save button and the fixed tab bar intercepting clicks. Putting the app in an iframe phone frame with the captions beside it, and scrolling elements to the centre before clicking, fixed both.
+**Next:** Link the video from the Artifact 5 portfolio card and submit the portfolio link on the Canvas demo video assignment.
+**Blockers:** None. Not done: narration (captions only).
+
+---
+
 ## 2026-12-13 — Meal suggestions and "I cooked this"
 
 **Goal:** Meal suggestions that favour expiring ingredients, filtered by equipment, plus marking a recipe as cooked (`PLAN.md` Phase 2; branch `meals/recipe-schema`).
