@@ -151,7 +151,7 @@ Decisions: recipes are bundled (61 generic, original budget recipes; the file is
 ## Demo and wrap-up (Dec 7–13)
 
 - [ ] Demo script (3–5 min): problem → live demo (sign in, add item, use-soon, suggestions if built) → how I directed the agent → what I learned
-- [ ] Record a short backup demo video in case of live-demo problems
+- [x] Record a short backup demo video in case of live-demo problems (`demo/pantry-demo.mp4`, made by `npm run demo`; 2026-12-16, branch `demo/video`)
 - [x] Clean up README: what it is, live link, how to build, architecture summary (screenshots still to add)
 - [ ] Fill in portfolio card and submit on Canvas
 
