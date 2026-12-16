@@ -28,17 +28,11 @@ Pantry is a web app for students and anyone cooking on a tight budget. It runs i
 
 Update this table as features ship.
 
-## Screenshots
+## Demo video
 
-_Coming soon._
+[Watch the 1.75-minute demo video](demo/pantry-demo.mp4): sign-in, the pantry, Use Soon, meal suggestions with equipment filtering, "I cooked this", and dark mode.
 
-<!-- Add screenshots here, e.g.
-<p float="left">
-  <img src="docs/screenshots/pantry.png" width="250" />
-  <img src="docs/screenshots/meals.png" width="250" />
-  <img src="docs/screenshots/use-soon.png" width="250" />
-</p>
--->
+The video is made by a script (`npm run demo`); see [demo/README.md](demo/README.md) for how.
 
 ## Try it
 
